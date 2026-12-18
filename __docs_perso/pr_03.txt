@@ -1,0 +1,30 @@
+Dans esapce locataire, coffre fort, on enlève photo du logement.
+
+
+Pour un candidat, qui voit une annonce immo, qui a forcément un QR Code ou un numéro d'identification, le candidate peut :
+- répondre à une offre immo
+- il va sur l'app
+- il saisit le numéro ou scanne le qr code.
+- il est envoyé vers une page précisant les informations à renseigner
+- il valide
+- une notification est envoyé à l'agence
+- et ensuite on a presque le même parcours
+
+
+
+===
+
+Pour la partie, quand l'agence ajoute un dossier, 
+demander si le propriétaire doit parciper au choix dex locataires.
+Il faudra un espace propriétaire, sur invitation de l'agence.
+Le propriétaire pourra voir son bien ou ses biesn (à travers des dossiers) et pour le moment il sera averti quand on lui demandera son avis sur les différents locataires qui pourrait convenir.
+Et il pourra voir leur dossier pour pouvoir prendre une décision.
+
+
+Faire l'espace propriétaire.
+
+
+Ajouter une dernière "Cloture" pour le parcours, dans tous les espaces.
+
+
+Ajouter une étape de proposition de date de visite, débord par l'agence,

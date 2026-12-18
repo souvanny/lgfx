@@ -1,0 +1,13 @@
+Voici un projet de partage de documents officiel.
+L'idée est de proposer le projet à différents professionnel, et d'abord aux professionnels de l'immobilier.
+
+Je voudrais que tu analyses le dossiers _ecrans et que tu me dises ce que tu en comprends.
+
+
+==
+
+je voudrais tous les écrans.
+Par exemple pour le candidat, l'inscription, le login, l'espace documents etc ...
+Pareil pour le pro.
+Je voudrais que tu développes toutes les fonctionnalités potentielles
+

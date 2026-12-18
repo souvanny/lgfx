@@ -1,0 +1,8 @@
+Je voudrais repartir de zéro.
+Ne tiens pas compte de ce qui est dans old.
+Je voudrais une maquette html très simple avec un minimum de css.
+
+Le MVP :
+
+- angular, symfony, docker, make, mariadb
+ Leœ
