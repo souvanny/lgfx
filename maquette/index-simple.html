@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legiflux — Maquette</title>
+<style>
+  :root {
+    --border: #999;
+    --muted: #777;
+    --bg: #fafafa;
+    --box: #fff;
+    --accent: #333;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: #222;
+  }
+  a { color: inherit; }
+
+  .app {
+    display: none;
+  }
+  .app.active { display: block; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--box);
+  }
+  .topbar .brand { font-weight: 700; font-size: 16px; }
+  .topbar .spacer { flex: 1; }
+  .topbar .user { font-size: 13px; color: var(--muted); }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: #f4f4f4;
+  }
+  .menu a {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 13px;
+    text-decoration: none;
+    background: var(--box);
+    cursor: pointer;
+  }
+  .menu a.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  main { padding: 24px; max-width: 1000px; }
+  h2 { margin: 0 0 16px; font-size: 18px; }
+  .sub { color: var(--muted); font-size: 13px; margin: -8px 0 16px; }
+
+  .field {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    background: #fff;
+  }
+  .field input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+  }
+  .field .label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+
+  .btn {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    padding: 7px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn.secondary { background: #fff; color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .label { font-size: 12px; color: var(--muted); }
+  ul { margin: 8px 0; padding-left: 18px; font-size: 14px; }
+  li { margin-bottom: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: #f0f0f0; }
+  td a { color: #0000cc; text-decoration: underline; cursor: pointer; }
+
+  .pill {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    background: #fff;
+  }
+  .card .title { font-weight: 600; }
+
+  .login-wrap {
+    margin: 80px auto;
+    background: var(--box);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .login-wrap h1 { font-size: 20px; margin: 0 0 4px; }
+  .login-wrap .sub { margin: 0 0 20px; }
+  .login-wrap .btn { width: 100%; text-align: center; }
+
+  .role-choice { display: flex; gap: 16px; margin-top: 12px; }
+  .role-choice .card { flex: 1; cursor: pointer; }
+  .role-choice .card:hover { border-color: var(--accent); }
+
+  /* Stepper */
+  .stepper { display: flex; gap: 6px; margin: 0 0 20px; flex-wrap: wrap; }
+  .step {
+    flex: 1 1 0;
+    min-width: 90px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    font-size: 12px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .step .num {
+    display: inline-block;
+    width: 22px; height: 22px;
+    line-height: 20px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    margin-bottom: 4px;
+  }
+  .step.current { background: #eef; border-color: var(--accent); }
+  .step.done { background: #efe; }
+  .step h4 { margin: 0 0 2px; font-size: 12px; }
+
+  .step-pane { border: 1px solid var(--border); border-radius: 6px; background: #fff; padding: 20px; }
+  .step-pane h3 { margin: 0 0 12px; font-size: 16px; }
+  .nav-row { display: flex; justify-content: space-between; margin-top: 16px; }
+
+  .hint { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ================= CHOIX DU ROLE ================= -->
+<div class="app" id="app-role">
+  <div class="login-wrap">
+    <h1>Legiflux</h1>
+    <p class="sub">Choisir un espace</p>
+    <div class="role-choice">
+      <div class="card" onclick="pickRole('agence')">
+        <div class="title">Espace agence</div>
+        <p>Professionnel de l'immobilier : dossiers, locataires.</p>
+      </div>
+      <div class="card" onclick="pickRole('locataire')">
+        <div class="title">Espace locataire</div>
+        <p>Locataire : coffre fort, dossiers, dépôt de pièces.</p>
+      </div>
+      <div class="card" onclick="pickRole('garant')">
+        <div class="title">Espace garant</div>
+        <p>Garant : invité au dossier, dépôt des documents garant.</p>
+      </div>
+      <div class="card" onclick="pickRole('proprietaire')">
+        <div class="title">Espace propriétaire</div>
+        <p>Propriétaire : voir ses biens, donner son avis sur les candidats.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CONNEXION ================= -->
+<div class="app" id="app-login">
+  <div class="login-wrap">
+    <h1>Legiflux</h1>
+    <p class="sub" id="login-sub">Connexion — email / mot de passe</p>
+    <div class="field">
+      <span class="label">Email</span>
+      <input type="text" placeholder="prenom@exemple.fr">
+    </div>
+    <div class="field">
+      <span class="label">Mot de passe</span>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <div class="btn" onclick="login()">Se connecter</div>
+    <p class="btn secondary" style="margin-top:8px;" onclick="showApp('role')">← Changer d'espace</p>
+  </div>
+</div>
+
+<!-- ================= ESPACE AGENCE ================= -->
+<div class="app" id="app-agence">
+  <div class="topbar">
+    <span class="brand">Legiflux — Espace agence</span>
+    <span class="spacer"></span>
+    <span class="user">Agence Alpha</span>
+    <span class="btn secondary" onclick="showApp('role')">Changer d'espace</span>
+  </div>
+  <div class="menu" id="menu-agence">
+    <a data-page="agence-dashboard" onclick="goto('agence','agence-dashboard')">Tableau de bord</a>
+    <a data-page="agence-gestion" onclick="goto('agence','agence-gestion')">Gestion de dossier</a>
+    <a data-page="agence-dossiers" onclick="goto('agence','agence-dossiers')">Dossiers en cours</a>
+    <a data-page="agence-locataires" onclick="goto('agence','agence-locataires')">Locataires</a>
+  </div>
+  <main>
+    <!-- Dashboard -->
+    <div class="page" id="page-agence-dashboard">
+      <h2>Tableau de bord</h2>
+      <p class="sub">Résumé des actions en cours et de l'activité.</p>
+      <div class="card"><div class="title">Actions en cours</div>
+        <ul><li>3 dossiers à vérifier</li><li>2 visites à planifier</li><li>1 relance locataire</li><li><b>1 nouvelle candidature (via annonce)</b></li></ul>
+      </div>
+      <div class="card"><div class="title">Activité récente</div>
+        <ul>
+          <li>Candidature reçue via annonce (dossier #13)</li>
+          <li>Dossier #12 — pièces déposées (il y a 2 h)</li>
+          <li>Dossier #11 — visite confirmée (hier)</li>
+          <li>Dossier #10 — clôturé (lundi)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Gestion de dossier -->
+    <div class="page" id="page-agence-gestion">
+      <h2>Gestion de dossier</h2>
+      <p class="sub">Création et modification des dossiers (hors parcours).</p>
+
+      <div id="gestion-list">
+        <div class="row" style="margin-bottom:12px;">
+          <span class="btn" onclick="openGestionForm()">+ Créer un dossier</span>
+        </div>
+        <table>
+          <tr><th>Réf</th><th>Bien</th><th>Candidats</th><th></th></tr>
+          <tr><td>#12</td><td>12 rue des Lilas</td><td>2</td><td><a onclick="openGestionForm('#12')">Modifier</a> · <a onclick="openShare('#12')">Partager</a></td></tr>
+          <tr><td>#11</td><td>8 av. Victor Hugo</td><td>1</td><td><a onclick="openGestionForm('#11')">Modifier</a> · <a onclick="openShare('#11')">Partager</a></td></tr>
+          <tr><td>#10</td><td>3 bd Gambetta</td><td>1</td><td><a onclick="openGestionForm('#10')">Modifier</a> · <a onclick="openShare('#10')">Partager</a></td></tr>
+        </table>
+      </div>
+
+      <div id="gestion-form" style="display:none;">
+        <h3 id="gestion-form-title">Créer un dossier</h3>
+        <div class="field"><span class="label">Bien</span><input type="text" id="f-bien" placeholder="Adresse du bien"></div>
+        <div class="field"><span class="label">Description</span><input type="text" id="f-desc" placeholder="Description du bien"></div>
+        <div class="field"><span class="label">Information bien</span><input type="text" id="f-info" placeholder="Surface, loyer, charges..."></div>
+        <div class="field"><span class="label">Conditions requises</span><input type="text" id="f-cond" placeholder="CDI, garant, revenus..."></div>
+        <div class="field"><span class="label">Photos</span><input type="text" id="f-photos" placeholder="Photos jointes"></div>
+        <div class="field"><span class="label">Le propriétaire participe-t-il au choix des locataires ?</span>
+          <label><input type="radio" name="f-prop" checked> Oui</label> &nbsp;
+          <label><input type="radio" name="f-prop"> Non</label>
+        </div>
+        <div class="row">
+          <span class="btn" onclick="saveGestion()">Enregistrer</span>
+          <span class="btn secondary" onclick="cancelGestion()">Annuler</span>
+        </div>
+      </div>
+
+      <div id="gestion-share" style="display:none;">
+        <h3 id="share-title">Partager le dossier</h3>
+        <p class="sub">Partager le dossier avec plusieurs candidats.</p>
+        <div id="share-candidates"></div>
+        <div class="field" style="margin-top:12px;"><span class="label">Email du candidat</span><input type="text" id="s-email" placeholder="candidat@exemple.fr"></div>
+        <div class="row">
+          <span class="btn" onclick="addCandidate()">Ajouter</span>
+          <span class="btn" onclick="sendShare()">Envoyer les invitations</span>
+          <span class="btn secondary" onclick="cancelShare()">Fermer</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dossiers en cours -->
+    <div class="page" id="page-agence-dossiers">
+      <h2>Dossiers en cours</h2>
+      <p class="sub">Dossiers avec un parcours en cours.</p>
+      <table>
+        <tr><th>Réf</th><th>Bien</th><th>Candidats</th><th>Étape</th><th>Statut</th><th></th></tr>
+        <tr><td>#13</td><td>5 quai de la Loire</td><td>1</td><td>2 / 8</td><td><a onclick="openDossier()">Candidature reçue</a></td><td><a onclick="openShare('#13')">Partager</a></td></tr>
+        <tr><td>#12</td><td>12 rue des Lilas</td><td>2</td><td>3 / 8</td><td><a onclick="openDossier()">À vérifier</a></td><td><a onclick="openShare('#12')">Partager</a></td></tr>
+        <tr><td>#11</td><td>8 av. Victor Hugo</td><td>1</td><td>4 / 8</td><td><a onclick="openDossier()">Visite</a></td><td><a onclick="openShare('#11')">Partager</a></td></tr>
+        <tr><td>#10</td><td>3 bd Gambetta</td><td>1</td><td>8 / 8</td><td><span class="pill">Clôturé</span></td><td><a onclick="openShare('#10')">Partager</a></td></tr>
+      </table>
+    </div>
+
+    <!-- Locataires -->
+    <div class="page" id="page-agence-locataires">
+      <h2>Locataires</h2>
+      <table>
+        <tr><th>Nom</th><th>Email</th><th>Dossier</th></tr>
+        <tr><td>M. Martin</td><td>m.martin@x.fr</td><td>#12</td></tr>
+        <tr><td>Mme Dupont</td><td>j.dupont@x.fr</td><td>#11</td></tr>
+        <tr><td>M. Petit</td><td>p.petit@x.fr</td><td>#10</td></tr>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- ================= ESPACE LOCATAIRE ================= -->
+<div class="app" id="app-locataire">
+  <div class="topbar">
+    <span class="brand">Legiflux — Espace locataire</span>
+    <span class="spacer"></span>
+    <span class="user">M. Martin</span>
+    <span class="btn secondary" onclick="showApp('role')">Changer d'espace</span>
+  </div>
+  <div class="menu" id="menu-locataire">
+    <a data-page="locataire-dashboard" onclick="goto('locataire','locataire-dashboard')">Tableau de bord</a>
+    <a data-page="locataire-ged" onclick="goto('locataire','locataire-ged')">Coffre fort</a>
+    <a data-page="locataire-dossiers" onclick="goto('locataire','locataire-dossiers')">Dossiers</a>
+    <a data-page="locataire-compte" onclick="goto('locataire','locataire-compte')">Mon compte</a>
+  </div>
+  <main>
+    <!-- Dashboard -->
+    <div class="page" id="page-locataire-dashboard">
+      <h2>Tableau de bord</h2>
+      <p class="sub">Résumé des actions en cours et de l'activité.</p>
+      <div class="card"><div class="title">Répondre à une annonce</div>
+        <p>Vous avez vu une annonce ? Scannez le QR code ou saisissez son numéro.</p>
+        <span class="btn" onclick="openCandidature()">Répondre à une offre</span>
+      </div>
+      <div class="card"><div class="title">Actions en cours</div>
+        <ul><li>Dossier #12 — compléter mes informations</li><li>Répondre à la visite proposée</li></ul>
+      </div>
+      <div class="card"><div class="title">Activité récente</div>
+        <ul>
+          <li>Agence Alpha a accepté le dossier (hier)</li>
+          <li>Invitation reçue pour 12 rue des Lilas (lundi)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Dossiers -->
+    <div class="page" id="page-locataire-dossiers">
+      <h2>Dossiers</h2>
+      <table>
+        <tr><th>Réf</th><th>Agence</th><th>Étape</th><th>Statut</th></tr>
+        <tr><td>#12</td><td>Agence Alpha</td><td>2 / 8</td><td><a onclick="openDossier()">Infos à remplir</a></td></tr>
+        <tr><td>#8</td><td>Agence Beta</td><td>4 / 8</td><td><a onclick="openDossier()">Visite</a></td></tr>
+      </table>
+    </div>
+
+    <!-- Coffre fort -->
+    <div class="page" id="page-locataire-ged">
+      <h2>Coffre fort</h2>
+      <p class="sub">Mes documents — je reste propriétaire de mes pièces.</p>
+      <div class="card"><div class="title">Identité</div>
+        <ul><li>Pièce d'identité — <span class="pill">déposée</span></li><li>Justificatif de domicile — <span class="pill">déposée</span></li></ul>
+      </div>
+      <div class="card"><div class="title">Travail</div>
+        <ul><li>Contrat de travail — <span class="pill">déposée</span></li><li>3 derniers bulletins de salaire — <span class="pill">à déposer</span></li></ul>
+      </div>
+      <div class="card"><div class="title">Impôts</div>
+        <ul><li>Dernier avis d'imposition — <span class="pill">à déposer</span></li></ul>
+      </div>
+      <div class="card"><div class="title">Bail</div>
+        <ul><li>Contrat de bail — <span class="pill">déposée</span></li><li>État des lieux d'entrée — <span class="pill">à déposer</span></li></ul>
+      </div>
+      <div class="card"><div class="title">Quittances</div>
+        <ul><li>Quittance de loyer — <span class="pill">déposée</span></li></ul>
+      </div>
+      <div class="card"><div class="title">Assurances</div>
+        <ul><li>Attestation d'assurance habitation — <span class="pill">déposée</span></li></ul>
+      </div>
+      <div class="card"><div class="title">Garant</div>
+        <ul>
+          <li>Pièce d'identité du garant — <span class="pill">déposée</span></li>
+          <li>Justificatif de revenus du garant — <span class="pill">à déposer</span></li>
+        </ul>
+        <div class="row" style="margin-top:8px;">
+          <span class="btn secondary" onclick="inviteGarant()">Inviter mon garant</span>
+        </div>
+      </div>
+      <div class="row"><span class="btn secondary">+ Déposer un document</span></div>
+      <p class="hint">Les pièces déposées une fois sont réutilisables pour d'autres démarches.</p>
+    </div>
+
+    <!-- Mon compte -->
+    <div class="page" id="page-locataire-compte">
+      <h2>Mon compte</h2>
+      <p class="sub">Gérer mes informations personnelles.</p>
+      <div class="field"><span class="label">Genre</span><input type="text" value="Monsieur"></div>
+      <div class="field"><span class="label">Nom</span><input type="text" value="Martin"></div>
+      <div class="field"><span class="label">Prénom</span><input type="text" value="Marc"></div>
+      <div class="field"><span class="label">Téléphone</span><input type="text" value="06 12 34 56 78"></div>
+      <div class="field"><span class="label">Adresse</span><input type="text" value="4 rue de la Paix, 75002 Paris"></div>
+      <div class="row">
+        <span class="btn">Enregistrer</span>
+        <span class="btn secondary">Annuler</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= ESPACE GARANT ================= -->
+<div class="app" id="app-garant">
+  <div class="topbar">
+    <span class="brand">Legiflux — Espace garant</span>
+    <span class="spacer"></span>
+    <span class="user">Mme Durand</span>
+    <span class="btn secondary" onclick="showApp('role')">Changer d'espace</span>
+  </div>
+  <div class="menu" id="menu-garant">
+    <a data-page="garant-dashboard" onclick="goto('garant','garant-dashboard')">Tableau de bord</a>
+    <a data-page="garant-dossiers" onclick="goto('garant','garant-dossiers')">Dossiers</a>
+    <a data-page="garant-ged" onclick="goto('garant','garant-ged')">Coffre fort</a>
+    <a data-page="garant-compte" onclick="goto('garant','garant-compte')">Mon compte</a>
+  </div>
+  <main>
+    <!-- Dashboard -->
+    <div class="page" id="page-garant-dashboard">
+      <h2>Tableau de bord</h2>
+      <p class="sub">Résumé des actions en cours et de l'activité.</p>
+      <div class="card"><div class="title">Actions en cours</div>
+        <ul><li>Dossier #12 — déposer mes documents garant</li></ul>
+      </div>
+      <div class="card"><div class="title">Activité récente</div>
+        <ul><li>Invitation reçue pour 12 rue des Lilas (lundi)</li></ul>
+      </div>
+    </div>
+
+    <!-- Dossiers -->
+    <div class="page" id="page-garant-dossiers">
+      <h2>Dossiers</h2>
+      <p class="sub">Invitations reçues.</p>
+      <table>
+        <tr><th>Réf</th><th>Bien</th><th>Locataire</th><th>Statut</th></tr>
+        <tr><td>#12</td><td>12 rue des Lilas</td><td>M. Martin</td><td><a onclick="openDossier()">Voir le dossier</a></td></tr>
+      </table>
+    </div>
+
+    <!-- Coffre fort -->
+    <div class="page" id="page-garant-ged">
+      <h2>Coffre fort</h2>
+      <p class="sub">Documents garant.</p>
+      <div class="card"><div class="title">Identité</div>
+        <ul><li>Pièce d'identité — <span class="pill">déposée</span></li></ul>
+      </div>
+      <div class="card"><div class="title">Revenus</div>
+        <ul><li>Justificatif de revenus — <span class="pill">à déposer</span></li><li>Dernier avis d'imposition — <span class="pill">à déposer</span></li></ul>
+      </div>
+      <div class="row"><span class="btn secondary">+ Déposer un document</span></div>
+    </div>
+
+    <!-- Mon compte -->
+    <div class="page" id="page-garant-compte">
+      <h2>Mon compte</h2>
+      <p class="sub">Gérer mes informations personnelles.</p>
+      <div class="field"><span class="label">Genre</span><input type="text" value="Madame"></div>
+      <div class="field"><span class="label">Nom</span><input type="text" value="Durand"></div>
+      <div class="field"><span class="label">Prénom</span><input type="text" value="Sophie"></div>
+      <div class="field"><span class="label">Téléphone</span><input type="text" value="06 98 76 54 32"></div>
+      <div class="field"><span class="label">Adresse</span><input type="text" value="2 rue des Peupliers, 69003 Lyon"></div>
+      <div class="row">
+        <span class="btn">Enregistrer</span>
+        <span class="btn secondary">Annuler</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= ESPACE PROPRIETAIRE ================= -->
+<div class="app" id="app-proprietaire">
+  <div class="topbar">
+    <span class="brand">Legiflux — Espace propriétaire</span>
+    <span class="spacer"></span>
+    <span class="user">M. Proprio</span>
+    <span class="btn secondary" onclick="showApp('role')">Changer d'espace</span>
+  </div>
+  <div class="menu" id="menu-proprietaire">
+    <a data-page="proprietaire-dashboard" onclick="goto('proprietaire','proprietaire-dashboard')">Tableau de bord</a>
+    <a data-page="proprietaire-biens" onclick="goto('proprietaire','proprietaire-biens')">Mes biens</a>
+    <a data-page="proprietaire-compte" onclick="goto('proprietaire','proprietaire-compte')">Mon compte</a>
+  </div>
+  <main>
+    <!-- Dashboard -->
+    <div class="page" id="page-proprietaire-dashboard">
+      <h2>Tableau de bord</h2>
+      <p class="sub">Résumé des actions en cours et de l'activité.</p>
+      <div class="card"><div class="title">Avis demandés</div>
+        <ul>
+          <li>12 rue des Lilas — 2 candidats à départager — <a onclick="openAvis()">Donner mon avis</a></li>
+        </ul>
+      </div>
+      <div class="card"><div class="title">Activité récente</div>
+        <ul><li>Invitation reçue de l'agence Alpha (lundi)</li></ul>
+      </div>
+    </div>
+
+    <!-- Mes biens -->
+    <div class="page" id="page-proprietaire-biens">
+      <h2>Mes biens</h2>
+      <p class="sub">Biens vus à travers les dossiers.</p>
+      <table>
+        <tr><th>Bien</th><th>Dossier</th><th>Candidats</th><th>Statut</th></tr>
+        <tr><td>12 rue des Lilas</td><td>#12</td><td>2</td><td><a onclick="openAvis()">Avis demandé</a></td></tr>
+        <tr><td>8 av. Victor Hugo</td><td>#11</td><td>1</td><td><span class="pill">En cours</span></td></tr>
+      </table>
+    </div>
+
+    <!-- Mon compte -->
+    <div class="page" id="page-proprietaire-compte">
+      <h2>Mon compte</h2>
+      <p class="sub">Gérer mes informations personnelles.</p>
+      <div class="field"><span class="label">Genre</span><input type="text" value="Monsieur"></div>
+      <div class="field"><span class="label">Nom</span><input type="text" value="Proprio"></div>
+      <div class="field"><span class="label">Prénom</span><input type="text" value="Paul"></div>
+      <div class="field"><span class="label">Téléphone</span><input type="text" value="06 11 22 33 44"></div>
+      <div class="field"><span class="label">Adresse</span><input type="text" value="1 avenue des Champs, 75008 Paris"></div>
+      <div class="row">
+        <span class="btn">Enregistrer</span>
+        <span class="btn secondary">Annuler</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= AVIS PROPRIETAIRE (choix locataire) ================= -->
+<div class="app" id="app-avis">
+  <div class="topbar">
+    <span class="brand">Legiflux — Avis sur les candidats</span>
+    <span class="spacer"></span>
+    <span class="btn secondary" onclick="closeAvis()">← Retour</span>
+  </div>
+  <main>
+    <h2>Bien : 12 rue des Lilas</h2>
+    <p class="sub">L'agence vous demande votre avis sur les candidats ci-dessous.</p>
+
+    <div class="card">
+      <div class="title">Candidat 1 — M. Martin</div>
+      <ul>
+        <li>Situation : CDI, cadre</li>
+        <li>Revenus : 3 200 € / mois</li>
+        <li>Garant : oui</li>
+      </ul>
+      <div class="row">
+        <span class="btn secondary" onclick="openDossier()">Voir le dossier</span>
+        <span class="btn" onclick="choisir('M. Martin')">Choisir ce candidat</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Candidat 2 — M. Durand</div>
+      <ul>
+        <li>Situation : CDD</li>
+        <li>Revenus : 2 400 € / mois</li>
+        <li>Garant : non</li>
+      </ul>
+      <div class="row">
+        <span class="btn secondary" onclick="openDossier()">Voir le dossier</span>
+        <span class="btn" onclick="choisir('M. Durand')">Choisir ce candidat</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= CANDIDATURE SPONTANEE (annonce / QR) ================= -->
+<div class="app" id="app-candidature">
+  <div class="topbar">
+    <span class="brand">Legiflux — Répondre à une annonce</span>
+    <span class="spacer"></span>
+    <span class="btn secondary" onclick="closeCandidature()">← Retour</span>
+  </div>
+  <main>
+    <h2>Répondre à une offre immobilière</h2>
+    <p class="sub">Depuis une annonce : QR code ou numéro d'identification.</p>
+
+    <div class="stepper">
+      <div class="step" id="cand-s0"><span class="num">1</span><h4>Identifiant</h4></div>
+      <div class="step" id="cand-s1"><span class="num">2</span><h4>Informations</h4></div>
+      <div class="step" id="cand-s2"><span class="num">3</span><h4>Validation</h4></div>
+    </div>
+
+    <div class="step-pane" id="cand-p0">
+      <h3>Étape 1 — Identifiant de l'annonce</h3>
+      <div class="field"><span class="label">Numéro d'identification</span><input type="text" placeholder="Ex. LF-2026-000123"></div>
+      <div class="row">
+        <span class="btn secondary">Scanner le QR code</span>
+        <span class="btn" onclick="candMove(1)">Continuer</span>
+      </div>
+    </div>
+
+    <div class="step-pane" id="cand-p1" style="display:none;">
+      <h3>Étape 2 — Informations à renseigner</h3>
+      <div class="field"><span class="label">Identité / situation</span><input type="text" placeholder="Nom, prénom, situation familiale"></div>
+      <div class="field"><span class="label">Revenus</span><input type="text" placeholder="Salaire, contrat..."></div>
+      <div class="field"><span class="label">Garant</span><input type="text" placeholder="Nom du garant (optionnel)"></div>
+      <p class="label">Pièces justificatives :</p>
+      <ul><li>Pièce d'identité — <span class="pill">à déposer</span></li><li>Justificatif de domicile — <span class="pill">à déposer</span></li><li>Justificatif de revenus — <span class="pill">à déposer</span></li></ul>
+      <div class="row">
+        <span class="btn secondary">+ Déposer une pièce</span>
+        <span class="btn" onclick="candMove(1)">Valider</span>
+      </div>
+    </div>
+
+    <div class="step-pane" id="cand-p2" style="display:none;">
+      <h3>Étape 3 — Validation</h3>
+      <div class="card">Votre candidature a été envoyée.</div>
+      <div class="card">Une notification a été envoyée à l'agence.</div>
+      <p class="hint">L'agence va traiter votre dossier — vous suivrez ensuite le parcours habituel.</p>
+      <div class="row">
+        <span class="btn" onclick="openDossier()">Suivre mon dossier</span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <span class="btn secondary" id="cand-prev" onclick="candMove(-1)">← Précédent</span>
+      <span class="btn" id="cand-next" onclick="candMove(1)">Suivant →</span>
+    </div>
+  </main>
+</div>
+
+<!-- ================= DETAIL DOSSIER (parcours 8 étapes) ================= -->
+<div class="app" id="app-dossier">
+  <div class="topbar">
+    <span class="brand">Legiflux — Dossier #12</span>
+    <span class="spacer"></span>
+    <span class="btn secondary" onclick="closeDossier()">← Retour</span>
+  </div>
+  <main>
+    <h2>Dossier #12 — 12 rue des Lilas</h2>
+    <p class="sub">Parcours en 8 étapes, visible des trois espaces.</p>
+
+    <div class="card" id="dossier-recap"></div>
+
+    <div class="stepper" id="stepper"></div>
+
+    <div class="step-pane" id="step-pane"></div>
+
+    <div class="nav-row">
+      <span class="btn secondary" id="btn-prev" onclick="moveStep(-1)">← Précédent</span>
+      <span class="btn" id="btn-next" onclick="moveStep(1)">Suivant →</span>
+    </div>
+  </main>
+</div>
+
+<script>
+  var currentRole = null;
+  var pendingRole = null;
+  var currentPage = null;
+  var currentStep = 0;
+
+  var steps = [
+    {
+      title: "Invitation",
+      actor: "agence",
+      last: "Création du dossier et invitation envoyée.",
+      side: "L'agence crée le dossier et invite le locataire par email.",
+      html: function () {
+        return [
+          '<h3>Étape 1 — Invitation</h3>',
+          '<p class="label">Informations remplies par l\'agence :</p>',
+          '<div class="field"><span class="label">Description</span><input type="text" value="Appartement 3 pièces, lumineux, 3e étage avec ascenseur."></div>',
+          '<div class="field"><span class="label">Information bien</span><input type="text" value="52 m² — loyer 950 € + 80 € charges"></div>',
+          '<div class="field"><span class="label">Conditions requises</span><input type="text" value="CDI ou garant, revenus ≥ 3x loyer."></div>',
+          '<div class="field"><span class="label">Photos</span><span class="pill">5 photos jointes</span> <span class="btn secondary">+ Ajouter</span></div>',
+          '<div class="field"><span class="label">Bien</span>12 rue des Lilas</div>',
+          '<div class="field"><span class="label">Email du locataire</span><input type="text" value="m.martin@x.fr"></div>',
+          '<div class="row"><span class="btn">Envoyer l\'invitation</span></div>',
+          '<p class="hint">Côté locataire : invitation reçue → Accepter / Refuser.</p>'
+        ].join('');
+      }
+    },
+    {
+      title: "Informations",
+      actor: "locataire",
+      also: "garant",
+      last: "Invitation acceptée par le locataire.",
+      side: "Le locataire renseigne ses infos et dépose ses pièces, puis valide.",
+      html: function () {
+        return [
+          '<h3>Étape 2 — Informations &amp; pièces justificatives</h3>',
+          '<div class="field"><span class="label">Identité / situation</span><input type="text" placeholder="Nom, prénom, situation familiale"></div>',
+          '<div class="field"><span class="label">Revenus</span><input type="text" placeholder="Salaire, contrat..."></div>',
+          '<div class="field"><span class="label">Garant</span><input type="text" placeholder="Nom du garant (optionnel)"></div>',
+          '<p class="label">Pièces justificatives :</p>',
+          '<ul><li>Pièce d\'identité — <span class="pill">déposée</span></li><li>Justificatif de domicile — <span class="pill">déposée</span></li><li>Justificatif de revenus — <span class="pill">à déposer</span></li></ul>',
+          '<div class="row"><span class="btn secondary">+ Déposer une pièce</span><span class="btn">Valider et demander la validation</span></div>',
+          '<p class="hint">→ une notification part vers l\'agence.</p>'
+        ].join('');
+      }
+    },
+    {
+      title: "Acceptation agence",
+      actor: "agence",
+      last: "Le locataire a déposé ses pièces et demandé validation.",
+      side: "L'agence vérifie, fait ses retours et accepte ou refuse.",
+      html: function () {
+        return [
+          '<h3>Étape 3 — Acceptation par l\'agence</h3>',
+          '<div class="card">Notification : « Le dossier #12 est prêt à être vérifié. »</div>',
+          '<div class="field"><span class="label">Retour / commentaire</span><input type="text" placeholder="Commentaire pour le locataire"></div>',
+          '<div class="row"><span class="btn">Accepter</span><span class="btn secondary">Refuser</span></div>'
+        ].join('');
+      }
+    },
+    {
+      title: "Proposition de visite",
+      actor: "agence",
+      last: "Dossier accepté par l'agence.",
+      side: "L'agence propose une date de visite.",
+      html: function () {
+        return [
+          '<h3>Étape 4 — Proposition de visite</h3>',
+          '<div class="field"><span class="label">Date de visite</span><input type="text" value="Jeudi 20 — 14h00"></div>',
+          '<div class="row"><span class="btn">Proposer la date</span></div>',
+          '<p class="hint">→ une notification part vers le locataire.</p>'
+        ].join('');
+      }
+    },
+    {
+      title: "Visite",
+      actor: "locataire",
+      last: "Date de visite proposée par l'agence.",
+      side: "Le locataire répond et la visite a lieu.",
+      html: function () {
+        return [
+          '<h3>Étape 5 — Visite</h3>',
+          '<div class="field"><span class="label">Date proposée</span>Jeudi 20 — 14h00</div>',
+          '<div class="row"><span class="btn">Accepter la date</span><span class="btn secondary">Proposer une autre date</span></div>',
+          '<div class="card" style="margin-top:12px;">Visite effectuée ✓</div>'
+        ].join('');
+      }
+    },
+    {
+      title: "Réponse locataire",
+      actor: "locataire",
+      last: "Visite effectuée.",
+      side: "Après la visite, le locataire donne sa réponse.",
+      html: function () {
+        return [
+          '<h3>Étape 6 — Réponse du locataire</h3>',
+          '<div class="row"><span class="btn">Intéressé</span><span class="btn secondary">Pas intéressé</span></div>'
+        ].join('');
+      }
+    },
+    {
+      title: "Réponse agence",
+      actor: "agence",
+      last: "Le locataire a donné sa réponse.",
+      side: "L'agence peut confirmer.",
+      html: function () {
+        return [
+          '<h3>Étape 7 — Réponse de l\'agence</h3>',
+          '<div class="row"><span class="btn">Confirmer</span></div>'
+        ].join('');
+      }
+    },
+    {
+      title: "Clôture",
+      actor: "agence",
+      last: "L'agence a confirmé.",
+      side: "Clôture du dossier.",
+      html: function () {
+        return [
+          '<h3>Étape 8 — Clôture</h3>',
+          '<div class="card">Dossier clôturé ✓</div>',
+          '<p class="hint">Le dossier est terminé.</p>'
+        ].join('');
+      }
+    }
+  ];
+
+  function showApp(name) {
+    var apps = document.querySelectorAll('.app');
+    for (var i = 0; i < apps.length; i++) apps[i].classList.remove('active');
+    document.getElementById('app-' + name).classList.add('active');
+  }
+
+  function enter(role) {
+    currentRole = role;
+    showApp(role);
+    goto(role, role + '-dashboard');
+  }
+
+  function pickRole(role) {
+    pendingRole = role;
+    var names = { agence: 'Espace agence', locataire: 'Espace locataire', garant: 'Espace garant', proprietaire: 'Espace propriétaire' };
+    document.getElementById('login-sub').textContent = 'Connexion — ' + names[role];
+    showApp('login');
+  }
+
+  function login() {
+    enter(pendingRole || 'agence');
+  }
+
+  function goto(role, page) {
+    currentRole = role;
+    currentPage = page;
+    var menu = document.getElementById('menu-' + role);
+    var links = menu.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      links[i].classList.toggle('active', links[i].getAttribute('data-page') === page);
+    }
+    var pages = document.querySelectorAll('#app-' + role + ' .page');
+    for (var j = 0; j < pages.length; j++) {
+      pages[j].style.display = pages[j].id === 'page-' + page ? 'block' : 'none';
+    }
+  }
+
+  function openDossier() {
+    currentStep = 0;
+    showApp('dossier');
+    renderStep();
+  }
+
+  function closeDossier() {
+    showApp(currentRole || 'agence');
+  }
+
+  var candStep = 0;
+
+  function openCandidature() {
+    candStep = 0;
+    showApp('candidature');
+    candRender();
+  }
+
+  function closeCandidature() {
+    showApp(currentRole || 'locataire');
+  }
+
+  function openAvis() {
+    showApp('avis');
+  }
+
+  function closeAvis() {
+    showApp('proprietaire');
+  }
+
+  function choisir(nom) {
+    alert('Avis envoyé à l\'agence : ' + nom + ' choisi.');
+    showApp('proprietaire');
+  }
+
+  function candMove(d) {
+    var n = candStep + d;
+    if (n < 0 || n > 2) return;
+    candStep = n;
+    candRender();
+  }
+
+  function candRender() {
+    for (var i = 0; i < 3; i++) {
+      var p = document.getElementById('cand-p' + i);
+      p.style.display = (i === candStep) ? 'block' : 'none';
+      var s = document.getElementById('cand-s' + i);
+      s.className = 'step' + (i === candStep ? ' current' : (i < candStep ? ' done' : ''));
+    }
+    document.getElementById('cand-prev').style.visibility = candStep === 0 ? 'hidden' : 'visible';
+    document.getElementById('cand-next').style.visibility = candStep === 2 ? 'hidden' : 'visible';
+  }
+
+  var gestionData = {
+    '#12': { bien: '12 rue des Lilas', desc: 'Appartement 3 pièces, lumineux, 3e étage.', info: '52 m² — loyer 950 € + 80 € charges', cond: 'CDI ou garant, revenus ≥ 3x loyer', photos: '5 photos jointes' },
+    '#11': { bien: '8 av. Victor Hugo', desc: 'Studio rénové.', info: '24 m² — loyer 620 €', cond: 'Garant demandé', photos: '3 photos jointes' },
+    '#10': { bien: '3 bd Gambetta', desc: 'T2 avec balcon.', info: '40 m² — loyer 780 €', cond: 'CDI', photos: '4 photos jointes' }
+  };
+
+  function openGestionForm(ref) {
+    document.getElementById('gestion-list').style.display = 'none';
+    document.getElementById('gestion-form').style.display = 'block';
+    document.getElementById('gestion-form-title').textContent = ref ? 'Modifier le dossier ' + ref : 'Créer un dossier';
+    var d = ref ? gestionData[ref] : null;
+    document.getElementById('f-bien').value = d ? d.bien : '';
+    document.getElementById('f-desc').value = d ? d.desc : '';
+    document.getElementById('f-info').value = d ? d.info : '';
+    document.getElementById('f-cond').value = d ? d.cond : '';
+    document.getElementById('f-photos').value = d ? d.photos : '';
+  }
+
+  function cancelGestion() {
+    document.getElementById('gestion-form').style.display = 'none';
+    document.getElementById('gestion-list').style.display = 'block';
+  }
+
+  function saveGestion() {
+    cancelGestion();
+  }
+
+  var shareData = {
+    '#12': ['m.martin@x.fr', 'a.duval@x.fr'],
+    '#11': ['j.dupont@x.fr'],
+    '#10': ['p.petit@x.fr']
+  };
+
+  function openShare(ref) {
+    goto('agence', 'agence-gestion');
+    document.getElementById('gestion-list').style.display = 'none';
+    document.getElementById('gestion-form').style.display = 'none';
+    document.getElementById('gestion-share').style.display = 'block';
+    document.getElementById('share-title').textContent = 'Partager le dossier ' + ref;
+    window._shareRef = ref;
+    renderCandidates();
+  }
+
+  function renderCandidates() {
+    var list = shareData[window._shareRef] || [];
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      html += '<div class="card">' + list[i] + ' — <span class="pill">invité</span></div>';
+    }
+    if (!list.length) html = '<p class="hint">Aucun candidat pour le moment.</p>';
+    document.getElementById('share-candidates').innerHTML = html;
+  }
+
+  function addCandidate() {
+    var el = document.getElementById('s-email');
+    var email = el.value.trim();
+    if (!email) return;
+    if (!shareData[window._shareRef]) shareData[window._shareRef] = [];
+    shareData[window._shareRef].push(email);
+    el.value = '';
+    renderCandidates();
+  }
+
+  function sendShare() {
+    alert('Invitations envoyées aux candidats.');
+    cancelShare();
+  }
+
+  function cancelShare() {
+    document.getElementById('gestion-share').style.display = 'none';
+    document.getElementById('gestion-list').style.display = 'block';
+  }
+
+  function inviteGarant() {
+    alert('Démo : le locataire invite son garant par email → il rejoindra le dossier.');
+  }
+
+  function renderStep() {
+    var st = document.getElementById('stepper');
+    var html = '';
+    for (var i = 0; i < steps.length; i++) {
+      var cls = '';
+      if (i === currentStep) cls = 'current';
+      else if (i < currentStep) cls = 'done';
+      html += '<div class="step ' + cls + '" onclick="setStep(' + i + ')"><span class="num">' + (i + 1) + '</span><h4>' + steps[i].title + '</h4></div>';
+    }
+    st.innerHTML = html;
+    document.getElementById('step-pane').innerHTML = steps[currentStep].html();
+    document.getElementById('btn-prev').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+    document.getElementById('btn-next').style.visibility = currentStep === steps.length - 1 ? 'hidden' : 'visible';
+    renderRecap();
+  }
+
+  function renderRecap() {
+    var s = steps[currentStep];
+    var roleNames = { agence: 'agence', locataire: 'locataire', garant: 'garant' };
+    var mine = s.actor === currentRole || (s.also && s.also === currentRole);
+    var html = '<div class="title">Récapitulatif</div>';
+    html += '<ul>';
+    html += '<li><b>Étape en cours :</b> ' + (currentStep + 1) + ' — ' + s.title + '</li>';
+    html += '<li><b>Dernière action :</b> ' + s.last + '</li>';
+    html += '<li><b>Prochaine action :</b> ' + s.side + '</li>';
+    if (mine) {
+      html += '<li><b style="color:#900;">À vous de jouer</b> — cette action est de votre côté.</li>';
+    } else {
+      html += '<li><b>En attente</b> — action du côté de l\'espace ' + (roleNames[s.actor] || s.actor) + '.</li>';
+    }
+    html += '</ul>';
+    document.getElementById('dossier-recap').innerHTML = html;
+  }
+
+  function setStep(i) {
+    currentStep = i;
+    renderStep();
+  }
+
+  function moveStep(d) {
+    var n = currentStep + d;
+    if (n < 0 || n >= steps.length) return;
+    currentStep = n;
+    renderStep();
+  }
+
+  // état initial
+  showApp('role');
+</script>
+
+</body>
+</html>

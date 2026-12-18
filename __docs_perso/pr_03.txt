@@ -28,3 +28,14 @@ Ajouter une dernière "Cloture" pour le parcours, dans tous les espaces.
 
 
 Ajouter une étape de proposition de date de visite, débord par l'agence,
+
+===
+
+Regarder le dossier old/_ecrans.
+Regarder les maquette et s'en inspirer pour design ma maquette.
+Il faut commencer une maquette le plus fidèle possible des écrans finaux.
+- très joli
+- responsive
+
+
+

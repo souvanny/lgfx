@@ -3,1002 +3,1250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Legiflux — Maquette</title>
+<title>Légiflux — Maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --border: #999;
-    --muted: #777;
-    --bg: #fafafa;
-    --box: #fff;
-    --accent: #333;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    background: var(--bg);
-    color: #222;
-  }
-  a { color: inherit; }
+:root{
+  --navy:#0f2b46; --navy-2:#153757; --navy-3:#1c4569;
+  --teal:#2a8b86; --teal-d:#1f706c; --teal-50:#eef7f6; --teal-100:#d8efec; --teal-200:#b4dfda;
+  --bg:#f2f5f8; --card:#fff; --line:#e2e8ee; --line-2:#eef2f6;
+  --ink:#13263a; --ink-2:#34495e; --muted:#6b7c8f;
+  --amber:#c98a1f; --amber-50:#fdf4e4; --red:#d4504a; --red-50:#fdeeed;
+  --green:#2e9a6a; --green-50:#e7f6ee; --violet:#6f58c4; --violet-50:#f0edfb;
+  --r:16px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(16,38,58,.04),0 6px 20px rgba(16,38,58,.05);
+  --shadow-lg:0 20px 50px rgba(16,38,58,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none;cursor:pointer}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hidden{display:none!important}
 
-  .app {
-    display: none;
-  }
-  .app.active { display: block; }
+/* ---------- Logo ---------- */
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#fff}
+.logo .mark{width:36px;height:36px;border:2.5px solid #5ec7bf;border-radius:8px;display:grid;place-items:center;font-size:19px;font-weight:700;color:#fff}
+.logo b{color:#5ec7bf;font-weight:800}
+.logo.dark{color:var(--navy)} .logo.dark .mark{color:var(--navy);border-color:var(--teal)} .logo.dark b{color:var(--teal)}
 
-  .topbar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 10px 20px;
-    border-bottom: 1px solid var(--border);
-    background: var(--box);
-  }
-  .topbar .brand { font-weight: 700; font-size: 16px; }
-  .topbar .spacer { flex: 1; }
-  .topbar .user { font-size: 13px; color: var(--muted); }
+/* ---------- Demo bar ---------- */
+.demobar{background:#0b1f33;color:#c9d6e3;font-size:13px;display:flex;align-items:center;gap:14px;padding:9px 22px;position:sticky;top:0;z-index:60}
+.demobar strong{color:#fff}
+.demobar .sp{flex:1}
+.demobar select{background:var(--navy-2);color:#fff;border:1px solid #3a5878;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
+@media(max-width:760px){.demobar .txt{display:none}.demobar{padding:8px 14px}}
 
-  .menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 10px 20px;
-    border-bottom: 1px solid var(--border);
-    background: #f4f4f4;
-  }
-  .menu a {
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 5px 12px;
-    font-size: 13px;
-    text-decoration: none;
-    background: var(--box);
-    cursor: pointer;
-  }
-  .menu a.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+/* ---------- Buttons / chips ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px;background:var(--teal);color:#fff;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--teal-d)}
+.btn svg.i{width:18px;height:18px}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal-d)}
+.btn.soft{background:var(--teal-50);color:var(--teal-d)}
+.btn.soft:hover{background:var(--teal-100)}
+.btn.danger{background:#fff;color:var(--red);border-color:#f1c6c3}
+.btn.danger:hover{background:var(--red-50)}
+.btn.navy{background:var(--navy)} .btn.navy:hover{background:var(--navy-3)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.btn.lg{padding:14px 22px;font-size:16px;border-radius:12px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.row.between{justify-content:space-between}
 
-  main { padding: 24px; max-width: 1000px; }
-  h2 { margin: 0 0 16px; font-size: 18px; }
-  .sub { color: var(--muted); font-size: 13px; margin: -8px 0 16px; }
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--line-2);color:var(--ink-2);white-space:nowrap}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.teal{background:var(--teal-50);color:var(--teal-d)}
+.chip.green{background:var(--green-50);color:var(--green)}
+.chip.amber{background:var(--amber-50);color:var(--amber)}
+.chip.red{background:var(--red-50);color:var(--red)}
+.chip.violet{background:var(--violet-50);color:var(--violet)}
+.chip.navy{background:#e6edf4;color:var(--navy)}
 
-  .field {
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 8px 10px;
-    margin-bottom: 10px;
-    font-size: 14px;
-    background: #fff;
-  }
-  .field input {
-    border: none;
-    outline: none;
-    font-size: 14px;
-    width: 100%;
-  }
-  .field .label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em}
+.page-title{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin:6px 0 6px;color:var(--navy)}
+.page-sub{color:var(--muted);margin:0}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
 
-  .btn {
-    display: inline-block;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #fff;
-    border-radius: 4px;
-    padding: 7px 14px;
-    font-size: 14px;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .btn.secondary { background: #fff; color: var(--accent); }
-  .btn:disabled { opacity: .4; cursor: not-allowed; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--teal-100);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.avatar.sm{width:30px;height:30px;font-size:11px}
+.avatar.lg{width:48px;height:48px;font-size:15px}
+.avatar.amber{background:#fbe8c6} .avatar.violet{background:#e3ddf7} .avatar.navy{background:#dbe5ef}
 
-  .label { font-size: 12px; color: var(--muted); }
-  ul { margin: 8px 0; padding-left: 18px; font-size: 14px; }
-  li { margin-bottom: 4px; }
+/* ---------- Cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.card.tint{background:linear-gradient(180deg,#f2faf9,#eaf6f4);border-color:var(--teal-200)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card-title{font-size:19px;font-weight:600;color:var(--navy)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g-main{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.stack>*+*{margin-top:20px}
 
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
-  th { background: #f0f0f0; }
-  td a { color: #0000cc; text-decoration: underline; cursor: pointer; }
+.stat{display:flex;align-items:center;gap:16px;padding:22px}
+.stat .ico{width:54px;height:54px;border-radius:12px;border:2px solid var(--teal);color:var(--teal);display:grid;place-items:center;background:var(--teal-50)}
+.stat .ico svg.i{width:24px;height:24px}
+.stat .ico.amber{border-color:var(--amber);color:var(--amber);background:var(--amber-50)}
+.stat .ico.red{border-color:var(--red);color:var(--red);background:var(--red-50)}
+.stat .num{font-size:32px;font-weight:700;line-height:1;color:var(--navy)}
+.stat .lbl{font-weight:600;margin-top:6px;font-size:14px}
+@media(max-width:640px){.stat{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}.stat .ico{width:44px;height:44px}.stat .num{font-size:26px}}
 
-  .pill {
-    display: inline-block;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1px 8px;
-    font-size: 12px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .card {
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-    font-size: 14px;
-    background: #fff;
-  }
-  .card .title { font-weight: 600; }
+/* ---------- App shell ---------- */
+.view{display:none}.view.active{display:block}
+.shell{display:flex;min-height:calc(100vh - 38px)}
+.sidebar{width:250px;flex:none;background:var(--navy);color:#c6d4e2;display:flex;flex-direction:column;padding:26px 16px 20px;position:sticky;top:38px;height:calc(100vh - 38px)}
+.sidebar .logo{padding:0 10px 34px}
+.side-nav a{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:4px;border-radius:10px;color:#d5e0ea;font-size:15px;font-weight:500;white-space:nowrap;border-left:3px solid transparent}
+.side-nav a:hover{background:rgba(255,255,255,.06)}
+.side-nav a.active{background:var(--navy-3);color:#fff;border-left-color:#5ec7bf}
+.side-nav a .badge{margin-left:auto;background:#5ec7bf;color:var(--navy);border-radius:999px;font-size:11px;font-weight:700;padding:1px 8px}
+.sidebar .foot{margin-top:auto;padding:12px 14px;font-size:13px;color:#8fa6bd;display:flex;align-items:center;gap:10px;cursor:pointer;border-radius:10px}
+.sidebar .foot:hover{background:rgba(255,255,255,.06);color:#fff}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:16px;background:#fff;border-bottom:1px solid var(--line);padding:16px 36px;position:sticky;top:38px;z-index:30}
+.search{flex:1;max-width:580px;display:flex;align-items:center;gap:10px;background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--muted)}
+.search input{border:0;background:transparent;outline:0;width:100%;font-size:14.5px}
+.topbar .sp{flex:1}
+.shell:not(.top) .topbar .sp{flex:0 0 0}
+.icon-btn{position:relative;width:40px;height:40px;border-radius:10px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink-2)}
+.icon-btn:hover{background:var(--line-2)}
+.icon-btn .pip{position:absolute;top:3px;right:3px;background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 5px;border:2px solid #fff}
+.me{display:flex;align-items:center;gap:12px}
+.me .nm{font-weight:600;font-size:14.5px;line-height:1.2}
+.me .sb{font-size:13px;color:var(--muted)}
+.burger{display:none}
+.content{padding:34px 36px 60px;max-width:1320px;width:100%}
 
-  .login-wrap {
-    margin: 80px auto;
-    background: var(--box);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 24px;
-  }
-  .login-wrap h1 { font-size: 20px; margin: 0 0 4px; }
-  .login-wrap .sub { margin: 0 0 20px; }
-  .login-wrap .btn { width: 100%; text-align: center; }
+/* top-nav layout (particuliers) */
+.shell.top{flex-direction:column}
+.shell.top .sidebar{display:none}
+.shell.top .topbar{padding:14px max(24px,calc((100vw - 1240px)/2))}
+.shell.top .topbar .search{display:none}
+.shell.top .topbar .logo{display:flex}
+.topbar .logo{display:none}
+.tabs{display:none;background:#fff;border-bottom:1px solid var(--line);padding:0 max(24px,calc((100vw - 1240px)/2));overflow-x:auto;scrollbar-width:none;position:sticky;top:109px;z-index:29}
+.tabs::-webkit-scrollbar{display:none}
+.shell.top .tabs{display:flex;gap:6px}
+.tabs a{padding:16px 18px;color:var(--ink-2);font-weight:600;font-size:14.5px;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tabs a:hover{color:var(--navy)}
+.tabs a.active{color:var(--navy);border-bottom-color:var(--teal)}
+.tabs a .badge{background:var(--teal);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.shell.top .content{margin:0 auto;max-width:1240px;padding:34px 24px 60px}
 
-  .role-choice { display: flex; gap: 16px; margin-top: 12px; }
-  .role-choice .card { flex: 1; cursor: pointer; }
-  .role-choice .card:hover { border-color: var(--accent); }
+@media(max-width:1023px){
+  .sidebar{position:fixed;left:0;top:0;height:100vh;z-index:80;transform:translateX(-100%);transition:transform .25s}
+  .shell.open .sidebar{transform:none;box-shadow:var(--shadow-lg)}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(11,31,51,.45);z-index:70}
+  .shell.open .scrim{display:block}
+  .burger{display:grid}
+  .topbar{padding:12px 18px;top:36px}
+  .topbar .logo{display:flex;font-size:19px}
+  .topbar .logo .mark{width:30px;height:30px;font-size:16px}
+  .shell:not(.top) .topbar .search{display:none}
+  .content{padding:24px 18px 50px}
+  .tabs{top:97px}
+}
+@media(max-width:640px){
+  .me .nm,.me .sb{display:none}
+  .topbar .help{display:none}
+  .tabs a{padding:14px 12px;font-size:14px}
+  .shell.top .content{padding:22px 16px 50px}
+  .card{padding:18px}
+}
 
-  /* Stepper */
-  .stepper { display: flex; gap: 6px; margin: 0 0 20px; flex-wrap: wrap; }
-  .step {
-    flex: 1 1 0;
-    min-width: 90px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px;
-    text-align: center;
-    font-size: 12px;
-    background: #fff;
-    cursor: pointer;
-  }
-  .step .num {
-    display: inline-block;
-    width: 22px; height: 22px;
-    line-height: 20px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    margin-bottom: 4px;
-  }
-  .step.current { background: #eef; border-color: var(--accent); }
-  .step.done { background: #efe; }
-  .step h4 { margin: 0 0 2px; font-size: 12px; }
+/* ---------- Lists ---------- */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line-2)}
+.li:first-child{border-top:0;padding-top:2px}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:600;font-size:14.5px}
+.li .s{font-size:13px;color:var(--muted)}
+.li .ic{width:38px;height:38px;border-radius:10px;background:var(--teal-50);color:var(--teal);display:grid;place-items:center;flex:none}
+.li .ic.amber{background:var(--amber-50);color:var(--amber)} .li .ic.red{background:var(--red-50);color:var(--red)} .li .ic.violet{background:var(--violet-50);color:var(--violet)}
+.timeline .li{position:relative}
+.tl-dot{width:12px;height:12px;border-radius:50%;border:3px solid var(--teal);background:#fff;flex:none;margin:0 13px}
 
-  .step-pane { border: 1px solid var(--border); border-radius: 6px; background: #fff; padding: 20px; }
-  .step-pane h3 { margin: 0 0 12px; font-size: 16px; }
-  .nav-row { display: flex; justify-content: space-between; margin-top: 16px; }
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.tbl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 18px;border-bottom:1px solid var(--line);background:#fbfcfd}
+.tbl td{padding:16px 18px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background .12s}
+.tbl tbody tr:hover{background:#f9fbfc}
+.who{display:flex;align-items:center;gap:12px}
+.who .t{font-weight:600}
+.who .s{font-size:12.5px;color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden;min-width:70px}
+.bar>i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar.amber>i{background:var(--amber)}
+.pct{font-weight:700;font-size:13px;margin-bottom:5px}
+@media(max-width:760px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{border:0;padding:6px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}
+  .tbl td::before{content:attr(data-label);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;text-align:left}
+  .tbl td.first{display:block;text-align:left;padding-bottom:8px}
+  .tbl td.first::before{display:none}
+  .tbl td.act{justify-content:flex-end}
+  .tbl td.act::before{display:none}
+}
 
-  .hint { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 8px; }
+/* ---------- Forms ---------- */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.field label .req{color:var(--red)}
+.field .help{font-size:12px;color:var(--muted)}
+.input,.select,textarea.input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;outline:0;transition:.15s;font-size:14.5px}
+.input:focus,.select:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-50)}
+textarea.input{min-height:90px;resize:vertical}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.fgrid .full{grid-column:1/-1}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--line-2);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 14px;font-weight:600;font-size:13.5px;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--teal-d);box-shadow:var(--shadow)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice .opt{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:.15s;background:#fff}
+.choice .opt:hover{border-color:var(--teal-200)}
+.choice .opt.on{border-color:var(--teal);background:var(--teal-50)}
+.choice .opt .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:2px}
+.choice .opt.on .rd{border:5px solid var(--teal)}
+.choice .opt .t{font-weight:600;font-size:14px}
+.choice .opt .s{font-size:12.5px;color:var(--muted)}
+@media(max-width:520px){.choice{grid-template-columns:1fr}}
+.toggle{width:44px;height:26px;border-radius:99px;background:#cfd8e1;position:relative;flex:none;cursor:pointer;transition:.2s;border:0}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--teal)} .toggle.on::after{left:21px}
+.check{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:#fff}
+.check .bx{width:20px;height:20px;border-radius:6px;border:2px solid #c4ced8;display:grid;place-items:center;flex:none;color:#fff}
+.check.on{border-color:var(--teal-200);background:var(--teal-50)}
+.check.on .bx{background:var(--teal);border-color:var(--teal)}
+.check .bx svg.i{width:14px;height:14px;stroke-width:3}
+.drop{border:2px dashed var(--teal-200);border-radius:14px;padding:22px;text-align:center;background:#f8fcfb;color:var(--muted);font-size:14px}
+.drop .ic{width:46px;height:46px;border-radius:12px;background:var(--teal-50);color:var(--teal);display:grid;place-items:center;margin:0 auto 10px}
+.note{display:flex;gap:12px;padding:14px 16px;border-radius:12px;background:#eaf1f6;color:var(--ink-2);font-size:13.5px}
+.note svg.i{color:var(--teal);margin-top:1px}
+.note b{color:var(--navy)}
+.note.amber{background:var(--amber-50)} .note.amber svg.i{color:var(--amber)}
+.note.green{background:var(--green-50)} .note.green svg.i{color:var(--green)}
+
+/* ---------- Stepper ---------- */
+.stepper{display:flex;position:relative;overflow-x:auto;padding:6px 4px 4px;scrollbar-width:thin}
+.st{flex:1;min-width:104px;text-align:center;position:relative;cursor:pointer;padding:0 4px}
+.st::before{content:"";position:absolute;top:16px;left:calc(-50% + 20px);right:calc(50% + 20px);height:2px;background:var(--line)}
+.st:first-child::before{display:none}
+.st.done::before,.st.cur::before{background:var(--teal)}
+.st .n{width:34px;height:34px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--muted);background:#fff;border:2px solid var(--line);position:relative;z-index:1;transition:.15s}
+.st.done .n{background:var(--teal);border-color:var(--teal);color:#fff}
+.st.done .n svg.i{width:16px;height:16px;stroke-width:3}
+.st.cur .n{border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 6px var(--teal-50)}
+.st .l{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.25}
+.st.done .l,.st.cur .l{color:var(--teal-d)}
+.st .d{font-size:11.5px;color:#98a6b4;margin-top:3px}
+.st .chip{margin-top:6px;font-size:10.5px;padding:2px 8px}
+.st:hover .n{border-color:var(--teal)}
+
+/* ---------- Key/values ---------- */
+.kv{display:grid;grid-template-columns:150px 1fr;gap:16px 18px;font-size:14px}
+.kv dt{color:var(--muted);font-weight:500}
+.kv dd{margin:0;font-weight:600;color:var(--navy)}
+@media(max-width:520px){.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:12px}}
+
+/* ---------- Landing ---------- */
+.landing{min-height:calc(100vh - 38px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.hero{background:radial-gradient(1200px 500px at -10% 110%,#1e5a7a 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,#0c2238 100%);color:#fff;padding:48px 56px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:60px solid rgba(94,199,191,.08)}
+.hero h1{font-size:clamp(30px,3.4vw,46px);font-weight:800;line-height:1.08;margin:auto 0 16px;max-width:520px}
+.hero h1 em{font-style:normal;color:#5ec7bf}
+.hero p{color:#b9cad9;font-size:16.5px;max-width:470px;margin:0 0 30px}
+.hero .masc{width:min(300px,60%);border-radius:28px;background:#fcf9f4;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-3deg);margin-bottom:auto}
+.hero .feats{display:flex;gap:22px;flex-wrap:wrap;color:#cfe0ec;font-size:13.5px;margin-top:30px}
+.hero .feats span{display:flex;gap:8px;align-items:center}
+.hero .feats svg.i{color:#5ec7bf;width:18px;height:18px}
+.pane{padding:56px clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;background:#fff}
+.pane-inner{max-width:560px;width:100%;margin:0 auto}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 22px}
+.role{border:1.5px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.18s;background:#fff;position:relative}
+.role:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:var(--shadow)}
+.role .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:var(--teal-50);color:var(--teal)}
+.role .t{font-weight:700;color:var(--navy);margin-bottom:4px}
+.role .s{font-size:13px;color:var(--muted)}
+.role .arr{position:absolute;right:16px;top:18px;color:#b8c4d0}
+.role:hover .arr{color:var(--teal)}
+.qr-cta{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:linear-gradient(120deg,var(--teal-50),#f6fbfa);border:1px solid var(--teal-200);cursor:pointer}
+.qr-cta .ic{width:46px;height:46px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+@media(max-width:900px){
+  .landing{grid-template-columns:1fr}
+  .hero{padding:34px 24px 30px}
+  .hero h1{margin-top:28px}
+  .hero .masc{display:none}
+  .hero .feats{margin-top:10px}
+  .pane{padding:30px 20px 40px}
+}
+@media(max-width:480px){.roles{grid-template-columns:1fr}}
+
+/* ---------- Hero banner (particuliers) ---------- */
+.banner{border-radius:20px;padding:34px 36px;color:#fff;background:radial-gradient(600px 240px at 100% 0%,#2c6f86 0%,transparent 70%),linear-gradient(120deg,var(--navy) 0%,#1a4a63 100%);display:flex;align-items:center;gap:24px;position:relative;overflow:hidden}
+.banner .eyebrow{color:#7fd6cf}
+.banner h2{font-size:clamp(24px,3vw,34px);font-weight:600;margin:8px 0 8px}
+.banner p{margin:0;color:#c3d4e2;max-width:560px}
+.banner .masc{width:150px;border-radius:22px;background:#fcf9f4;padding:6px;flex:none;margin-left:auto;transform:rotate(4deg);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+@media(max-width:700px){.banner{padding:24px 22px}.banner .masc{width:90px;position:absolute;right:-8px;bottom:-14px;opacity:.95}.banner p{padding-right:70px}}
+
+/* ---------- Property cards ---------- */
+.prop{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.prop .ph{height:150px;position:relative;background:linear-gradient(135deg,#cfe7e4,#e9f0f6);display:grid;place-items:center;color:var(--teal)}
+.prop .ph svg.i{width:46px;height:46px;stroke-width:1.3;opacity:.7}
+.prop .ph .chip{position:absolute;left:14px;top:14px;background:#fff}
+.prop .ph .ref{position:absolute;right:14px;top:14px;background:rgba(15,43,70,.85);color:#fff;font-size:11.5px;border-radius:8px;padding:4px 8px;font-weight:600}
+.prop .bd{padding:18px 20px;flex:1;display:flex;flex-direction:column;gap:10px}
+.prop .tt{font-weight:700;color:var(--navy);font-size:16.5px}
+.prop .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.prop .meta span{display:flex;align-items:center;gap:5px}
+.prop .meta svg.i{width:15px;height:15px}
+.prop .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-top:1px solid var(--line-2);flex-wrap:wrap}
+.stack-av{display:flex}
+.stack-av .avatar{border:2px solid #fff;margin-left:-8px}
+.stack-av .avatar:first-child{margin-left:0}
+
+/* ---------- Docs (coffre-fort) ---------- */
+.doc{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line-2)}
+.doc:first-of-type{border-top:0}
+.doc .fi{width:38px;height:44px;border-radius:8px;background:#f2f6f9;color:var(--navy-3);display:grid;place-items:center;flex:none;position:relative}
+.doc .fi .ok{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;border:2px solid #fff}
+.doc .fi .ok svg.i{width:10px;height:10px;stroke-width:3.5}
+.doc .grow{flex:1;min-width:0}
+.doc .t{font-weight:600;font-size:14px}
+.doc .s{font-size:12.5px;color:var(--muted)}
+.cat-ic{width:40px;height:40px;border-radius:11px;background:var(--teal-50);color:var(--teal);display:grid;place-items:center}
+.ring{--p:70;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line-2) 0);display:grid;place-items:center;flex:none}
+.ring>div{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--navy)}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(11,31,51,.5);backdrop-filter:blur(3px)}
+.modal.open{display:flex;animation:fade .2s}
+.dialog{background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);width:100%;max-width:720px;max-height:calc(100vh - 48px);display:flex;flex-direction:column;animation:pop .22s}
+.dialog .dh{padding:22px 26px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dialog .db{padding:6px 26px 10px;overflow:auto}
+.dialog .df{padding:16px 26px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:640px){
+  .modal{padding:0;align-items:flex-end}
+  .dialog{border-radius:20px 20px 0 0;max-height:94vh}
+  .dialog .dh,.dialog .db,.dialog .df{padding-left:18px;padding-right:18px}
+  .dialog .df .btn{flex:1}
+}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--navy);color:#fff;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow-lg);display:flex;gap:10px;align-items:center;z-index:200;transition:.25s;font-size:14px;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg.i{color:#5ec7bf}
+
+/* ---------- Misc ---------- */
+.empty{text-align:center;padding:30px 20px}
+.empty .masc{width:120px;mix-blend-mode:multiply;margin-bottom:8px}
+.qrbox{width:150px;height:150px;padding:10px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.scan{border-radius:18px;background:var(--navy);color:#fff;padding:28px;text-align:center;position:relative;overflow:hidden}
+.scan .frame{width:170px;height:170px;margin:4px auto 16px;position:relative;display:grid;place-items:center;color:#5ec7bf}
+.scan .frame::before,.scan .frame::after{content:"";position:absolute;inset:0;border:4px solid #5ec7bf;border-radius:18px;-webkit-mask:linear-gradient(#000 0 0) top/100% 26px no-repeat,linear-gradient(#000 0 0) bottom/100% 26px no-repeat;mask:linear-gradient(#000 0 0) top/100% 26px no-repeat,linear-gradient(#000 0 0) bottom/100% 26px no-repeat;opacity:.9}
+.scan .frame::after{-webkit-mask:linear-gradient(#000 0 0) left/26px 100% no-repeat,linear-gradient(#000 0 0) right/26px 100% no-repeat;mask:linear-gradient(#000 0 0) left/26px 100% no-repeat,linear-gradient(#000 0 0) right/26px 100% no-repeat}
+.scan .line{position:absolute;left:14px;right:14px;height:2px;background:#5ec7bf;box-shadow:0 0 12px #5ec7bf;animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:18px}50%{top:150px}}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.success{text-align:center;padding:10px 0}
+.success .big{width:84px;height:84px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 0 0 12px var(--teal-50)}
+.success .big svg.i{width:42px;height:42px;stroke-width:2.6}
+.cand{padding:0;overflow:hidden}
+.cand .top{padding:20px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line-2)}
+.cand .mid{padding:18px 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px}
+.cand .mid .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.cand .mid .v{font-weight:700;color:var(--navy);margin-top:3px}
+.cand .bot{padding:16px 22px;background:#fbfcfd;border-top:1px solid var(--line-2);display:flex;gap:10px;flex-wrap:wrap}
+.cand.chosen{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-100)}
+.annonce{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--teal-200);background:var(--teal-50);border-radius:14px}
+.annonce .ph{width:74px;height:60px;border-radius:10px;background:linear-gradient(135deg,#bfe0dc,#dfe9f2);display:grid;place-items:center;color:var(--teal);flex:none}
+.action-zone{margin-top:22px;padding-top:20px;border-top:1px dashed var(--teal-200)}
+.wait{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px}
+.wait .spin{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 5px var(--amber-50);flex:none}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#fff}
+.slot .d{font-weight:700;color:var(--navy)} .slot .h{font-size:13px;color:var(--muted)}
+.slot.on{border-color:var(--teal);background:var(--teal-50)}
+@media(max-width:520px){.slots{grid-template-columns:1fr 1fr}}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14px;margin-bottom:14px}
+.back:hover{color:var(--teal)}
 </style>
 </head>
 <body>
 
-<!-- ================= CHOIX DU ROLE ================= -->
-<div class="app" id="app-role">
-  <div class="login-wrap">
-    <h1>Legiflux</h1>
-    <p class="sub">Choisir un espace</p>
-    <div class="role-choice">
-      <div class="card" onclick="pickRole('agence')">
-        <div class="title">Espace agence</div>
-        <p>Professionnel de l'immobilier : dossiers, locataires.</p>
-      </div>
-      <div class="card" onclick="pickRole('locataire')">
-        <div class="title">Espace locataire</div>
-        <p>Locataire : coffre fort, dossiers, dépôt de pièces.</p>
-      </div>
-      <div class="card" onclick="pickRole('garant')">
-        <div class="title">Espace garant</div>
-        <p>Garant : invité au dossier, dépôt des documents garant.</p>
-      </div>
-      <div class="card" onclick="pickRole('proprietaire')">
-        <div class="title">Espace propriétaire</div>
-        <p>Propriétaire : voir ses biens, donner son avis sur les candidats.</p>
-      </div>
-    </div>
-  </div>
+<!-- =============== DEMO BAR =============== -->
+<div class="demobar">
+  <span class="txt"><strong>Mode démonstration Légiflux</strong> · Parcours locatif interactif, données fictives</span>
+  <span class="sp"></span>
+  <span>Voir l'espace</span>
+  <select id="demo-role" onchange="demoSwitch(this.value)">
+    <option value="">Accueil</option>
+    <option value="agence">Agence</option>
+    <option value="locataire">Locataire</option>
+    <option value="garant">Garant</option>
+    <option value="proprietaire">Propriétaire</option>
+  </select>
 </div>
 
-<!-- ================= CONNEXION ================= -->
-<div class="app" id="app-login">
-  <div class="login-wrap">
-    <h1>Legiflux</h1>
-    <p class="sub" id="login-sub">Connexion — email / mot de passe</p>
-    <div class="field">
-      <span class="label">Email</span>
-      <input type="text" placeholder="prenom@exemple.fr">
-    </div>
-    <div class="field">
-      <span class="label">Mot de passe</span>
-      <input type="password" placeholder="••••••••">
-    </div>
-    <div class="btn" onclick="login()">Se connecter</div>
-    <p class="btn secondary" style="margin-top:8px;" onclick="showApp('role')">← Changer d'espace</p>
-  </div>
-</div>
-
-<!-- ================= ESPACE AGENCE ================= -->
-<div class="app" id="app-agence">
-  <div class="topbar">
-    <span class="brand">Legiflux — Espace agence</span>
-    <span class="spacer"></span>
-    <span class="user">Agence Alpha</span>
-    <span class="btn secondary" onclick="showApp('role')">Changer d'espace</span>
-  </div>
-  <div class="menu" id="menu-agence">
-    <a data-page="agence-dashboard" onclick="goto('agence','agence-dashboard')">Tableau de bord</a>
-    <a data-page="agence-gestion" onclick="goto('agence','agence-gestion')">Gestion de dossier</a>
-    <a data-page="agence-dossiers" onclick="goto('agence','agence-dossiers')">Dossiers en cours</a>
-    <a data-page="agence-locataires" onclick="goto('agence','agence-locataires')">Locataires</a>
-  </div>
-  <main>
-    <!-- Dashboard -->
-    <div class="page" id="page-agence-dashboard">
-      <h2>Tableau de bord</h2>
-      <p class="sub">Résumé des actions en cours et de l'activité.</p>
-      <div class="card"><div class="title">Actions en cours</div>
-        <ul><li>3 dossiers à vérifier</li><li>2 visites à planifier</li><li>1 relance locataire</li><li><b>1 nouvelle candidature (via annonce)</b></li></ul>
-      </div>
-      <div class="card"><div class="title">Activité récente</div>
-        <ul>
-          <li>Candidature reçue via annonce (dossier #13)</li>
-          <li>Dossier #12 — pièces déposées (il y a 2 h)</li>
-          <li>Dossier #11 — visite confirmée (hier)</li>
-          <li>Dossier #10 — clôturé (lundi)</li>
-        </ul>
+<!-- =============== LANDING : CHOIX DE L'ESPACE =============== -->
+<section class="view" id="v-role">
+  <div class="landing">
+    <div class="hero">
+      <div class="logo"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
+      <h1>Le dossier avance.<br><em>La confiance commence.</em></h1>
+      <p>Vos documents restent les vôtres : vous autorisez chaque partage, démarche par démarche. Les agences reçoivent des dossiers complets et vérifiés.</p>
+      <img class="masc" src="assets/mascotte.jpg" alt="Mascotte Légiflux">
+      <div class="feats">
+        <span><i data-i="lock"></i>Documents chiffrés</span>
+        <span><i data-i="checks"></i>Dossiers complets</span>
+        <span><i data-i="refresh"></i>Pièces réutilisables</span>
       </div>
     </div>
-
-    <!-- Gestion de dossier -->
-    <div class="page" id="page-agence-gestion">
-      <h2>Gestion de dossier</h2>
-      <p class="sub">Création et modification des dossiers (hors parcours).</p>
-
-      <div id="gestion-list">
-        <div class="row" style="margin-bottom:12px;">
-          <span class="btn" onclick="openGestionForm()">+ Créer un dossier</span>
+    <div class="pane">
+      <div class="pane-inner">
+        <div class="eyebrow">Bienvenue</div>
+        <h2 class="page-title">Choisissez votre espace</h2>
+        <p class="page-sub">Connectez-vous à l'espace qui correspond à votre rôle dans le dossier.</p>
+        <div class="roles">
+          <div class="role" onclick="pickRole('agence')"><i class="arr" data-i="arrowRight"></i><div class="ic"><i data-i="building"></i></div><div class="t">Espace agence</div><div class="s">Biens, dossiers, candidats et instruction.</div></div>
+          <div class="role" onclick="pickRole('locataire')"><i class="arr" data-i="arrowRight"></i><div class="ic"><i data-i="user"></i></div><div class="t">Espace locataire</div><div class="s">Coffre-fort, dossiers et candidatures.</div></div>
+          <div class="role" onclick="pickRole('garant')"><i class="arr" data-i="arrowRight"></i><div class="ic"><i data-i="shieldCheck"></i></div><div class="t">Espace garant</div><div class="s">Invité au dossier, dépôt des pièces garant.</div></div>
+          <div class="role" onclick="pickRole('proprietaire')"><i class="arr" data-i="arrowRight"></i><div class="ic"><i data-i="key"></i></div><div class="t">Espace propriétaire</div><div class="s">Sur invitation : biens et avis sur les candidats.</div></div>
         </div>
-        <table>
-          <tr><th>Réf</th><th>Bien</th><th>Candidats</th><th></th></tr>
-          <tr><td>#12</td><td>12 rue des Lilas</td><td>2</td><td><a onclick="openGestionForm('#12')">Modifier</a> · <a onclick="openShare('#12')">Partager</a></td></tr>
-          <tr><td>#11</td><td>8 av. Victor Hugo</td><td>1</td><td><a onclick="openGestionForm('#11')">Modifier</a> · <a onclick="openShare('#11')">Partager</a></td></tr>
-          <tr><td>#10</td><td>3 bd Gambetta</td><td>1</td><td><a onclick="openGestionForm('#10')">Modifier</a> · <a onclick="openShare('#10')">Partager</a></td></tr>
-        </table>
-      </div>
-
-      <div id="gestion-form" style="display:none;">
-        <h3 id="gestion-form-title">Créer un dossier</h3>
-        <div class="field"><span class="label">Bien</span><input type="text" id="f-bien" placeholder="Adresse du bien"></div>
-        <div class="field"><span class="label">Description</span><input type="text" id="f-desc" placeholder="Description du bien"></div>
-        <div class="field"><span class="label">Information bien</span><input type="text" id="f-info" placeholder="Surface, loyer, charges..."></div>
-        <div class="field"><span class="label">Conditions requises</span><input type="text" id="f-cond" placeholder="CDI, garant, revenus..."></div>
-        <div class="field"><span class="label">Photos</span><input type="text" id="f-photos" placeholder="Photos jointes"></div>
-        <div class="field"><span class="label">Le propriétaire participe-t-il au choix des locataires ?</span>
-          <label><input type="radio" name="f-prop" checked> Oui</label> &nbsp;
-          <label><input type="radio" name="f-prop"> Non</label>
-        </div>
-        <div class="row">
-          <span class="btn" onclick="saveGestion()">Enregistrer</span>
-          <span class="btn secondary" onclick="cancelGestion()">Annuler</span>
-        </div>
-      </div>
-
-      <div id="gestion-share" style="display:none;">
-        <h3 id="share-title">Partager le dossier</h3>
-        <p class="sub">Partager le dossier avec plusieurs candidats.</p>
-        <div id="share-candidates"></div>
-        <div class="field" style="margin-top:12px;"><span class="label">Email du candidat</span><input type="text" id="s-email" placeholder="candidat@exemple.fr"></div>
-        <div class="row">
-          <span class="btn" onclick="addCandidate()">Ajouter</span>
-          <span class="btn" onclick="sendShare()">Envoyer les invitations</span>
-          <span class="btn secondary" onclick="cancelShare()">Fermer</span>
+        <div class="qr-cta" onclick="startCandidatureFromLanding()">
+          <div class="ic"><i data-i="qr"></i></div>
+          <div style="flex:1"><div style="font-weight:700;color:var(--navy)">Vous avez vu une annonce ?</div><div class="small muted">Scannez le QR code ou saisissez le numéro pour candidater.</div></div>
+          <i data-i="arrowRight" style="color:var(--teal)"></i>
         </div>
       </div>
     </div>
-
-    <!-- Dossiers en cours -->
-    <div class="page" id="page-agence-dossiers">
-      <h2>Dossiers en cours</h2>
-      <p class="sub">Dossiers avec un parcours en cours.</p>
-      <table>
-        <tr><th>Réf</th><th>Bien</th><th>Candidats</th><th>Étape</th><th>Statut</th><th></th></tr>
-        <tr><td>#13</td><td>5 quai de la Loire</td><td>1</td><td>2 / 8</td><td><a onclick="openDossier()">Candidature reçue</a></td><td><a onclick="openShare('#13')">Partager</a></td></tr>
-        <tr><td>#12</td><td>12 rue des Lilas</td><td>2</td><td>3 / 8</td><td><a onclick="openDossier()">À vérifier</a></td><td><a onclick="openShare('#12')">Partager</a></td></tr>
-        <tr><td>#11</td><td>8 av. Victor Hugo</td><td>1</td><td>4 / 8</td><td><a onclick="openDossier()">Visite</a></td><td><a onclick="openShare('#11')">Partager</a></td></tr>
-        <tr><td>#10</td><td>3 bd Gambetta</td><td>1</td><td>8 / 8</td><td><span class="pill">Clôturé</span></td><td><a onclick="openShare('#10')">Partager</a></td></tr>
-      </table>
-    </div>
-
-    <!-- Locataires -->
-    <div class="page" id="page-agence-locataires">
-      <h2>Locataires</h2>
-      <table>
-        <tr><th>Nom</th><th>Email</th><th>Dossier</th></tr>
-        <tr><td>M. Martin</td><td>m.martin@x.fr</td><td>#12</td></tr>
-        <tr><td>Mme Dupont</td><td>j.dupont@x.fr</td><td>#11</td></tr>
-        <tr><td>M. Petit</td><td>p.petit@x.fr</td><td>#10</td></tr>
-      </table>
-    </div>
-  </main>
-</div>
-
-<!-- ================= ESPACE LOCATAIRE ================= -->
-<div class="app" id="app-locataire">
-  <div class="topbar">
-    <span class="brand">Legiflux — Espace locataire</span>
-    <span class="spacer"></span>
-    <span class="user">M. Martin</span>
-    <span class="btn secondary" onclick="showApp('role')">Changer d'espace</span>
   </div>
-  <div class="menu" id="menu-locataire">
-    <a data-page="locataire-dashboard" onclick="goto('locataire','locataire-dashboard')">Tableau de bord</a>
-    <a data-page="locataire-ged" onclick="goto('locataire','locataire-ged')">Coffre fort</a>
-    <a data-page="locataire-dossiers" onclick="goto('locataire','locataire-dossiers')">Dossiers</a>
-    <a data-page="locataire-compte" onclick="goto('locataire','locataire-compte')">Mon compte</a>
+</section>
+
+<!-- =============== LOGIN =============== -->
+<section class="view" id="v-login">
+  <div class="landing">
+    <div class="hero">
+      <div class="logo"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
+      <h1 id="login-hero">Espace agence</h1>
+      <p id="login-hero-sub">Retrouvez vos dossiers, vos relances et vos prochaines actions.</p>
+      <img class="masc" src="assets/mascotte.jpg" alt="">
+    </div>
+    <div class="pane">
+      <div class="pane-inner" style="max-width:440px">
+        <a class="back" onclick="showView('role')"><i data-i="arrowLeft"></i>Changer d'espace</a>
+        <div class="eyebrow" id="login-eyebrow">Espace agence</div>
+        <h2 class="page-title">Connexion</h2>
+        <p class="page-sub" style="margin-bottom:26px">Saisissez vos identifiants pour continuer.</p>
+        <div class="field"><label>Adresse email</label><input class="input" type="email" placeholder="prenom@exemple.fr"></div>
+        <div class="field"><label>Mot de passe</label><input class="input" type="password" placeholder="••••••••"><span class="help"><a>Mot de passe oublié ?</a></span></div>
+        <button class="btn lg block" onclick="login()">Se connecter <i data-i="arrowRight"></i></button>
+        <p class="small muted" id="login-foot" style="text-align:center;margin-top:20px">Pas encore de compte ? <a>Créer un compte</a></p>
+      </div>
+    </div>
   </div>
-  <main>
-    <!-- Dashboard -->
-    <div class="page" id="page-locataire-dashboard">
-      <h2>Tableau de bord</h2>
-      <p class="sub">Résumé des actions en cours et de l'activité.</p>
-      <div class="card"><div class="title">Répondre à une annonce</div>
-        <p>Vous avez vu une annonce ? Scannez le QR code ou saisissez son numéro.</p>
-        <span class="btn" onclick="openCandidature()">Répondre à une offre</span>
-      </div>
-      <div class="card"><div class="title">Actions en cours</div>
-        <ul><li>Dossier #12 — compléter mes informations</li><li>Répondre à la visite proposée</li></ul>
-      </div>
-      <div class="card"><div class="title">Activité récente</div>
-        <ul>
-          <li>Agence Alpha a accepté le dossier (hier)</li>
-          <li>Invitation reçue pour 12 rue des Lilas (lundi)</li>
-        </ul>
-      </div>
-    </div>
+</section>
 
-    <!-- Dossiers -->
-    <div class="page" id="page-locataire-dossiers">
-      <h2>Dossiers</h2>
-      <table>
-        <tr><th>Réf</th><th>Agence</th><th>Étape</th><th>Statut</th></tr>
-        <tr><td>#12</td><td>Agence Alpha</td><td>2 / 8</td><td><a onclick="openDossier()">Infos à remplir</a></td></tr>
-        <tr><td>#8</td><td>Agence Beta</td><td>4 / 8</td><td><a onclick="openDossier()">Visite</a></td></tr>
-      </table>
-    </div>
+<!-- =============== APP SHELL =============== -->
+<section class="view" id="v-app">
+  <div class="shell" id="shell">
+    <div class="scrim" onclick="toggleNav(false)"></div>
+    <aside class="sidebar">
+      <div class="logo"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
+      <nav class="side-nav" id="side-nav"></nav>
+      <div class="foot" onclick="logout()"><i data-i="logout"></i>Changer d'espace</div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn burger" onclick="toggleNav(true)" aria-label="Menu"><i data-i="menu"></i></button>
+        <div class="logo dark"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
+        <div class="search"><i data-i="search"></i><input placeholder="Rechercher un dossier, un candidat…"></div>
+        <span class="sp"></span>
+        <button class="icon-btn" onclick="toast('3 nouvelles notifications')"><i data-i="bell"></i><span class="pip" id="pip">3</span></button>
+        <button class="icon-btn help"><i data-i="help"></i></button>
+        <div class="me"><div class="avatar" id="me-ini">CL</div><div><div class="nm" id="me-name">Claire Leroy</div><div class="sb" id="me-sub">Agence Alpha</div></div></div>
+        <button class="icon-btn" onclick="logout()" title="Changer d'espace"><i data-i="logout"></i></button>
+      </header>
+      <nav class="tabs" id="tabs"></nav>
 
-    <!-- Coffre fort -->
-    <div class="page" id="page-locataire-ged">
-      <h2>Coffre fort</h2>
-      <p class="sub">Mes documents — je reste propriétaire de mes pièces.</p>
-      <div class="card"><div class="title">Identité</div>
-        <ul><li>Pièce d'identité — <span class="pill">déposée</span></li><li>Justificatif de domicile — <span class="pill">déposée</span></li></ul>
-      </div>
-      <div class="card"><div class="title">Travail</div>
-        <ul><li>Contrat de travail — <span class="pill">déposée</span></li><li>3 derniers bulletins de salaire — <span class="pill">à déposer</span></li></ul>
-      </div>
-      <div class="card"><div class="title">Impôts</div>
-        <ul><li>Dernier avis d'imposition — <span class="pill">à déposer</span></li></ul>
-      </div>
-      <div class="card"><div class="title">Bail</div>
-        <ul><li>Contrat de bail — <span class="pill">déposée</span></li><li>État des lieux d'entrée — <span class="pill">à déposer</span></li></ul>
-      </div>
-      <div class="card"><div class="title">Quittances</div>
-        <ul><li>Quittance de loyer — <span class="pill">déposée</span></li></ul>
-      </div>
-      <div class="card"><div class="title">Assurances</div>
-        <ul><li>Attestation d'assurance habitation — <span class="pill">déposée</span></li></ul>
-      </div>
-      <div class="card"><div class="title">Garant</div>
-        <ul>
-          <li>Pièce d'identité du garant — <span class="pill">déposée</span></li>
-          <li>Justificatif de revenus du garant — <span class="pill">à déposer</span></li>
-        </ul>
-        <div class="row" style="margin-top:8px;">
-          <span class="btn secondary" onclick="inviteGarant()">Inviter mon garant</span>
-        </div>
-      </div>
-      <div class="row"><span class="btn secondary">+ Déposer un document</span></div>
-      <p class="hint">Les pièces déposées une fois sont réutilisables pour d'autres démarches.</p>
-    </div>
+      <main class="content">
 
-    <!-- Mon compte -->
-    <div class="page" id="page-locataire-compte">
-      <h2>Mon compte</h2>
-      <p class="sub">Gérer mes informations personnelles.</p>
-      <div class="field"><span class="label">Genre</span><input type="text" value="Monsieur"></div>
-      <div class="field"><span class="label">Nom</span><input type="text" value="Martin"></div>
-      <div class="field"><span class="label">Prénom</span><input type="text" value="Marc"></div>
-      <div class="field"><span class="label">Téléphone</span><input type="text" value="06 12 34 56 78"></div>
-      <div class="field"><span class="label">Adresse</span><input type="text" value="4 rue de la Paix, 75002 Paris"></div>
-      <div class="row">
-        <span class="btn">Enregistrer</span>
-        <span class="btn secondary">Annuler</span>
-      </div>
+<!-- ================= AGENCE : TABLEAU DE BORD ================= -->
+<div class="page" id="p-a-dash">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Tableau de bord agence</div>
+      <h1 class="page-title">Bonjour Claire, voici vos dossiers</h1>
+      <p class="page-sub">Suivez les pièces, les visites et les prochaines actions.</p>
     </div>
-  </main>
-</div>
-
-<!-- ================= ESPACE GARANT ================= -->
-<div class="app" id="app-garant">
-  <div class="topbar">
-    <span class="brand">Legiflux — Espace garant</span>
-    <span class="spacer"></span>
-    <span class="user">Mme Durand</span>
-    <span class="btn secondary" onclick="showApp('role')">Changer d'espace</span>
+    <button class="btn" onclick="openGestion()"><i data-i="plus"></i>Créer un dossier</button>
   </div>
-  <div class="menu" id="menu-garant">
-    <a data-page="garant-dashboard" onclick="goto('garant','garant-dashboard')">Tableau de bord</a>
-    <a data-page="garant-dossiers" onclick="goto('garant','garant-dossiers')">Dossiers</a>
-    <a data-page="garant-ged" onclick="goto('garant','garant-ged')">Coffre fort</a>
-    <a data-page="garant-compte" onclick="goto('garant','garant-compte')">Mon compte</a>
+
+  <div class="grid g4" style="margin-bottom:22px">
+    <div class="card stat"><div class="ico"><i data-i="files"></i></div><div><div class="num">6</div><div class="lbl">Dossiers actifs</div></div></div>
+    <div class="card stat"><div class="ico"><i data-i="checks"></i></div><div><div class="num">4</div><div class="lbl">Complets</div></div></div>
+    <div class="card stat"><div class="ico amber"><i data-i="clipboard"></i></div><div><div class="num">3</div><div class="lbl">À vérifier</div></div></div>
+    <div class="card stat"><div class="ico red"><i data-i="alert"></i></div><div><div class="num">1</div><div class="lbl">Bloqué</div></div></div>
   </div>
-  <main>
-    <!-- Dashboard -->
-    <div class="page" id="page-garant-dashboard">
-      <h2>Tableau de bord</h2>
-      <p class="sub">Résumé des actions en cours et de l'activité.</p>
-      <div class="card"><div class="title">Actions en cours</div>
-        <ul><li>Dossier #12 — déposer mes documents garant</li></ul>
-      </div>
-      <div class="card"><div class="title">Activité récente</div>
-        <ul><li>Invitation reçue pour 12 rue des Lilas (lundi)</li></ul>
-      </div>
-    </div>
 
-    <!-- Dossiers -->
-    <div class="page" id="page-garant-dossiers">
-      <h2>Dossiers</h2>
-      <p class="sub">Invitations reçues.</p>
-      <table>
-        <tr><th>Réf</th><th>Bien</th><th>Locataire</th><th>Statut</th></tr>
-        <tr><td>#12</td><td>12 rue des Lilas</td><td>M. Martin</td><td><a onclick="openDossier()">Voir le dossier</a></td></tr>
-      </table>
-    </div>
-
-    <!-- Coffre fort -->
-    <div class="page" id="page-garant-ged">
-      <h2>Coffre fort</h2>
-      <p class="sub">Documents garant.</p>
-      <div class="card"><div class="title">Identité</div>
-        <ul><li>Pièce d'identité — <span class="pill">déposée</span></li></ul>
+  <div class="card" style="margin-bottom:22px">
+    <div class="row between">
+      <div>
+        <div class="eyebrow">Choix à venir</div>
+        <div class="card-title" style="margin:6px 0 4px">T3 · 12 rue des Lilas, Nantes</div>
+        <div class="small muted">2 dossiers complets et visités sont prêts à être examinés.</div>
       </div>
-      <div class="card"><div class="title">Revenus</div>
-        <ul><li>Justificatif de revenus — <span class="pill">à déposer</span></li><li>Dernier avis d'imposition — <span class="pill">à déposer</span></li></ul>
-      </div>
-      <div class="row"><span class="btn secondary">+ Déposer un document</span></div>
+      <div class="row"><span class="chip teal">Participation propriétaire</span><span class="small" style="font-weight:600">Paul Bernard doit indiquer son choix</span></div>
     </div>
-
-    <!-- Mon compte -->
-    <div class="page" id="page-garant-compte">
-      <h2>Mon compte</h2>
-      <p class="sub">Gérer mes informations personnelles.</p>
-      <div class="field"><span class="label">Genre</span><input type="text" value="Madame"></div>
-      <div class="field"><span class="label">Nom</span><input type="text" value="Durand"></div>
-      <div class="field"><span class="label">Prénom</span><input type="text" value="Sophie"></div>
-      <div class="field"><span class="label">Téléphone</span><input type="text" value="06 98 76 54 32"></div>
-      <div class="field"><span class="label">Adresse</span><input type="text" value="2 rue des Peupliers, 69003 Lyon"></div>
-      <div class="row">
-        <span class="btn">Enregistrer</span>
-        <span class="btn secondary">Annuler</span>
-      </div>
-    </div>
-  </main>
-</div>
-
-<!-- ================= ESPACE PROPRIETAIRE ================= -->
-<div class="app" id="app-proprietaire">
-  <div class="topbar">
-    <span class="brand">Legiflux — Espace propriétaire</span>
-    <span class="spacer"></span>
-    <span class="user">M. Proprio</span>
-    <span class="btn secondary" onclick="showApp('role')">Changer d'espace</span>
   </div>
-  <div class="menu" id="menu-proprietaire">
-    <a data-page="proprietaire-dashboard" onclick="goto('proprietaire','proprietaire-dashboard')">Tableau de bord</a>
-    <a data-page="proprietaire-biens" onclick="goto('proprietaire','proprietaire-biens')">Mes biens</a>
-    <a data-page="proprietaire-compte" onclick="goto('proprietaire','proprietaire-compte')">Mon compte</a>
-  </div>
-  <main>
-    <!-- Dashboard -->
-    <div class="page" id="page-proprietaire-dashboard">
-      <h2>Tableau de bord</h2>
-      <p class="sub">Résumé des actions en cours et de l'activité.</p>
-      <div class="card"><div class="title">Avis demandés</div>
-        <ul>
-          <li>12 rue des Lilas — 2 candidats à départager — <a onclick="openAvis()">Donner mon avis</a></li>
-        </ul>
-      </div>
-      <div class="card"><div class="title">Activité récente</div>
-        <ul><li>Invitation reçue de l'agence Alpha (lundi)</li></ul>
-      </div>
-    </div>
 
-    <!-- Mes biens -->
-    <div class="page" id="page-proprietaire-biens">
-      <h2>Mes biens</h2>
-      <p class="sub">Biens vus à travers les dossiers.</p>
-      <table>
-        <tr><th>Bien</th><th>Dossier</th><th>Candidats</th><th>Statut</th></tr>
-        <tr><td>12 rue des Lilas</td><td>#12</td><td>2</td><td><a onclick="openAvis()">Avis demandé</a></td></tr>
-        <tr><td>8 av. Victor Hugo</td><td>#11</td><td>1</td><td><span class="pill">En cours</span></td></tr>
-      </table>
-    </div>
-
-    <!-- Mon compte -->
-    <div class="page" id="page-proprietaire-compte">
-      <h2>Mon compte</h2>
-      <p class="sub">Gérer mes informations personnelles.</p>
-      <div class="field"><span class="label">Genre</span><input type="text" value="Monsieur"></div>
-      <div class="field"><span class="label">Nom</span><input type="text" value="Proprio"></div>
-      <div class="field"><span class="label">Prénom</span><input type="text" value="Paul"></div>
-      <div class="field"><span class="label">Téléphone</span><input type="text" value="06 11 22 33 44"></div>
-      <div class="field"><span class="label">Adresse</span><input type="text" value="1 avenue des Champs, 75008 Paris"></div>
-      <div class="row">
-        <span class="btn">Enregistrer</span>
-        <span class="btn secondary">Annuler</span>
-      </div>
-    </div>
-  </main>
-</div>
-
-<!-- ================= AVIS PROPRIETAIRE (choix locataire) ================= -->
-<div class="app" id="app-avis">
-  <div class="topbar">
-    <span class="brand">Legiflux — Avis sur les candidats</span>
-    <span class="spacer"></span>
-    <span class="btn secondary" onclick="closeAvis()">← Retour</span>
-  </div>
-  <main>
-    <h2>Bien : 12 rue des Lilas</h2>
-    <p class="sub">L'agence vous demande votre avis sur les candidats ci-dessous.</p>
-
+  <div class="grid g-main" style="margin-bottom:22px">
     <div class="card">
-      <div class="title">Candidat 1 — M. Martin</div>
-      <ul>
-        <li>Situation : CDI, cadre</li>
-        <li>Revenus : 3 200 € / mois</li>
-        <li>Garant : oui</li>
-      </ul>
-      <div class="row">
-        <span class="btn secondary" onclick="openDossier()">Voir le dossier</span>
-        <span class="btn" onclick="choisir('M. Martin')">Choisir ce candidat</span>
+      <div class="card-head"><div class="card-title">Actions en cours</div><span class="chip amber">7 à traiter</span></div>
+      <div class="list">
+        <div class="li"><div class="ic amber"><i data-i="clipboard"></i></div><div class="grow"><div class="t">3 dossiers à vérifier</div><div class="s">Pièces déposées, en attente de votre validation</div></div><button class="btn sm ghost" onclick="goto('a-dossiers')">Voir</button></div>
+        <div class="li"><div class="ic"><i data-i="calendar"></i></div><div class="grow"><div class="t">2 visites à planifier</div><div class="s">Proposez une date aux candidats acceptés</div></div><button class="btn sm ghost" onclick="openDossier('#11',3)">Proposer</button></div>
+        <div class="li"><div class="ic violet"><i data-i="qr"></i></div><div class="grow"><div class="t">1 nouvelle candidature via annonce</div><div class="s">5 quai de la Loire · Thomas Leroy</div></div><span class="chip violet">Nouveau</span></div>
+        <div class="li"><div class="ic red"><i data-i="megaphone"></i></div><div class="grow"><div class="t">1 relance locataire</div><div class="s">Avis d'imposition manquant · Marc Martin</div></div><button class="btn sm ghost" onclick="toast('Relance envoyée à Marc Martin')">Relancer</button></div>
       </div>
     </div>
-
     <div class="card">
-      <div class="title">Candidat 2 — M. Durand</div>
-      <ul>
-        <li>Situation : CDD</li>
-        <li>Revenus : 2 400 € / mois</li>
-        <li>Garant : non</li>
-      </ul>
-      <div class="row">
-        <span class="btn secondary" onclick="openDossier()">Voir le dossier</span>
-        <span class="btn" onclick="choisir('M. Durand')">Choisir ce candidat</span>
+      <div class="card-head"><div class="card-title">Activité récente</div></div>
+      <div class="list timeline">
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Candidature reçue via annonce</div><div class="s">Dossier #13 · il y a 20 min</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Pièces déposées</div><div class="s">Dossier #12 · il y a 2 h</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Visite confirmée</div><div class="s">Dossier #11 · hier</div></div></div>
+        <div class="li"><span class="tl-dot" style="border-color:var(--muted)"></span><div class="grow"><div class="t small">Dossier clôturé</div><div class="s">Dossier #10 · lundi</div></div></div>
       </div>
     </div>
-  </main>
-</div>
-
-<!-- ================= CANDIDATURE SPONTANEE (annonce / QR) ================= -->
-<div class="app" id="app-candidature">
-  <div class="topbar">
-    <span class="brand">Legiflux — Répondre à une annonce</span>
-    <span class="spacer"></span>
-    <span class="btn secondary" onclick="closeCandidature()">← Retour</span>
   </div>
-  <main>
-    <h2>Répondre à une offre immobilière</h2>
-    <p class="sub">Depuis une annonce : QR code ou numéro d'identification.</p>
 
-    <div class="stepper">
-      <div class="step" id="cand-s0"><span class="num">1</span><h4>Identifiant</h4></div>
-      <div class="step" id="cand-s1"><span class="num">2</span><h4>Informations</h4></div>
-      <div class="step" id="cand-s2"><span class="num">3</span><h4>Validation</h4></div>
+  <div class="tbl-wrap">
+    <div class="tbl-top">
+      <div><div class="eyebrow">Portefeuille locatif</div><div class="card-title" style="margin-top:4px">Biens et personnes positionnées</div></div>
+      <a onclick="goto('a-dossiers')" style="font-weight:600">Voir tous les dossiers →</a>
     </div>
-
-    <div class="step-pane" id="cand-p0">
-      <h3>Étape 1 — Identifiant de l'annonce</h3>
-      <div class="field"><span class="label">Numéro d'identification</span><input type="text" placeholder="Ex. LF-2026-000123"></div>
-      <div class="row">
-        <span class="btn secondary">Scanner le QR code</span>
-        <span class="btn" onclick="candMove(1)">Continuer</span>
-      </div>
-    </div>
-
-    <div class="step-pane" id="cand-p1" style="display:none;">
-      <h3>Étape 2 — Informations à renseigner</h3>
-      <div class="field"><span class="label">Identité / situation</span><input type="text" placeholder="Nom, prénom, situation familiale"></div>
-      <div class="field"><span class="label">Revenus</span><input type="text" placeholder="Salaire, contrat..."></div>
-      <div class="field"><span class="label">Garant</span><input type="text" placeholder="Nom du garant (optionnel)"></div>
-      <p class="label">Pièces justificatives :</p>
-      <ul><li>Pièce d'identité — <span class="pill">à déposer</span></li><li>Justificatif de domicile — <span class="pill">à déposer</span></li><li>Justificatif de revenus — <span class="pill">à déposer</span></li></ul>
-      <div class="row">
-        <span class="btn secondary">+ Déposer une pièce</span>
-        <span class="btn" onclick="candMove(1)">Valider</span>
-      </div>
-    </div>
-
-    <div class="step-pane" id="cand-p2" style="display:none;">
-      <h3>Étape 3 — Validation</h3>
-      <div class="card">Votre candidature a été envoyée.</div>
-      <div class="card">Une notification a été envoyée à l'agence.</div>
-      <p class="hint">L'agence va traiter votre dossier — vous suivrez ensuite le parcours habituel.</p>
-      <div class="row">
-        <span class="btn" onclick="openDossier()">Suivre mon dossier</span>
-      </div>
-    </div>
-
-    <div class="nav-row">
-      <span class="btn secondary" id="cand-prev" onclick="candMove(-1)">← Précédent</span>
-      <span class="btn" id="cand-next" onclick="candMove(1)">Suivant →</span>
-    </div>
-  </main>
-</div>
-
-<!-- ================= DETAIL DOSSIER (parcours 8 étapes) ================= -->
-<div class="app" id="app-dossier">
-  <div class="topbar">
-    <span class="brand">Legiflux — Dossier #12</span>
-    <span class="spacer"></span>
-    <span class="btn secondary" onclick="closeDossier()">← Retour</span>
+    <table class="tbl" id="tbl-dash"></table>
   </div>
-  <main>
-    <h2>Dossier #12 — 12 rue des Lilas</h2>
-    <p class="sub">Parcours en 8 étapes, visible des trois espaces.</p>
-
-    <div class="card" id="dossier-recap"></div>
-
-    <div class="stepper" id="stepper"></div>
-
-    <div class="step-pane" id="step-pane"></div>
-
-    <div class="nav-row">
-      <span class="btn secondary" id="btn-prev" onclick="moveStep(-1)">← Précédent</span>
-      <span class="btn" id="btn-next" onclick="moveStep(1)">Suivant →</span>
-    </div>
-  </main>
 </div>
+
+<!-- ================= AGENCE : GESTION DE DOSSIER ================= -->
+<div class="page" id="p-a-biens">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Portefeuille locatif</div>
+      <h1 class="page-title">Gestion de dossier</h1>
+      <p class="page-sub">Un bien correspond au logement. Les dossiers placés dessous correspondent aux candidatures reçues.</p>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="toast('Import depuis votre logiciel — bientôt disponible')"><i data-i="upload"></i>Importer</button><button class="btn" onclick="openGestion()"><i data-i="plus"></i>Créer un dossier</button></div>
+  </div>
+  <div class="row between" style="margin-bottom:18px">
+    <div class="seg" id="seg-biens"><button class="on">Tous les biens</button><button>Les miens</button><button>Avec propriétaire</button></div>
+    <span class="small muted">4 biens · 7 dossiers</span>
+  </div>
+  <div class="grid g3" id="biens-grid"></div>
+</div>
+
+<!-- ================= AGENCE : DOSSIERS EN COURS ================= -->
+<div class="page" id="p-a-dossiers">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Suivi des parcours</div>
+      <h1 class="page-title">Dossiers en cours</h1>
+      <p class="page-sub">Chaque dossier suit le parcours en 8 étapes, de l'invitation à la clôture.</p>
+    </div>
+  </div>
+  <div class="row" style="margin-bottom:18px"><div class="seg"><button class="on">Tous <b>· 5</b></button><button>À traiter · 3</button><button>Visite · 1</button><button>Clôturés · 1</button></div></div>
+  <div class="tbl-wrap"><table class="tbl" id="tbl-dossiers"></table></div>
+</div>
+
+<!-- ================= AGENCE : LOCATAIRES ================= -->
+<div class="page" id="p-a-locataires">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Personnes</div>
+      <h1 class="page-title">Locataires</h1>
+      <p class="page-sub">Candidats et locataires rattachés à vos dossiers.</p>
+    </div>
+    <button class="btn ghost" onclick="openShare('#12')"><i data-i="mail"></i>Inviter un candidat</button>
+  </div>
+  <div class="tbl-wrap"><table class="tbl" id="tbl-locs"></table></div>
+</div>
+
+<!-- ================= LOCATAIRE : ACCUEIL ================= -->
+<div class="page" id="p-l-home">
+  <div class="banner" style="margin-bottom:24px">
+    <div>
+      <div class="eyebrow">Votre espace locatif personnel</div>
+      <h2>Bonjour Marc, votre espace Légiflux</h2>
+      <p>Vos pièces sont déposées une seule fois et réutilisables pour chaque démarche. Vous autorisez chaque partage.</p>
+    </div>
+    <img class="masc" src="assets/mascotte.jpg" alt="">
+  </div>
+
+  <div class="grid g2" style="margin-bottom:22px">
+    <div class="card tint">
+      <div class="eyebrow">Démarche disponible</div>
+      <div class="card-title" style="margin:8px 0 6px">Répondre à une annonce</div>
+      <p class="small muted" style="margin:0 0 18px">Vous avez vu une annonce ? Scannez son QR code ou saisissez son numéro d'identification : Légiflux prépare votre candidature avec vos pièces.</p>
+      <div class="row"><button class="btn" onclick="openCandidature()"><i data-i="qr"></i>Répondre à une offre</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="margin-bottom:8px"><div class="card-title">Prochaine étape</div><span class="chip amber"><span class="dot"></span>À vous de jouer</span></div>
+      <div class="li" style="padding-top:6px"><div class="avatar" style="background:var(--teal-50);color:var(--teal)">2</div><div class="grow"><span class="chip teal" style="font-size:10.5px">EN COURS</span><div class="t" style="margin-top:6px">Compléter mes informations · Dossier #12</div><div class="s">12 rue des Lilas — il manque 1 pièce</div></div></div>
+      <div class="row" style="margin-top:14px"><button class="btn soft" onclick="openDossier('#12',1)">Continuer mon dossier <i data-i="arrowRight"></i></button></div>
+    </div>
+  </div>
+
+  <div class="grid g-main">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Actions en cours</div></div>
+      <div class="list">
+        <div class="li"><div class="ic amber"><i data-i="file"></i></div><div class="grow"><div class="t">Déposer le dernier avis d'imposition</div><div class="s">Demandé par Agence Alpha · Dossier #12</div></div><button class="btn sm ghost" onclick="goto('l-coffre')">Déposer</button></div>
+        <div class="li"><div class="ic"><i data-i="calendar"></i></div><div class="grow"><div class="t">Répondre à la visite proposée</div><div class="s">Jeudi 20 déc. · 14 h 00 · Dossier #8</div></div><button class="btn sm ghost" onclick="openDossier('#8',4)">Répondre</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Activité récente</div></div>
+      <div class="list timeline">
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Agence Beta a proposé une visite</div><div class="s">Hier · 18 h 20</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Invitation reçue · 12 rue des Lilas</div><div class="s">Lundi</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Paul Martin (garant) a rejoint le dossier</div><div class="s">Lundi</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LOCATAIRE : DOSSIERS ================= -->
+<div class="page" id="p-l-dossiers">
+  <div class="page-head">
+    <div><div class="eyebrow">Mes démarches</div><h1 class="page-title">Mes dossiers</h1><p class="page-sub">Suivez l'avancement de chaque candidature.</p></div>
+    <button class="btn" onclick="openCandidature()"><i data-i="qr"></i>Répondre à une offre</button>
+  </div>
+  <div class="grid g2" id="l-dossiers-list"></div>
+</div>
+
+<!-- ================= COFFRE-FORT (locataire / garant) ================= -->
+<div class="page" id="p-l-coffre"><div id="coffre-l"></div></div>
+<div class="page" id="p-g-coffre"><div id="coffre-g"></div></div>
+
+<!-- ================= MON COMPTE ================= -->
+<div class="page" id="p-l-compte"><div id="compte-l"></div></div>
+<div class="page" id="p-g-compte"><div id="compte-g"></div></div>
+<div class="page" id="p-p-compte"><div id="compte-p"></div></div>
+
+<!-- ================= GARANT : ACCUEIL ================= -->
+<div class="page" id="p-g-home">
+  <div class="banner" style="margin-bottom:24px">
+    <div>
+      <div class="eyebrow">Espace garant</div>
+      <h2>Bonjour Sophie</h2>
+      <p>Marc Martin vous a désigné comme garant. Déposez vos justificatifs : ils ne sont partagés qu'avec l'agence du dossier.</p>
+    </div>
+    <img class="masc" src="assets/mascotte.jpg" alt="">
+  </div>
+  <div class="grid g-main">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Actions en cours</div><span class="chip amber">2 pièces</span></div>
+      <div class="list">
+        <div class="li"><div class="ic amber"><i data-i="file"></i></div><div class="grow"><div class="t">Déposer mes documents garant</div><div class="s">Dossier #12 · 12 rue des Lilas · Locataire : Marc Martin</div></div><button class="btn sm" onclick="goto('g-coffre')">Déposer</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Activité récente</div></div>
+      <div class="list timeline">
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Invitation reçue · 12 rue des Lilas</div><div class="s">Lundi</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GARANT : DOSSIERS ================= -->
+<div class="page" id="p-g-dossiers">
+  <div class="page-head"><div><div class="eyebrow">Invitations reçues</div><h1 class="page-title">Dossiers</h1><p class="page-sub">Les dossiers pour lesquels vous vous portez garant.</p></div></div>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Bien</th><th>Locataire</th><th>Agence</th><th>Ma contribution</th><th></th></tr></thead>
+    <tbody><tr>
+      <td class="first"><div class="who"><div class="cat-ic"><i data-i="home"></i></div><div><div class="t">12 rue des Lilas</div><div class="s">Dossier #12 · T3 · Nantes</div></div></div></td>
+      <td data-label="Locataire">Marc Martin</td><td data-label="Agence">Agence Alpha</td>
+      <td data-label="Ma contribution"><div style="min-width:120px"><div class="pct">50 %</div><div class="bar amber"><i style="width:50%"></i></div></div></td>
+      <td class="act"><button class="btn sm ghost" onclick="openDossier('#12',1)">Voir le dossier</button></td>
+    </tr></tbody>
+  </table></div>
+</div>
+
+<!-- ================= PROPRIETAIRE : ACCUEIL ================= -->
+<div class="page" id="p-p-home">
+  <div class="banner" style="margin-bottom:24px">
+    <div>
+      <div class="eyebrow">Espace propriétaire</div>
+      <h2>Bonjour Paul</h2>
+      <p>Agence Alpha vous a invité à suivre vos biens et à donner votre avis sur les candidats.</p>
+    </div>
+    <img class="masc" src="assets/mascotte.jpg" alt="">
+  </div>
+  <div class="card tint" style="margin-bottom:22px">
+    <div class="row between">
+      <div class="row" style="gap:16px;flex-wrap:nowrap">
+        <div class="cat-ic" style="background:#fff;width:52px;height:52px"><i data-i="users"></i></div>
+        <div><div class="eyebrow">Avis demandé</div><div class="card-title" style="margin-top:4px">12 rue des Lilas — 2 candidats à départager</div><div class="small muted">Demandé par Claire Leroy · Agence Alpha · il y a 1 h</div></div>
+      </div>
+      <button class="btn" onclick="goto('p-avis')">Donner mon avis <i data-i="arrowRight"></i></button>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Mes biens</div><a onclick="goto('p-biens')" class="small" style="font-weight:600">Tout voir →</a></div>
+      <div class="list">
+        <div class="li"><div class="ic"><i data-i="home"></i></div><div class="grow"><div class="t">12 rue des Lilas</div><div class="s">T3 · 52 m² · 2 candidats</div></div><span class="chip amber">Avis demandé</span></div>
+        <div class="li"><div class="ic"><i data-i="home"></i></div><div class="grow"><div class="t">8 av. Victor Hugo</div><div class="s">Studio · 24 m² · 1 candidat</div></div><span class="chip teal">En cours</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Activité récente</div></div>
+      <div class="list timeline">
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Avis demandé sur 2 candidats</div><div class="s">Aujourd'hui · 12 rue des Lilas</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Invitation de l'agence Alpha acceptée</div><div class="s">Lundi</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROPRIETAIRE : BIENS ================= -->
+<div class="page" id="p-p-biens">
+  <div class="page-head"><div><div class="eyebrow">Mon patrimoine</div><h1 class="page-title">Mes biens</h1><p class="page-sub">Vos biens gérés par l'agence, vus à travers leurs dossiers.</p></div></div>
+  <div class="grid g3" id="p-biens-grid"></div>
+</div>
+
+<!-- ================= PROPRIETAIRE : AVIS ================= -->
+<div class="page" id="p-p-avis">
+  <a class="back" onclick="goto('p-home')"><i data-i="arrowLeft"></i>Retour</a>
+  <div class="page-head">
+    <div><div class="eyebrow">Avis demandé · Dossier #12</div><h1 class="page-title">Choisir votre locataire</h1><p class="page-sub">12 rue des Lilas, Nantes · T3 · loyer 950 € + 80 € de charges. L'agence vous demande votre avis sur les candidats ci-dessous.</p></div>
+  </div>
+  <div class="note" style="margin-bottom:22px"><i data-i="info"></i><div>Les deux dossiers sont <b>complets et vérifiés</b> par l'agence, et les visites ont eu lieu. Votre choix est transmis à Claire Leroy, qui confirme au candidat.</div></div>
+  <div class="grid g2" id="avis-grid"></div>
+</div>
+
+<!-- ================= CANDIDATURE VIA ANNONCE ================= -->
+<div class="page" id="p-l-candidature">
+  <a class="back" onclick="goto('l-home')"><i data-i="arrowLeft"></i>Retour</a>
+  <div style="max-width:760px;margin:0 auto">
+    <div class="eyebrow">Nouvelle candidature</div>
+    <h1 class="page-title">Répondre à une offre immobilière</h1>
+    <p class="page-sub" style="margin-bottom:22px">Depuis une annonce : QR code ou numéro d'identification.</p>
+    <div class="card">
+      <div class="stepper" id="cand-stepper" style="margin-bottom:24px"></div>
+      <div id="cand-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DETAIL DOSSIER ================= -->
+<div class="page" id="p-dossier">
+  <a class="back" onclick="goBack()"><i data-i="arrowLeft"></i>Retour</a>
+  <div class="page-head" style="margin-bottom:20px">
+    <div>
+      <h1 class="page-title" style="margin-top:0">Coordination du dossier</h1>
+      <p class="page-sub" id="dz-sub">Candidature · T3 · 12 rue des Lilas</p>
+      <div class="row" style="margin-top:10px"><span class="chip navy" id="dz-id">ID dossier : LOC-0012</span><span class="chip green" id="dz-status"><span class="dot"></span>En cours</span></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="toast('Rapport de synthèse PDF généré')"><i data-i="file"></i>Rapport de synthèse</button></div>
+  </div>
+  <div class="card" style="margin-bottom:22px;padding:22px 14px"><div class="stepper" id="dz-stepper"></div></div>
+  <div class="grid g-main">
+    <div class="card tint" id="dz-main"></div>
+    <div class="stack">
+      <div class="card" id="dz-next"></div>
+      <div class="card" id="dz-actors"></div>
+      <div class="card">
+        <div class="card-head" style="margin-bottom:6px"><div class="card-title">Démo</div><span class="chip">simulation</span></div>
+        <p class="small muted" style="margin:0 0 12px">Naviguer dans les étapes du parcours.</p>
+        <div class="row"><button class="btn sm ghost" onclick="moveStep(-1)"><i data-i="arrowLeft"></i>Précédente</button><button class="btn sm ghost" onclick="moveStep(1)">Suivante<i data-i="arrowRight"></i></button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- =============== MODAL : CREER / MODIFIER UN DOSSIER =============== -->
+<div class="modal" id="m-gestion" onclick="if(event.target===this)closeModal('m-gestion')">
+  <div class="dialog">
+    <div class="dh">
+      <div><div class="eyebrow">Nouveau dossier de candidature</div><div class="card-title" id="g-title" style="margin-top:4px">Créer un dossier locatif</div></div>
+      <button class="icon-btn" onclick="closeModal('m-gestion')"><i data-i="x"></i></button>
+    </div>
+    <div class="db">
+      <div class="stepper" id="g-stepper" style="margin-bottom:18px"></div>
+      <div id="g-body"></div>
+    </div>
+    <div class="df">
+      <button class="btn ghost" id="g-prev" onclick="gMove(-1)">Retour</button>
+      <button class="btn" id="g-next" onclick="gMove(1)">Continuer <i data-i="arrowRight"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- =============== MODAL : PARTAGER =============== -->
+<div class="modal" id="m-share" onclick="if(event.target===this)closeModal('m-share')">
+  <div class="dialog" style="max-width:640px">
+    <div class="dh">
+      <div><div class="eyebrow">Partager le dossier</div><div class="card-title" id="share-title" style="margin-top:4px">12 rue des Lilas</div></div>
+      <button class="icon-btn" onclick="closeModal('m-share')"><i data-i="x"></i></button>
+    </div>
+    <div class="db">
+      <div class="annonce" style="margin-bottom:20px;background:#fff;border-color:var(--line)">
+        <div class="qrbox" id="share-qr" style="width:96px;height:96px;padding:6px"></div>
+        <div style="flex:1;min-width:0"><div class="tiny muted" style="font-weight:700;letter-spacing:.08em">IDENTIFIANT D'ANNONCE</div><div style="font-weight:800;font-size:18px;color:var(--navy);margin:2px 0 6px" id="share-code">LF-2026-000012</div><div class="small muted">À imprimer sur l'annonce : les candidats scannent le QR code ou saisissent ce numéro.</div></div>
+      </div>
+      <div class="field" style="margin-bottom:8px"><label>Inviter des candidats par email</label>
+        <div class="row" style="flex-wrap:nowrap"><input class="input" id="s-email" placeholder="candidat@exemple.fr" onkeydown="if(event.key==='Enter')addCandidate()"><button class="btn" onclick="addCandidate()"><i data-i="plus"></i>Ajouter</button></div>
+      </div>
+      <div class="list" id="share-list" style="margin-top:8px"></div>
+    </div>
+    <div class="df">
+      <button class="btn ghost" onclick="closeModal('m-share')">Fermer</button>
+      <button class="btn" onclick="sendShare()"><i data-i="send"></i>Envoyer les invitations</button>
+    </div>
+  </div>
+</div>
+
+<!-- =============== MODAL : INVITER GARANT =============== -->
+<div class="modal" id="m-garant" onclick="if(event.target===this)closeModal('m-garant')">
+  <div class="dialog" style="max-width:520px">
+    <div class="dh"><div><div class="eyebrow">Garant</div><div class="card-title" style="margin-top:4px">Inviter mon garant</div></div><button class="icon-btn" onclick="closeModal('m-garant')"><i data-i="x"></i></button></div>
+    <div class="db">
+      <p class="small muted" style="margin-top:0">Votre garant reçoit un lien pour créer son espace et déposer ses propres justificatifs. Vous ne voyez pas ses documents.</p>
+      <div class="fgrid"><div class="field"><label>Prénom</label><input class="input" value="Sophie"></div><div class="field"><label>Nom</label><input class="input" value="Durand"></div><div class="field full"><label>Email</label><input class="input" value="s.durand@exemple.fr"></div></div>
+    </div>
+    <div class="df"><button class="btn ghost" onclick="closeModal('m-garant')">Annuler</button><button class="btn" onclick="closeModal('m-garant');toast('Invitation envoyée à Sophie Durand')"><i data-i="send"></i>Envoyer l'invitation</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i data-i="checkCircle"></i><span id="toast-txt"></span></div>
 
 <script>
-  var currentRole = null;
-  var pendingRole = null;
-  var currentPage = null;
-  var currentStep = 0;
+/* ================= ICONS ================= */
+var ICONS={
+ home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+ folder:'<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>',
+ files:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+ lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ shieldCheck:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+ search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ checks:'<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+ checkCircle:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',
+ clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/>',
+ calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ file:'<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+ qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+ edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+ arrowRight:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+ arrowLeft:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+ chevronRight:'<path d="m9 18 6-6-6-6"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+ key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+ megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+ flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+ refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
+ ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/>',
+ euro:'<path d="M4 10h12M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
+ briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8M16 12H8M13 16H8"/>',
+ umbrella:'<path d="M22 12a10.1 10.1 0 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/>',
+ idcard:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4M5 16.5c.5-1 1.6-1.5 3-1.5s2.5.5 3 1.5"/>',
+ scale:'<path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="m2 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+ camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+ thumbUp:'<path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z"/>',
+ thumbDown:'<path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.8a2 2 0 0 0-1.8 1.1L12 22a3.1 3.1 0 0 1-3-3.9Z"/>'
+};
+function ic(n,style){return '<svg class="i" viewBox="0 0 24 24"'+(style?' style="'+style+'"':'')+'>'+(ICONS[n]||'')+'</svg>';}
+function hydrate(root){(root||document).querySelectorAll('i[data-i]').forEach(function(el){var s=document.createElement('span');s.innerHTML=ic(el.getAttribute('data-i'),el.getAttribute('style'));var svg=s.firstChild;if(el.className)svg.setAttribute('class','i '+el.className);el.replaceWith(svg);});}
 
-  var steps = [
-    {
-      title: "Invitation",
-      actor: "agence",
-      last: "Création du dossier et invitation envoyée.",
-      side: "L'agence crée le dossier et invite le locataire par email.",
-      html: function () {
-        return [
-          '<h3>Étape 1 — Invitation</h3>',
-          '<p class="label">Informations remplies par l\'agence :</p>',
-          '<div class="field"><span class="label">Description</span><input type="text" value="Appartement 3 pièces, lumineux, 3e étage avec ascenseur."></div>',
-          '<div class="field"><span class="label">Information bien</span><input type="text" value="52 m² — loyer 950 € + 80 € charges"></div>',
-          '<div class="field"><span class="label">Conditions requises</span><input type="text" value="CDI ou garant, revenus ≥ 3x loyer."></div>',
-          '<div class="field"><span class="label">Photos</span><span class="pill">5 photos jointes</span> <span class="btn secondary">+ Ajouter</span></div>',
-          '<div class="field"><span class="label">Bien</span>12 rue des Lilas</div>',
-          '<div class="field"><span class="label">Email du locataire</span><input type="text" value="m.martin@x.fr"></div>',
-          '<div class="row"><span class="btn">Envoyer l\'invitation</span></div>',
-          '<p class="hint">Côté locataire : invitation reçue → Accepter / Refuser.</p>'
-        ].join('');
-      }
-    },
-    {
-      title: "Informations",
-      actor: "locataire",
-      also: "garant",
-      last: "Invitation acceptée par le locataire.",
-      side: "Le locataire renseigne ses infos et dépose ses pièces, puis valide.",
-      html: function () {
-        return [
-          '<h3>Étape 2 — Informations &amp; pièces justificatives</h3>',
-          '<div class="field"><span class="label">Identité / situation</span><input type="text" placeholder="Nom, prénom, situation familiale"></div>',
-          '<div class="field"><span class="label">Revenus</span><input type="text" placeholder="Salaire, contrat..."></div>',
-          '<div class="field"><span class="label">Garant</span><input type="text" placeholder="Nom du garant (optionnel)"></div>',
-          '<p class="label">Pièces justificatives :</p>',
-          '<ul><li>Pièce d\'identité — <span class="pill">déposée</span></li><li>Justificatif de domicile — <span class="pill">déposée</span></li><li>Justificatif de revenus — <span class="pill">à déposer</span></li></ul>',
-          '<div class="row"><span class="btn secondary">+ Déposer une pièce</span><span class="btn">Valider et demander la validation</span></div>',
-          '<p class="hint">→ une notification part vers l\'agence.</p>'
-        ].join('');
-      }
-    },
-    {
-      title: "Acceptation agence",
-      actor: "agence",
-      last: "Le locataire a déposé ses pièces et demandé validation.",
-      side: "L'agence vérifie, fait ses retours et accepte ou refuse.",
-      html: function () {
-        return [
-          '<h3>Étape 3 — Acceptation par l\'agence</h3>',
-          '<div class="card">Notification : « Le dossier #12 est prêt à être vérifié. »</div>',
-          '<div class="field"><span class="label">Retour / commentaire</span><input type="text" placeholder="Commentaire pour le locataire"></div>',
-          '<div class="row"><span class="btn">Accepter</span><span class="btn secondary">Refuser</span></div>'
-        ].join('');
-      }
-    },
-    {
-      title: "Proposition de visite",
-      actor: "agence",
-      last: "Dossier accepté par l'agence.",
-      side: "L'agence propose une date de visite.",
-      html: function () {
-        return [
-          '<h3>Étape 4 — Proposition de visite</h3>',
-          '<div class="field"><span class="label">Date de visite</span><input type="text" value="Jeudi 20 — 14h00"></div>',
-          '<div class="row"><span class="btn">Proposer la date</span></div>',
-          '<p class="hint">→ une notification part vers le locataire.</p>'
-        ].join('');
-      }
-    },
-    {
-      title: "Visite",
-      actor: "locataire",
-      last: "Date de visite proposée par l'agence.",
-      side: "Le locataire répond et la visite a lieu.",
-      html: function () {
-        return [
-          '<h3>Étape 5 — Visite</h3>',
-          '<div class="field"><span class="label">Date proposée</span>Jeudi 20 — 14h00</div>',
-          '<div class="row"><span class="btn">Accepter la date</span><span class="btn secondary">Proposer une autre date</span></div>',
-          '<div class="card" style="margin-top:12px;">Visite effectuée ✓</div>'
-        ].join('');
-      }
-    },
-    {
-      title: "Réponse locataire",
-      actor: "locataire",
-      last: "Visite effectuée.",
-      side: "Après la visite, le locataire donne sa réponse.",
-      html: function () {
-        return [
-          '<h3>Étape 6 — Réponse du locataire</h3>',
-          '<div class="row"><span class="btn">Intéressé</span><span class="btn secondary">Pas intéressé</span></div>'
-        ].join('');
-      }
-    },
-    {
-      title: "Réponse agence",
-      actor: "agence",
-      last: "Le locataire a donné sa réponse.",
-      side: "L'agence peut confirmer.",
-      html: function () {
-        return [
-          '<h3>Étape 7 — Réponse de l\'agence</h3>',
-          '<div class="row"><span class="btn">Confirmer</span></div>'
-        ].join('');
-      }
-    },
-    {
-      title: "Clôture",
-      actor: "agence",
-      last: "L'agence a confirmé.",
-      side: "Clôture du dossier.",
-      html: function () {
-        return [
-          '<h3>Étape 8 — Clôture</h3>',
-          '<div class="card">Dossier clôturé ✓</div>',
-          '<p class="hint">Le dossier est terminé.</p>'
-        ].join('');
-      }
-    }
+/* ================= DATA ================= */
+var ROLES={
+ agence:{layout:'side',name:'Claire Leroy',sub:'Agence Alpha',ini:'CL',hero:'Espace agence',heroSub:'Retrouvez vos biens, vos dossiers, les candidats et les prochaines actions.',
+   nav:[['a-dash','Tableau de bord','grid'],['a-biens','Gestion de dossier','home'],['a-dossiers','Dossiers en cours','folder',5],['a-locataires','Locataires','users']]},
+ locataire:{layout:'top',name:'Marc Martin',sub:'Ma GED locative',ini:'MM',hero:'Espace locataire',heroSub:'Votre coffre-fort de documents et le suivi de vos candidatures.',
+   nav:[['l-home','Accueil'],['l-dossiers','Mes dossiers',null,2],['l-coffre','Coffre-fort'],['l-compte','Mon compte']]},
+ garant:{layout:'top',name:'Sophie Durand',sub:'Garant',ini:'SD',hero:'Espace garant',heroSub:'Déposez vos justificatifs pour le dossier de votre proche.',
+   nav:[['g-home','Accueil'],['g-dossiers','Dossiers',null,1],['g-coffre','Coffre-fort'],['g-compte','Mon compte']]},
+ proprietaire:{layout:'top',name:'Paul Bernard',sub:'Propriétaire',ini:'PB',hero:'Espace propriétaire',heroSub:'Sur invitation de votre agence : suivez vos biens et choisissez vos locataires.',
+   nav:[['p-home','Accueil'],['p-biens','Mes biens'],['p-compte','Mon compte']]}
+};
+var BIENS=[
+ {ref:'#12',adr:'12 rue des Lilas',ville:'44000 Nantes',type:'T3',surf:52,loyer:950,ch:80,cand:['MM','AD'],prop:true,owner:'Paul Bernard',status:['amber','Avis demandé'],desc:'Appartement 3 pièces lumineux, 3e étage avec ascenseur.',cond:['CDI ou garant','Revenus ≥ 3× le loyer']},
+ {ref:'#11',adr:'8 av. Victor Hugo',ville:'44000 Nantes',type:'Studio',surf:24,loyer:620,ch:40,cand:['JD'],prop:true,owner:'Paul Bernard',status:['teal','Visite'],desc:'Studio rénové, proche tramway.',cond:['Garant demandé']},
+ {ref:'#13',adr:'5 quai de la Loire',ville:'44000 Nantes',type:'T4',surf:84,loyer:1340,ch:120,cand:['TL'],prop:false,status:['violet','Via annonce'],desc:'Grand T4 avec vue sur la Loire.',cond:['CDI','Revenus ≥ 3× le loyer']},
+ {ref:'#10',adr:'3 bd Gambetta',ville:'44000 Nantes',type:'T2',surf:40,loyer:780,ch:60,cand:['PP'],prop:false,status:['green','Clôturé'],desc:'T2 avec balcon.',cond:['CDI']}
+];
+var BIENS_X=[{ref:'#8',adr:'17 rue Crébillon',ville:'44000 Nantes',type:'T2',surf:45,loyer:820,ch:50,cand:['MM'],prop:false},{ref:'#5',adr:'2 place Royale',ville:'44000 Nantes',type:'Studio',surf:28,loyer:560,ch:30,cand:['MM'],prop:false}];
+function findBien(r){return BIENS.concat(BIENS_X).filter(function(x){return x.ref===r})[0]||BIENS[0];}
+var DOSSIERS=[
+ {ref:'#13',bien:'5 quai de la Loire',type:'T4',cand:'Thomas Leroy',ini:'TL',step:1,pct:40,next:"Le candidat complète ses pièces après sa réponse à l'annonce.",chip:['violet','Candidature reçue'],resp:'Claire L.'},
+ {ref:'#12',bien:'12 rue des Lilas',type:'T3',cand:'Marc Martin',ini:'MM',step:2,pct:83,next:"L'agence vérifie les pièces et accepte le dossier.",chip:['amber','À vérifier'],resp:'Claire L.'},
+ {ref:'#12',bien:'12 rue des Lilas',type:'T3',cand:'Anne Duval',ini:'AD',step:2,pct:100,next:"L'agence vérifie les pièces et accepte le dossier.",chip:['amber','À vérifier'],resp:'Claire L.'},
+ {ref:'#11',bien:'8 av. Victor Hugo',type:'Studio',cand:'Julie Dupont',ini:'JD',step:3,pct:100,next:"L'agence propose une date de visite.",chip:['teal','Visite à proposer'],resp:'Claire L.'},
+ {ref:'#10',bien:'3 bd Gambetta',type:'T2',cand:'Pierre Petit',ini:'PP',step:7,pct:100,next:'Dossier terminé.',chip:['green','Clôturé'],resp:'Claire L.'}
+];
+var STEPS=[
+ {t:'Invitation',actor:'agence',date:'05 déc.'},
+ {t:'Informations',actor:'locataire',also:'garant',date:'08 déc.'},
+ {t:'Acceptation agence',actor:'agence',date:'10 déc.'},
+ {t:'Proposition de visite',actor:'agence',date:'11 déc.'},
+ {t:'Visite',actor:'locataire',date:'20 déc.'},
+ {t:'Réponse locataire',actor:'locataire',date:''},
+ {t:'Réponse agence',actor:'agence',also:'proprietaire',date:''},
+ {t:'Clôture',actor:'all',date:''}
+];
+var ACTOR_LABEL={agence:"l'agence",locataire:'le locataire',garant:'le garant',proprietaire:'le propriétaire',all:'tous les acteurs'};
+
+/* ================= STATE / NAV ================= */
+var role=null,pending=null,page=null,history_=[];
+function showView(v){document.querySelectorAll('.view').forEach(function(e){e.classList.toggle('active',e.id==='v-'+v)});window.scrollTo(0,0);if(v!=='app')document.getElementById('demo-role').value='';}
+function pickRole(r){pending=r;var R=ROLES[r];document.getElementById('login-hero').textContent=R.hero;document.getElementById('login-hero-sub').textContent=R.heroSub;document.getElementById('login-eyebrow').textContent=R.hero;
+  document.getElementById('login-foot').innerHTML=(r==='garant'||r==='proprietaire')?'Accès sur invitation uniquement. <a>J\'ai reçu une invitation</a>':'Pas encore de compte ? <a>Créer un compte</a>';showView('login');}
+function login(){enter(pending||'agence');}
+function demoSwitch(r){if(!r){showView('role');return;}enter(r);}
+function logout(){toggleNav(false);showView('role');}
+function enter(r,firstPage){
+  role=r;var R=ROLES[r];document.getElementById('demo-role').value=r;
+  var sh=document.getElementById('shell');sh.className='shell'+(R.layout==='top'?' top':'');
+  document.getElementById('me-name').textContent=R.name;document.getElementById('me-sub').textContent=R.sub;document.getElementById('me-ini').textContent=R.ini;
+  var side='',tabs='';
+  R.nav.forEach(function(n){var b=n[3]?'<span class="badge">'+n[3]+'</span>':'';
+    side+='<a data-p="'+n[0]+'" onclick="goto(\''+n[0]+'\')">'+ic(n[2]||'home')+n[1]+b+'</a>';
+    tabs+='<a data-p="'+n[0]+'" onclick="goto(\''+n[0]+'\')">'+n[1]+b+'</a>';});
+  document.getElementById('side-nav').innerHTML=side;document.getElementById('tabs').innerHTML=tabs;
+  showView('app');history_=[];goto(firstPage||R.nav[0][0],true);
+}
+function goto(p,noHist){
+  if(page&&!noHist&&page!==p)history_.push(page);
+  page=p;toggleNav(false);
+  document.querySelectorAll('.page').forEach(function(e){e.style.display=e.id==='p-'+p?'block':'none'});
+  var key=p;if(p==='p-avis')key='p-home';if(p==='l-candidature')key='l-home';
+  document.querySelectorAll('#side-nav a,#tabs a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-p')===key||(p==='dossier'&&a.getAttribute('data-p')===dossierNavKey()))});
+  window.scrollTo(0,0);
+}
+function dossierNavKey(){return {agence:'a-dossiers',locataire:'l-dossiers',garant:'g-dossiers',proprietaire:'p-biens'}[role];}
+function goBack(){var p=history_.pop();goto(p||ROLES[role].nav[0][0],true);}
+function toggleNav(o){document.getElementById('shell').classList.toggle('open',!!o);}
+function toast(t){var el=document.getElementById('toast');document.getElementById('toast-txt').textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},2600);}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function seg(el){el.parentNode.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});el.classList.add('on');}
+document.addEventListener('click',function(e){var b=e.target.closest('.seg button');if(b)seg(b);var c=e.target.closest('.check');if(c&&!c.hasAttribute('data-static')){c.classList.toggle('on');}});
+
+/* ================= RENDER : AGENCE ================= */
+function stepChip(i){return '<span class="chip '+(i===7?'green':'teal')+'">'+(i+1)+'/8 · '+STEPS[i].t+'</span>';}
+function renderAgence(){
+  var h='<thead><tr><th>Candidat</th><th>Bien</th><th>Étape</th><th>Complétude</th><th>Prochaine action</th><th></th></tr></thead><tbody>';
+  DOSSIERS.slice(0,4).forEach(function(d){
+    h+='<tr><td class="first"><div class="who"><div class="avatar">'+d.ini+'</div><div><div class="t">'+d.cand+'</div><div class="s">Dossier '+d.ref+'</div></div></div></td>'+
+    '<td data-label="Bien"><b>'+d.type+'</b> · '+d.bien+'</td><td data-label="Étape">'+stepChip(d.step)+'</td>'+
+    '<td data-label="Complétude"><div style="min-width:110px"><div class="pct">'+d.pct+' %</div><div class="bar'+(d.pct<60?' amber':'')+'"><i style="width:'+d.pct+'%"></i></div></div></td>'+
+    '<td data-label="Prochaine action" class="small muted" style="max-width:280px">'+d.next+'</td>'+
+    '<td class="act"><button class="btn sm ghost" onclick="openDossier(\''+d.ref+'\','+d.step+',\''+d.cand+'\')">Ouvrir</button></td></tr>';});
+  document.getElementById('tbl-dash').innerHTML=h+'</tbody>';
+
+  h='<thead><tr><th>Dossier</th><th>Candidat</th><th>Étape</th><th>Statut</th><th>Responsable</th><th></th></tr></thead><tbody>';
+  DOSSIERS.forEach(function(d){
+    var prog='<div style="min-width:120px"><div class="small" style="font-weight:600;margin-bottom:5px">'+(d.step+1)+' / 8 · '+STEPS[d.step].t+'</div><div class="bar"><i style="width:'+((d.step+1)/8*100)+'%"></i></div></div>';
+    h+='<tr><td class="first"><div class="who"><div class="cat-ic">'+ic('home')+'</div><div><div class="t">'+d.bien+'</div><div class="s">'+d.ref+' · '+d.type+'</div></div></div></td>'+
+    '<td data-label="Candidat"><div class="who"><div class="avatar sm">'+d.ini+'</div>'+d.cand+'</div></td>'+
+    '<td data-label="Étape">'+prog+'</td><td data-label="Statut"><span class="chip '+d.chip[0]+'"><span class="dot"></span>'+d.chip[1]+'</span></td>'+
+    '<td data-label="Responsable"><div class="who"><div class="avatar sm navy">CL</div>'+d.resp+'</div></td>'+
+    '<td class="act"><div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" onclick="openShare(\''+d.ref+'\')" title="Partager">'+ic('share')+'</button><button class="btn sm" onclick="openDossier(\''+d.ref+'\','+d.step+',\''+d.cand+'\')">Ouvrir</button></div></td></tr>';});
+  document.getElementById('tbl-dossiers').innerHTML=h+'</tbody>';
+
+  h='<thead><tr><th>Nom</th><th>Email</th><th>Dossier</th><th>Coffre-fort</th><th>Garant</th><th></th></tr></thead><tbody>';
+  [['MM','Marc Martin','m.martin@exemple.fr','#12',83,'Sophie Durand'],['AD','Anne Duval','a.duval@exemple.fr','#12',100,'—'],['JD','Julie Dupont','j.dupont@exemple.fr','#11',100,'Nadia Dupont'],['TL','Thomas Leroy','t.leroy@exemple.fr','#13',40,'—'],['PP','Pierre Petit','p.petit@exemple.fr','#10',100,'—']].forEach(function(l){
+    h+='<tr><td class="first"><div class="who"><div class="avatar">'+l[0]+'</div><div><div class="t">'+l[1]+'</div><div class="s">Candidat</div></div></div></td><td data-label="Email" class="small">'+l[2]+'</td><td data-label="Dossier"><span class="chip navy">'+l[3]+'</span></td>'+
+    '<td data-label="Coffre-fort"><div style="min-width:110px"><div class="pct">'+l[4]+' %</div><div class="bar'+(l[4]<60?' amber':'')+'"><i style="width:'+l[4]+'%"></i></div></div></td><td data-label="Garant" class="small">'+l[5]+'</td>'+
+    '<td class="act"><button class="btn sm ghost" onclick="toast(\'Relance envoyée à '+l[1]+'\')">'+ic('megaphone')+'Relancer</button></td></tr>';});
+  document.getElementById('tbl-locs').innerHTML=h+'</tbody>';
+
+  document.getElementById('biens-grid').innerHTML=BIENS.map(function(b){return propCard(b,true)}).join('')+
+   '<div class="card empty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-style:dashed"><img class="masc" src="assets/mascotte.jpg" alt=""><div style="font-weight:700;color:var(--navy)">Ajouter un bien</div><p class="small muted" style="margin:6px 0 14px">Indiquez le bien et l\'email du candidat : il recevra un lien pour déposer ses pièces.</p><button class="btn" onclick="openGestion()">'+ic('plus')+'Créer un dossier</button></div>';
+  document.getElementById('p-biens-grid').innerHTML=BIENS.filter(function(b){return b.prop}).map(function(b){return propCard(b,false)}).join('');
+}
+function propCard(b,agency){
+  var av=b.cand.map(function(c){return '<div class="avatar sm">'+c+'</div>'}).join('');
+  var acts=agency?'<div class="row"><button class="btn sm ghost" onclick="openGestion(\''+b.ref+'\')">'+ic('edit')+'Modifier</button><button class="btn sm soft" onclick="openShare(\''+b.ref+'\')">'+ic('share')+'Partager</button></div>'
+    :(b.status[1]==='Avis demandé'?'<button class="btn sm" onclick="goto(\'p-avis\')">Donner mon avis</button>':'<button class="btn sm ghost" onclick="openDossier(\''+b.ref+'\',4)">Voir le dossier</button>');
+  return '<div class="card prop"><div class="ph">'+ic('home')+'<span class="chip '+b.status[0]+'"><span class="dot"></span>'+b.status[1]+'</span><span class="ref">'+b.ref+'</span></div>'+
+   '<div class="bd"><div><div class="tt">'+b.adr+'</div><div class="small muted">'+b.ville+'</div></div>'+
+   '<div class="meta"><span>'+ic('home')+b.type+'</span><span>'+ic('ruler')+b.surf+' m²</span><span>'+ic('euro')+b.loyer+' € + '+b.ch+' €</span></div>'+
+   (agency?'<div class="small">'+(b.prop?'<span class="chip teal">'+ic('key','width:13px;height:13px')+'Propriétaire participe · '+b.owner+'</span>':'<span class="chip">Choix par l\'agence</span>')+'</div>':'')+
+   '</div><div class="ft"><div class="row" style="gap:8px"><div class="stack-av">'+av+'</div><span class="small muted">'+b.cand.length+' candidat'+(b.cand.length>1?'s':'')+'</span></div>'+acts+'</div></div>';
+}
+
+/* ================= RENDER : LOCATAIRE DOSSIERS ================= */
+function miniSteps(cur){var h='<div style="display:flex;gap:4px;margin:14px 0 8px">';for(var i=0;i<8;i++)h+='<span style="flex:1;height:6px;border-radius:9px;background:'+(i<cur?'var(--teal)':i===cur?'var(--teal-200)':'var(--line-2)')+'"></span>';return h+'</div>';}
+function renderLocDossiers(){
+  var L=[['#12','12 rue des Lilas','T3 · 52 m² · 950 €','Agence Alpha',1,['amber','À vous de jouer'],'Compléter mes informations'],['#8','17 rue Crébillon','T2 · 45 m² · 820 €','Agence Beta',4,['amber','À vous de jouer'],'Répondre à la date de visite'],['#5','2 place Royale','Studio · 28 m²','Agence Alpha',7,['green','Clôturé'],'Dossier terminé']];
+  document.getElementById('l-dossiers-list').innerHTML=L.map(function(d){
+    return '<div class="card"><div class="row between"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="cat-ic">'+ic('home')+'</div><div><div style="font-weight:700;color:var(--navy)">'+d[1]+'</div><div class="small muted">'+d[2]+' · '+d[3]+'</div></div></div><span class="chip '+d[5][0]+'"><span class="dot"></span>'+d[5][1]+'</span></div>'+
+     miniSteps(d[4])+'<div class="row between"><div class="small"><span class="muted">Étape '+(d[4]+1)+'/8 · </span><b>'+STEPS[d[4]].t+'</b><div class="muted">'+d[6]+'</div></div><button class="btn sm '+(d[4]===7?'ghost':'')+'" onclick="openDossier(\''+d[0]+'\','+d[4]+')">'+(d[4]===7?'Consulter':'Continuer')+ic('arrowRight')+'</button></div></div>';}).join('');
+}
+
+/* ================= COFFRE-FORT ================= */
+var COFFRE_L=[
+ ['Identité','idcard',[['Pièce d\'identité','Carte nationale · recto/verso',1],['Justificatif de domicile','Facture électricité · nov. 2026',1]]],
+ ['Travail','briefcase',[['Contrat de travail','CDI · cadre',1],['3 derniers bulletins de salaire','Sept. → nov. 2026',1]]],
+ ['Impôts','receipt',[['Dernier avis d\'imposition','2026 — revenus 2025',0]]],
+ ['Bail','file',[['Contrat de bail','Logement actuel',1],['État des lieux d\'entrée','',0]]],
+ ['Quittances','receipt',[['Quittances de loyer','3 derniers mois',1]]],
+ ['Assurances','umbrella',[['Attestation d\'assurance habitation','Valable jusqu\'en 2027',1]]]
+];
+var COFFRE_G=[
+ ['Identité','idcard',[['Pièce d\'identité','Passeport',1],['Justificatif de domicile','',0]]],
+ ['Revenus','euro',[['Justificatif de revenus','3 derniers bulletins',1],['Dernier avis d\'imposition','2026 — revenus 2025',0]]]
+];
+function renderCoffre(id,data,isLoc){
+  var tot=0,ok=0;data.forEach(function(c){c[2].forEach(function(d){tot++;ok+=d[2]})});var p=Math.round(ok/tot*100);
+  var h='<div class="page-head"><div><div class="eyebrow">Mes documents</div><h1 class="page-title">Coffre-fort</h1><p class="page-sub">Vous restez propriétaire de vos pièces. Déposées une fois, réutilisables pour chaque démarche.</p></div><button class="btn" onclick="toast(\'Sélectionnez un fichier à déposer\')">'+ic('upload')+'Déposer un document</button></div>';
+  h+='<div class="card" style="margin-bottom:22px"><div class="row" style="gap:22px"><div class="ring" style="--p:'+p+'"><div>'+p+'%</div></div><div style="flex:1;min-width:200px"><div class="card-title">'+ok+' pièces sur '+tot+' déposées</div><p class="small muted" style="margin:4px 0 10px">Chaque partage est autorisé par vous, démarche par démarche. Les documents sont chiffrés et horodatés.</p><div class="row"><span class="chip green">'+ic('check','width:13px;height:13px')+ok+' ajoutées</span><span class="chip amber">'+(tot-ok)+' manquantes</span><span class="chip navy">'+ic('lock','width:13px;height:13px')+'Chiffré</span></div></div></div></div>';
+  h+='<div class="grid g2">';
+  data.forEach(function(c){
+    h+='<div class="card"><div class="card-head" style="margin-bottom:8px"><div class="row" style="gap:12px"><div class="cat-ic">'+ic(c[1])+'</div><div class="card-title" style="font-size:17px">'+c[0]+'</div></div><span class="small muted">'+c[2].length+' doc.</span></div>';
+    c[2].forEach(function(d){h+='<div class="doc"><div class="fi">'+ic('file')+(d[2]?'<span class="ok">'+ic('check')+'</span>':'')+'</div><div class="grow"><div class="t">'+d[0]+'</div><div class="s">'+(d[1]||'Aucun fichier')+'</div></div>'+(d[2]?'<span class="chip green">Ajouté</span><button class="icon-btn" title="Voir">'+ic('eye')+'</button>':'<button class="btn sm soft" onclick="toast(\'Document déposé\')">'+ic('upload')+'Déposer</button>')+'</div>';});
+    h+='</div>';});
+  if(isLoc){h+='<div class="card"><div class="card-head" style="margin-bottom:8px"><div class="row" style="gap:12px"><div class="cat-ic" style="background:var(--violet-50);color:var(--violet)">'+ic('shieldCheck')+'</div><div class="card-title" style="font-size:17px">Garant</div></div><span class="chip violet">Espace séparé</span></div>'+
+    '<div class="li"><div class="avatar violet">SD</div><div class="grow"><div class="t">Sophie Durand</div><div class="s">A rejoint le dossier #12 · 2 pièces sur 4</div></div><span class="chip amber">En cours</span></div>'+
+    '<p class="small muted" style="margin:10px 0 14px">Votre garant dépose ses justificatifs dans son propre espace.</p><button class="btn ghost sm" onclick="openModal(\'m-garant\')">'+ic('mail')+'Inviter un autre garant</button></div>';}
+  h+='</div><div class="drop" style="margin-top:22px"><div class="ic">'+ic('upload')+'</div><b style="color:var(--navy)">Glissez vos fichiers ici</b><br>PDF, JPG ou PNG · 10 Mo max.</div>';
+  document.getElementById(id).innerHTML=h;
+}
+function renderCompte(id,u){
+  document.getElementById(id).innerHTML='<div class="page-head"><div><div class="eyebrow">Paramètres</div><h1 class="page-title">Mon compte</h1><p class="page-sub">Gérez vos informations personnelles et vos préférences.</p></div></div>'+
+  '<div class="grid g-main"><div class="card"><div class="row" style="gap:16px;margin-bottom:22px"><div class="avatar lg">'+u.ini+'</div><div><div class="card-title">'+u.prenom+' '+u.nom+'</div><div class="small muted">'+u.email+'</div></div></div>'+
+  '<div class="fgrid"><div class="field"><label>Civilité</label><select class="input select"><option>'+u.civ+'</option><option>Madame</option><option>Monsieur</option></select></div><div class="field"></div>'+
+  '<div class="field"><label>Nom</label><input class="input" value="'+u.nom+'"></div><div class="field"><label>Prénom</label><input class="input" value="'+u.prenom+'"></div>'+
+  '<div class="field"><label>Email</label><input class="input" value="'+u.email+'"></div><div class="field"><label>Téléphone</label><input class="input" value="'+u.tel+'"></div>'+
+  '<div class="field full"><label>Adresse</label><input class="input" value="'+u.adr+'"></div></div>'+
+  '<div class="row end"><button class="btn ghost">Annuler</button><button class="btn" onclick="toast(\'Informations enregistrées\')">Enregistrer</button></div></div>'+
+  '<div class="stack"><div class="card"><div class="card-title" style="margin-bottom:12px">Notifications</div>'+
+  [['Email','Nouvelles demandes et étapes du dossier',1],['SMS','Rappels de visite et relances',1],['Résumé hebdomadaire','Activité de vos dossiers',0]].map(function(n){return '<div class="li"><div class="grow"><div class="t">'+n[0]+'</div><div class="s">'+n[1]+'</div></div><button class="toggle'+(n[2]?' on':'')+'" onclick="this.classList.toggle(\'on\')"></button></div>'}).join('')+
+  '</div><div class="card"><div class="card-title" style="margin-bottom:12px">Sécurité</div><div class="li"><div class="ic">'+ic('lock')+'</div><div class="grow"><div class="t">Mot de passe</div><div class="s">Modifié il y a 3 mois</div></div><button class="btn sm ghost">Modifier</button></div></div></div></div>';
+}
+
+/* ================= AVIS PROPRIETAIRE ================= */
+var chosen=null;
+function renderAvis(){
+  var C=[['MM','Marc Martin','CDI · cadre','3 200 €','32,2 %','Oui · Sophie Durand',83,'Visite le 18 déc.'],['AD','Anne Duval','CDD · 18 mois','2 400 €','42,9 %','Non',100,'Visite le 17 déc.']];
+  document.getElementById('avis-grid').innerHTML=C.map(function(c,i){var on=chosen===c[1];
+    return '<div class="card cand'+(on?' chosen':'')+'"><div class="top"><div class="avatar lg">'+c[0]+'</div><div style="flex:1"><div style="font-weight:700;color:var(--navy);font-size:17px">Candidat '+(i+1)+' — '+c[1]+'</div><div class="small muted">'+c[7]+'</div></div>'+(on?'<span class="chip teal">'+ic('check','width:13px;height:13px')+'Votre choix</span>':'')+'</div>'+
+    '<div class="mid"><div><div class="k">Situation</div><div class="v">'+c[2]+'</div></div><div><div class="k">Revenus nets</div><div class="v">'+c[3]+' / mois</div></div>'+
+    '<div><div class="k">Taux d\'effort</div><div class="v" style="color:'+(parseFloat(c[4])>35?'var(--amber)':'var(--green)')+'">'+c[4]+'</div></div><div><div class="k">Garant</div><div class="v">'+c[5]+'</div></div>'+
+    '<div style="grid-column:1/-1"><div class="k" style="margin-bottom:6px">Complétude du dossier · '+c[6]+' %</div><div class="bar"><i style="width:'+c[6]+'%"></i></div></div></div>'+
+    '<div class="bot"><button class="btn ghost sm" onclick="openDossier(\'#12\',6,\''+c[1]+'\')">'+ic('eye')+'Voir le dossier</button><span style="flex:1"></span><button class="btn sm" onclick="choisir(\''+c[1]+'\')">'+ic('thumbUp')+'Choisir ce candidat</button></div></div>';}).join('');
+}
+function choisir(n){chosen=n;renderAvis();toast('Avis transmis à l\'agence : '+n+' choisi');}
+
+/* ================= CANDIDATURE ================= */
+var cStep=0,cFound=false;
+function openCandidature(){cStep=0;cFound=false;goto('l-candidature');renderCand();}
+function startCandidatureFromLanding(){enter('locataire');openCandidature();}
+function stepperHTML(labels,cur,fn){return labels.map(function(l,i){var c=i<cur?'done':i===cur?'cur':'';return '<div class="st '+c+'" '+(fn?'onclick="'+fn+'('+i+')"':'')+'><div class="n">'+(i<cur?ic('check'):(i+1))+'</div><div class="l">'+l+'</div></div>'}).join('');}
+function renderCand(){
+  document.getElementById('cand-stepper').innerHTML=stepperHTML(['Annonce','Informations','Envoi'],cStep);
+  var h='';
+  if(cStep===0){
+    h='<div class="grid g2" style="align-items:start"><div class="scan"><div class="frame"><span class="line"></span>'+ic('qr','width:70px;height:70px;stroke-width:1.2;opacity:.85')+'</div><div style="font-weight:700">Scanner le QR code</div><div class="small" style="color:#b9cad9;margin:4px 0 16px">Pointez la caméra vers le QR code de l\'annonce.</div><button class="btn" onclick="findAnnonce()">'+ic('camera')+'Ouvrir la caméra</button></div>'+
+      '<div><div class="field"><label>Numéro d\'identification de l\'annonce</label><input class="input" id="c-code" placeholder="Ex. LF-2026-000013" value="LF-2026-000013"><span class="help">Indiqué sous le QR code, sur l\'annonce.</span></div><button class="btn ghost block" onclick="findAnnonce()">'+ic('search')+'Rechercher l\'annonce</button>'+
+      (cFound?'<div class="annonce" style="margin-top:18px"><div class="ph">'+ic('home')+'</div><div style="flex:1;min-width:0"><div style="font-weight:700;color:var(--navy)">T4 · 5 quai de la Loire</div><div class="small muted">84 m² · 1 340 € + 120 € · Agence Alpha</div><span class="chip green" style="margin-top:6px">'+ic('check','width:13px;height:13px')+'Annonce trouvée</span></div></div>':'')+
+      '</div></div><div class="row end" style="margin-top:24px"><button class="btn" '+(cFound?'':'disabled')+' onclick="cMove(1)">Continuer'+ic('arrowRight')+'</button></div>';
+  } else if(cStep===1){
+    h='<div class="annonce" style="margin-bottom:20px"><div class="ph">'+ic('home')+'</div><div><div style="font-weight:700;color:var(--navy)">T4 · 5 quai de la Loire</div><div class="small muted">Conditions : CDI · revenus ≥ 3× le loyer</div></div></div>'+
+    '<div class="eyebrow" style="margin-bottom:12px">Informations à renseigner</div><div class="fgrid">'+
+    '<div class="field"><label>Nom et prénom <span class="req">*</span></label><input class="input" value="Marc Martin"></div><div class="field"><label>Situation familiale</label><select class="input"><option>Célibataire</option><option>En couple</option></select></div>'+
+    '<div class="field"><label>Situation professionnelle <span class="req">*</span></label><select class="input"><option>CDI</option><option>CDD</option><option>Indépendant</option></select></div><div class="field"><label>Revenus nets mensuels <span class="req">*</span></label><input class="input" value="3 200 €"></div>'+
+    '<div class="field full"><label>Garant</label><input class="input" value="Sophie Durand (optionnel)"></div></div>'+
+    '<div class="eyebrow" style="margin:6px 0 12px">Pièces depuis mon coffre-fort</div><div class="grid g2" style="gap:10px">'+
+    [['Pièce d\'identité',1],['Justificatif de domicile',1],['Bulletins de salaire',1],['Contrat de travail',1],['Avis d\'imposition',0]].map(function(d){return d[1]?'<div class="check on"><span class="bx">'+ic('check')+'</span>'+d[0]+'</div>':'<div class="check" data-static style="border-style:dashed"><span class="bx" style="border-color:var(--amber)"></span>'+d[0]+'<span class="chip amber" style="margin-left:auto">À déposer</span></div>'}).join('')+'</div>'+
+    '<div class="note" style="margin-top:18px"><i data-i="lock"></i><div>En validant, vous <b>autorisez l\'envoi</b> de ces 4 pièces à Agence Alpha, pour cette démarche uniquement.</div></div>'+
+    '<div class="row between" style="margin-top:24px"><button class="btn ghost" onclick="cMove(-1)">'+ic('arrowLeft')+'Retour</button><button class="btn" onclick="cMove(1)">Valider et envoyer'+ic('send')+'</button></div>';
+  } else {
+    h='<div class="success"><div class="big">'+ic('check')+'</div><h2 style="font-size:26px;color:var(--navy)">Candidature envoyée</h2><p class="muted" style="max-width:440px;margin:8px auto 22px">Une notification a été envoyée à Agence Alpha. Vous suivrez ensuite le parcours habituel : vérification, visite, réponse et clôture.</p>'+
+      '<div class="grid g2" style="text-align:left;max-width:520px;margin:0 auto 24px;gap:12px"><div class="note green"><i data-i="checkCircle"></i><div><b>4 pièces transmises</b><br>Horodatées et chiffrées</div></div><div class="note"><i data-i="bell"></i><div><b>Agence notifiée</b><br>Réponse sous 48 h</div></div></div>'+
+      '<div class="row" style="justify-content:center"><button class="btn ghost" onclick="goto(\'l-home\')">Retour à l\'accueil</button><button class="btn" onclick="openDossier(\'#13\',1)">Suivre mon dossier'+ic('arrowRight')+'</button></div></div>';
+  }
+  var b=document.getElementById('cand-body');b.innerHTML=h;hydrate(b);
+}
+function findAnnonce(){cFound=true;renderCand();toast('Annonce LF-2026-000013 trouvée');}
+function cMove(d){cStep=Math.max(0,Math.min(2,cStep+d));renderCand();window.scrollTo(0,0);}
+
+/* ================= GESTION (création / modification) ================= */
+var gStep=0,gRef=null,gProp=true;
+function openGestion(ref){gStep=0;gRef=ref||null;var b=BIENS.filter(function(x){return x.ref===ref})[0];gProp=b?b.prop:true;
+  document.getElementById('g-title').textContent=b?'Modifier le dossier '+ref:'Créer un dossier locatif';renderGestion();openModal('m-gestion');}
+function gMove(d){var n=gStep+d;if(n<0){closeModal('m-gestion');return;}if(n>2){closeModal('m-gestion');toast(gRef?'Dossier '+gRef+' enregistré':'Dossier créé · invitations envoyées');return;}gStep=n;renderGestion();}
+function renderGestion(){
+  var b=BIENS.filter(function(x){return x.ref===gRef})[0]||{};
+  document.getElementById('g-stepper').innerHTML=stepperHTML(['Bien','Conditions','Propriétaire & invitation'],gStep,'gGo');
+  var h='';
+  if(gStep===0){
+    h='<div class="note" style="margin-bottom:18px"><i data-i="home"></i><div><b>Un bien contient plusieurs dossiers.</b> Le bien est le logement géré ; chaque candidat possède ensuite son propre dossier, rattaché à ce bien.</div></div><div class="fgrid">'+
+    '<div class="field"><label>Transaction</label><select class="input"><option>À louer</option></select></div><div class="field"><label>Type</label><select class="input"><option>'+(b.type||'T3')+'</option><option>Studio</option><option>T2</option><option>T4</option></select></div>'+
+    '<div class="field full"><label>Adresse <span class="req">*</span></label><input class="input" value="'+(b.adr||'')+'" placeholder="12 rue Victor Hugo"></div>'+
+    '<div class="field"><label>Code postal</label><input class="input" value="44000"></div><div class="field"><label>Ville</label><input class="input" value="Nantes"></div>'+
+    '<div class="field"><label>Surface (m²)</label><input class="input" value="'+(b.surf||'')+'"></div><div class="field"><label>Étage</label><input class="input" placeholder="0 : rez-de-chaussée"></div>'+
+    '<div class="field"><label>Loyer HC (€)</label><input class="input" value="'+(b.loyer||'')+'"></div><div class="field"><label>Charges (€)</label><input class="input" value="'+(b.ch||'')+'"></div>'+
+    '<div class="field"><label>Dépôt de garantie (€)</label><input class="input" value="'+(b.loyer||'')+'"></div><div class="field"><label>Disponible le</label><input class="input" type="date" value="2027-01-15"></div>'+
+    '<div class="field full"><label>Description</label><textarea class="input">'+(b.desc||'')+'</textarea></div></div>'+
+    '<div class="field"><label>Photos du bien</label><div class="drop" style="padding:16px"><b style="color:var(--navy)">'+ic('camera','width:18px;height:18px;vertical-align:-4px;margin-right:6px')+'Ajouter des photos</b> · '+(gRef?'5 photos jointes':'glissez vos images ici')+'</div></div>';
+  } else if(gStep===1){
+    h='<div class="eyebrow" style="margin-bottom:12px">Conditions requises</div><div class="grid g2" style="gap:10px;margin-bottom:22px">'+
+    ['CDI ou fonctionnaire','Garant obligatoire','Revenus ≥ 3× le loyer','Pas d\'animaux','Non-fumeur','Assurance habitation'].map(function(c,i){return '<div class="check'+(i<3?' on':'')+'"><span class="bx">'+ic('check')+'</span>'+c+'</div>'}).join('')+'</div>'+
+    '<div class="eyebrow" style="margin-bottom:12px">Pièces demandées au candidat</div><div class="grid g2" style="gap:10px">'+
+    ['Pièce d\'identité','Justificatif de domicile','3 derniers bulletins de salaire','Contrat de travail','Dernier avis d\'imposition','Justificatifs du garant'].map(function(c){return '<div class="check on"><span class="bx">'+ic('check')+'</span>'+c+'</div>'}).join('')+'</div>';
+  } else {
+    h='<div class="field"><label>Le propriétaire participe-t-il au choix des locataires ?</label><div class="choice">'+
+    '<div class="opt'+(gProp?' on':'')+'" onclick="gProp=true;renderGestion()"><span class="rd"></span><div><div class="t">Oui, il participe</div><div class="s">Il est invité dans son espace et donne son avis sur les candidats.</div></div></div>'+
+    '<div class="opt'+(!gProp?' on':'')+'" onclick="gProp=false;renderGestion()"><span class="rd"></span><div><div class="t">Non</div><div class="s">L\'agence choisit seule le locataire.</div></div></div></div></div>'+
+    (gProp?'<div class="fgrid"><div class="field"><label>Nom du propriétaire</label><input class="input" value="Paul Bernard"></div><div class="field"><label>Email du propriétaire</label><input class="input" value="p.bernard@exemple.fr"><span class="help">Il recevra une invitation à son espace propriétaire.</span></div></div>':'')+
+    '<div class="field" style="margin-top:6px"><label>Inviter des candidats (optionnel)</label><input class="input" placeholder="candidat@exemple.fr, autre@exemple.fr"><span class="help">Vous pourrez aussi partager le dossier plus tard.</span></div>'+
+    '<div class="annonce" style="background:#fff;border-color:var(--line)"><div class="qrbox" style="width:88px;height:88px;padding:6px">'+fakeQR(29)+'</div><div><div class="tiny muted" style="font-weight:700;letter-spacing:.08em">QR CODE D\'ANNONCE GÉNÉRÉ</div><div style="font-weight:800;color:var(--navy);font-size:17px">LF-2026-000014</div><div class="small muted">À ajouter sur votre annonce pour recevoir des candidatures.</div></div></div>';
+  }
+  var body=document.getElementById('g-body');body.innerHTML=h;hydrate(body);
+  document.getElementById('g-prev').textContent=gStep===0?'Annuler':'Retour';
+  document.getElementById('g-next').innerHTML=gStep===2?(gRef?'Enregistrer':'Créer le dossier')+ic('check'):'Continuer'+ic('arrowRight');
+}
+function gGo(i){gStep=i;renderGestion();}
+
+/* ================= PARTAGE ================= */
+var SHARE={'#12':[['m.martin@exemple.fr','green','A déposé ses pièces'],['a.duval@exemple.fr','green','A déposé ses pièces']],'#11':[['j.dupont@exemple.fr','teal','Visite proposée']],'#10':[['p.petit@exemple.fr','green','Clôturé']],'#13':[['t.leroy@exemple.fr','violet','Via annonce']]},shareRef='#12';
+function openShare(ref){shareRef=ref;var b=BIENS.filter(function(x){return x.ref===ref})[0];document.getElementById('share-title').textContent=b?b.adr:ref;document.getElementById('share-code').textContent='LF-2026-0000'+ref.replace('#','');document.getElementById('share-qr').innerHTML=fakeQR(29,ref.length+parseInt(ref.slice(1)));renderShare();openModal('m-share');}
+function renderShare(){var l=SHARE[shareRef]||[];document.getElementById('share-list').innerHTML=l.length?l.map(function(c){return '<div class="li"><div class="avatar sm">'+c[0].slice(0,2).toUpperCase()+'</div><div class="grow"><div class="t small">'+c[0]+'</div></div><span class="chip '+c[1]+'">'+c[2]+'</span></div>'}).join(''):'<p class="small muted">Aucun candidat pour le moment.</p>';}
+function addCandidate(){var e=document.getElementById('s-email');var v=e.value.trim();if(!v)return;(SHARE[shareRef]=SHARE[shareRef]||[]).push([v,'amber','À inviter']);e.value='';renderShare();}
+function sendShare(){(SHARE[shareRef]||[]).forEach(function(c){if(c[2]==='À inviter'){c[1]='navy';c[2]='Invité';}});renderShare();toast('Invitations envoyées aux candidats');setTimeout(function(){closeModal('m-share')},600);}
+
+/* ================= QR factice ================= */
+function fakeQR(n,seed){seed=seed||7;var r=function(){seed=(seed*9301+49297)%233280;return seed/233280;};var s='<svg viewBox="0 0 '+n+' '+n+'" width="100%" height="100%" shape-rendering="crispEdges"><rect width="'+n+'" height="'+n+'" fill="#fff"/>';
+  function finder(x,y){s+='<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#0f2b46"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#0f2b46"/>';}
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){var inF=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);if(!inF&&r()>.52)s+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#0f2b46"/>';}
+  finder(0,0);finder(n-7,0);finder(0,n-7);return s+'</svg>';}
+
+/* ================= DOSSIER : PARCOURS 8 ETAPES ================= */
+var dz={ref:'#12',step:2,cand:'Marc Martin'},slot=0,visitOk=false;
+function openDossier(ref,step,cand){dz={ref:ref,step:step,cand:cand||(ref==='#13'?'Thomas Leroy':'Marc Martin')};slot=0;goto('dossier');renderDossier();}
+function setStep(i){dz.step=i;renderDossier();}
+function moveStep(d){var n=dz.step+d;if(n<0||n>7)return;dz.step=n;renderDossier();}
+function mine(s){return s.actor==='all'||s.actor===role||s.also===role;}
+function act(label,cls,msg,next){return '<button class="btn '+(cls||'')+'" onclick="toast(\''+msg.replace(/'/g,"\\'")+'\')'+(next?';moveStep(1)':'')+'">'+label+'</button>';}
+function stepContent(i){
+  var b=findBien(dz.ref);
+  var C=[
+   {sit:'Le dossier a été créé par l\'agence et l\'invitation envoyée au candidat.',att:'Le candidat accepte ou refuse l\'invitation.',apres:'Le candidat renseigne ses informations.',
+    body:function(){if(role==='agence')return '<div class="fgrid"><div class="field full"><label>Email du locataire</label><input class="input" value="m.martin@exemple.fr"></div></div><div class="row">'+act(ic('send')+'Renvoyer l\'invitation','','Invitation renvoyée')+'</div>';
+      if(role==='locataire')return '<div class="note" style="margin-bottom:14px"><i data-i="mail"></i><div><b>Agence Alpha</b> vous invite à candidater pour <b>'+b.adr+'</b> ('+b.type+', '+b.surf+' m², '+b.loyer+' € + '+b.ch+' €).</div></div><div class="row">'+act(ic('check')+'Accepter l\'invitation','','Invitation acceptée',1)+act('Refuser','danger','Invitation refusée')+'</div>';return null;}},
+   {sit:'Le dossier est complété à 67 %. Le garant complète sa contribution dans son espace privé.',att:'Le candidat et le garant ajoutent leurs pièces manquantes, puis valident chacun leur contribution.',apres:'Transmission du dossier complet à l\'agence.',
+    body:function(){if(role==='locataire'||role==='garant'){var docs=role==='garant'?[['Pièce d\'identité',1],['Justificatif de revenus',1],['Avis d\'imposition',0]]:[['Pièce d\'identité',1],['Justificatif de domicile',1],['Bulletins de salaire',1],['Avis d\'imposition',0]];
+      return '<div class="grid g2" style="gap:10px;margin-bottom:16px">'+docs.map(function(d){return d[1]?'<div class="check on" data-static><span class="bx">'+ic('check')+'</span>'+d[0]+'</div>':'<div class="check" data-static style="border-style:dashed"><span class="bx" style="border-color:var(--amber)"></span>'+d[0]+'<button class="btn sm soft" style="margin-left:auto" onclick="toast(\'Pièce déposée\')">Déposer</button></div>'}).join('')+'</div>'+
+      '<div class="row">'+act(ic('send')+'Valider ma contribution','','Contribution validée · l\'agence est notifiée',1)+(role==='locataire'?'<button class="btn ghost" onclick="openModal(\'m-garant\')">'+ic('mail')+'Inviter mon garant</button>':'')+'</div>';}return null;}},
+   {sit:'Le candidat a déposé ses pièces et demandé la validation.',att:'L\'agence vérifie les pièces, fait ses retours puis accepte ou refuse le dossier.',apres:'L\'agence propose une date de visite.',
+    body:function(){if(role!=='agence')return null;return '<div class="grid g2" style="gap:10px;margin-bottom:14px"><div class="note green"><i data-i="checkCircle"></i><div><b>Complétude 100 %</b><br>6 pièces vérifiées</div></div><div class="note"><i data-i="scale"></i><div><b>Taux d\'effort 32,2 %</b><br>1 030 € / 3 200 €</div></div></div>'+
+      '<div class="field"><label>Retour / commentaire pour le candidat</label><textarea class="input" placeholder="Ex. merci d\'ajouter votre dernier avis d\'imposition"></textarea></div><div class="row">'+act(ic('check')+'Accepter le dossier','','Dossier accepté',1)+act('Demander un complément','ghost','Demande de complément envoyée')+act('Refuser','danger','Dossier refusé')+'</div>';}},
+   {sit:'Dossier accepté par l\'agence.',att:'L\'agence propose une ou plusieurs dates de visite au candidat.',apres:'Le candidat confirme la date et la visite a lieu.',
+    body:function(){if(role!=='agence')return null;var S=[['Jeu. 20 déc.','14 h 00'],['Ven. 21 déc.','10 h 30'],['Sam. 22 déc.','11 h 00']];
+      return '<div class="field"><label>Créneaux proposés</label><div class="slots">'+S.map(function(s,k){return '<div class="slot'+(k<2?' on':'')+'" onclick="this.classList.toggle(\'on\')"><div class="d">'+s[0]+'</div><div class="h">'+s[1]+'</div></div>'}).join('')+'</div></div><div class="row">'+act(ic('calendar')+'Proposer les dates','','Dates proposées · le candidat est notifié',1)+'<button class="btn ghost">'+ic('plus')+'Autre créneau</button></div>';}},
+   {sit:'L\'agence a proposé 2 dates de visite.',att:'Le candidat choisit une date ; la visite a lieu sur place.',apres:'Le candidat donne sa réponse après la visite.',
+    body:function(){if(role==='locataire'){var S=[['Jeu. 20 déc.','14 h 00'],['Ven. 21 déc.','10 h 30']];
+      return '<div class="field"><label>Choisissez un créneau</label><div class="slots">'+S.map(function(s,k){return '<div class="slot'+(slot===k?' on':'')+'" onclick="slot='+k+';renderDossier()"><div class="d">'+s[0]+'</div><div class="h">'+s[1]+'</div></div>'}).join('')+'</div></div><div class="row">'+act(ic('check')+'Confirmer ce créneau','','Visite confirmée · rappel SMS la veille',1)+act('Proposer une autre date','ghost','Demande envoyée à l\'agence')+'</div>';}
+      if(role==='agence')return '<div class="row">'+act(ic('check')+'Marquer la visite comme effectuée','','Visite effectuée',1)+'</div>';return null;}},
+   {sit:'La visite a été effectuée le 20 décembre.',att:'Le candidat indique s\'il souhaite louer le logement.',apres:'L\'agence (et le propriétaire s\'il participe) donne sa réponse.',
+    body:function(){if(role!=='locataire')return null;return '<div class="row">'+act(ic('thumbUp')+'Je suis intéressé','','Réponse envoyée : intéressé',1)+act(ic('thumbDown')+'Pas intéressé','ghost','Réponse envoyée : pas intéressé')+'</div>';}},
+   {sit:'Le candidat est intéressé. '+(b.prop?'Le propriétaire participe au choix.':'L\'agence choisit seule.'),att:b.prop?'Le propriétaire donne son avis, puis l\'agence confirme au candidat.':'L\'agence confirme ou refuse la candidature.',apres:'Clôture du dossier et préparation du bail.',
+    body:function(){var own=b.prop?'<div class="note" style="margin-bottom:14px"><i data-i="key"></i><div><b>Avis du propriétaire</b> · Paul Bernard '+(chosen?'a choisi <b>'+chosen+'</b>.':'n\'a pas encore donné son avis.')+'</div></div>':'';
+      if(role==='agence')return own+'<div class="row">'+act(ic('check')+'Confirmer le candidat','','Candidat confirmé',1)+act('Refuser','danger','Candidature refusée')+(b.prop&&!chosen?act(ic('megaphone')+'Relancer le propriétaire','ghost','Relance envoyée à Paul Bernard'):'')+'</div>';
+      if(role==='proprietaire')return '<div class="row"><button class="btn" onclick="goto(\'p-avis\')">'+ic('users')+'Comparer les candidats</button></div>';return own||null;}},
+   {sit:'L\'agence a confirmé la candidature.',att:'Clôture du dossier : le bail peut être signé.',apres:'Les pièces restent dans votre coffre-fort, réutilisables.',
+    body:function(){return '<div class="success" style="text-align:left;display:flex;gap:18px;align-items:center;padding:0"><div class="big" style="margin:0;width:60px;height:60px;box-shadow:0 0 0 8px var(--teal-50)">'+ic('flag','width:28px;height:28px')+'</div><div><div style="font-weight:700;color:var(--navy);font-size:18px">Dossier clôturé</div><div class="small muted">Merci et à bientôt sur Légiflux. Un récapitulatif est disponible pour chaque acteur.</div></div></div>'+
+      '<div class="row" style="margin-top:16px">'+act(ic('file')+'Télécharger le récapitulatif','ghost','Récapitulatif téléchargé')+(role==='agence'?act(ic('flag')+'Clôturer définitivement','','Dossier archivé'):'')+'</div>';}}
   ];
+  return C[i];
+}
+function renderDossier(){
+  var b=findBien(dz.ref);var s=STEPS[dz.step],c=stepContent(dz.step);
+  document.getElementById('dz-sub').textContent=(role==='agence'?dz.cand+' · ':'Votre candidature · ')+b.type+' · '+b.adr+', Nantes';
+  document.getElementById('dz-id').textContent='ID dossier : LOC-00'+dz.ref.slice(1);
+  var st=document.getElementById('dz-status');st.className='chip '+(dz.step===7?'navy':'green');st.innerHTML='<span class="dot"></span>'+(dz.step===7?'Clôturé':'En cours');
+  var h='';STEPS.forEach(function(x,i){var cl=i<dz.step?'done':i===dz.step?'cur':'';h+='<div class="st '+cl+'" onclick="setStep('+i+')"><div class="n">'+(i<dz.step?ic('check'):(i+1))+'</div><div class="l">'+x.t+'</div>'+(x.date&&i<=dz.step?'<div class="d">'+x.date+'</div>':'')+(i===dz.step&&i<7?'<span class="chip teal">En cours</span>':'')+'</div>';});
+  document.getElementById('dz-stepper').innerHTML=h;
+  var cur=document.querySelector('#dz-stepper .st.cur');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+  var isMine=mine(s),body=c.body();
+  var m='<div class="row between" style="margin-bottom:6px"><div class="eyebrow">Étape '+(dz.step+1)+' sur 8</div>'+(isMine&&dz.step<7?'<span class="chip amber"><span class="dot"></span>À vous de jouer</span>':'')+'</div>'+
+   '<h2 style="font-size:26px;font-weight:600;color:var(--navy);margin-bottom:18px">'+s.t+'</h2>'+
+   '<div class="row" style="align-items:flex-start;gap:22px;flex-wrap:wrap"><img src="assets/mascotte.jpg" alt="" style="width:120px;border-radius:16px;background:#fcf9f4;flex:none" class="hide-sm"><dl class="kv" style="flex:1;min-width:240px;margin:0">'+
+   '<dt>Situation actuelle</dt><dd>'+c.sit+'</dd><dt>Action attendue</dt><dd>'+c.att+'</dd><dt>Acteur attendu</dt><dd style="text-transform:capitalize">'+ACTOR_LABEL[s.actor]+(s.also?' · '+ACTOR_LABEL[s.also]:'')+'</dd><dt>Après cette étape</dt><dd>'+c.apres+'</dd></dl></div>';
+  m+='<div class="action-zone">'+(body||'<div class="wait"><span class="spin"></span><div><b>En attente</b> — cette action est du côté de '+ACTOR_LABEL[s.actor]+'. Vous serez notifié dès qu\'elle est réalisée.</div></div>')+'</div>';
+  var mainEl=document.getElementById('dz-main');mainEl.innerHTML=m;hydrate(mainEl);
+  var n=dz.step<7?STEPS[dz.step+1]:null;
+  document.getElementById('dz-next').innerHTML='<div class="card-title" style="margin-bottom:14px">Prochaine étape</div>'+(n?'<div class="li" style="padding:0"><div class="avatar" style="background:var(--line-2);color:var(--muted)">'+(dz.step+2)+'</div><div class="grow"><span class="chip">À VENIR</span><div class="t" style="margin-top:6px">'+n.t+'</div><div class="s">Action de '+ACTOR_LABEL[n.actor]+'</div></div></div>':'<div class="note green"><i data-i="checkCircle"></i><div><b>Parcours terminé</b><br>Toutes les étapes sont validées.</div></div>');
+  hydrate(document.getElementById('dz-next'));
+  var A=[['MM',dz.cand+' (candidat)','locataire',''],['SD','Sophie Durand (garant)','garant','violet'],['CL','Claire L. (agence)','agence','navy']];if(b.prop)A.push(['PB','Paul Bernard (propriétaire)','proprietaire','amber']);
+  document.getElementById('dz-actors').innerHTML='<div class="card-title" style="margin-bottom:10px">Acteurs et avancement</div><div class="list">'+A.map(function(a){var me=a[2]===role,doing=s.actor===a[2]||s.also===a[2]||s.actor==='all';
+    var stt=dz.step===7?'<span class="chip green">Terminé</span>':doing?'<span class="chip amber">Doit agir</span>':'<span class="small muted">En attente</span>';
+    return '<div class="li"><div class="avatar sm '+a[3]+'">'+(a[2]==='locataire'?dz.cand.split(' ').map(function(w){return w[0]}).join(''):a[0])+'</div><div class="grow"><div class="t small">'+a[1]+(me?' · <span style="color:var(--teal)">Vous</span>':'')+'</div></div>'+stt+'</div>'}).join('')+'</div>';
+}
 
-  function showApp(name) {
-    var apps = document.querySelectorAll('.app');
-    for (var i = 0; i < apps.length; i++) apps[i].classList.remove('active');
-    document.getElementById('app-' + name).classList.add('active');
-  }
-
-  function enter(role) {
-    currentRole = role;
-    showApp(role);
-    goto(role, role + '-dashboard');
-  }
-
-  function pickRole(role) {
-    pendingRole = role;
-    var names = { agence: 'Espace agence', locataire: 'Espace locataire', garant: 'Espace garant', proprietaire: 'Espace propriétaire' };
-    document.getElementById('login-sub').textContent = 'Connexion — ' + names[role];
-    showApp('login');
-  }
-
-  function login() {
-    enter(pendingRole || 'agence');
-  }
-
-  function goto(role, page) {
-    currentRole = role;
-    currentPage = page;
-    var menu = document.getElementById('menu-' + role);
-    var links = menu.querySelectorAll('a');
-    for (var i = 0; i < links.length; i++) {
-      links[i].classList.toggle('active', links[i].getAttribute('data-page') === page);
-    }
-    var pages = document.querySelectorAll('#app-' + role + ' .page');
-    for (var j = 0; j < pages.length; j++) {
-      pages[j].style.display = pages[j].id === 'page-' + page ? 'block' : 'none';
-    }
-  }
-
-  function openDossier() {
-    currentStep = 0;
-    showApp('dossier');
-    renderStep();
-  }
-
-  function closeDossier() {
-    showApp(currentRole || 'agence');
-  }
-
-  var candStep = 0;
-
-  function openCandidature() {
-    candStep = 0;
-    showApp('candidature');
-    candRender();
-  }
-
-  function closeCandidature() {
-    showApp(currentRole || 'locataire');
-  }
-
-  function openAvis() {
-    showApp('avis');
-  }
-
-  function closeAvis() {
-    showApp('proprietaire');
-  }
-
-  function choisir(nom) {
-    alert('Avis envoyé à l\'agence : ' + nom + ' choisi.');
-    showApp('proprietaire');
-  }
-
-  function candMove(d) {
-    var n = candStep + d;
-    if (n < 0 || n > 2) return;
-    candStep = n;
-    candRender();
-  }
-
-  function candRender() {
-    for (var i = 0; i < 3; i++) {
-      var p = document.getElementById('cand-p' + i);
-      p.style.display = (i === candStep) ? 'block' : 'none';
-      var s = document.getElementById('cand-s' + i);
-      s.className = 'step' + (i === candStep ? ' current' : (i < candStep ? ' done' : ''));
-    }
-    document.getElementById('cand-prev').style.visibility = candStep === 0 ? 'hidden' : 'visible';
-    document.getElementById('cand-next').style.visibility = candStep === 2 ? 'hidden' : 'visible';
-  }
-
-  var gestionData = {
-    '#12': { bien: '12 rue des Lilas', desc: 'Appartement 3 pièces, lumineux, 3e étage.', info: '52 m² — loyer 950 € + 80 € charges', cond: 'CDI ou garant, revenus ≥ 3x loyer', photos: '5 photos jointes' },
-    '#11': { bien: '8 av. Victor Hugo', desc: 'Studio rénové.', info: '24 m² — loyer 620 €', cond: 'Garant demandé', photos: '3 photos jointes' },
-    '#10': { bien: '3 bd Gambetta', desc: 'T2 avec balcon.', info: '40 m² — loyer 780 €', cond: 'CDI', photos: '4 photos jointes' }
-  };
-
-  function openGestionForm(ref) {
-    document.getElementById('gestion-list').style.display = 'none';
-    document.getElementById('gestion-form').style.display = 'block';
-    document.getElementById('gestion-form-title').textContent = ref ? 'Modifier le dossier ' + ref : 'Créer un dossier';
-    var d = ref ? gestionData[ref] : null;
-    document.getElementById('f-bien').value = d ? d.bien : '';
-    document.getElementById('f-desc').value = d ? d.desc : '';
-    document.getElementById('f-info').value = d ? d.info : '';
-    document.getElementById('f-cond').value = d ? d.cond : '';
-    document.getElementById('f-photos').value = d ? d.photos : '';
-  }
-
-  function cancelGestion() {
-    document.getElementById('gestion-form').style.display = 'none';
-    document.getElementById('gestion-list').style.display = 'block';
-  }
-
-  function saveGestion() {
-    cancelGestion();
-  }
-
-  var shareData = {
-    '#12': ['m.martin@x.fr', 'a.duval@x.fr'],
-    '#11': ['j.dupont@x.fr'],
-    '#10': ['p.petit@x.fr']
-  };
-
-  function openShare(ref) {
-    goto('agence', 'agence-gestion');
-    document.getElementById('gestion-list').style.display = 'none';
-    document.getElementById('gestion-form').style.display = 'none';
-    document.getElementById('gestion-share').style.display = 'block';
-    document.getElementById('share-title').textContent = 'Partager le dossier ' + ref;
-    window._shareRef = ref;
-    renderCandidates();
-  }
-
-  function renderCandidates() {
-    var list = shareData[window._shareRef] || [];
-    var html = '';
-    for (var i = 0; i < list.length; i++) {
-      html += '<div class="card">' + list[i] + ' — <span class="pill">invité</span></div>';
-    }
-    if (!list.length) html = '<p class="hint">Aucun candidat pour le moment.</p>';
-    document.getElementById('share-candidates').innerHTML = html;
-  }
-
-  function addCandidate() {
-    var el = document.getElementById('s-email');
-    var email = el.value.trim();
-    if (!email) return;
-    if (!shareData[window._shareRef]) shareData[window._shareRef] = [];
-    shareData[window._shareRef].push(email);
-    el.value = '';
-    renderCandidates();
-  }
-
-  function sendShare() {
-    alert('Invitations envoyées aux candidats.');
-    cancelShare();
-  }
-
-  function cancelShare() {
-    document.getElementById('gestion-share').style.display = 'none';
-    document.getElementById('gestion-list').style.display = 'block';
-  }
-
-  function inviteGarant() {
-    alert('Démo : le locataire invite son garant par email → il rejoindra le dossier.');
-  }
-
-  function renderStep() {
-    var st = document.getElementById('stepper');
-    var html = '';
-    for (var i = 0; i < steps.length; i++) {
-      var cls = '';
-      if (i === currentStep) cls = 'current';
-      else if (i < currentStep) cls = 'done';
-      html += '<div class="step ' + cls + '" onclick="setStep(' + i + ')"><span class="num">' + (i + 1) + '</span><h4>' + steps[i].title + '</h4></div>';
-    }
-    st.innerHTML = html;
-    document.getElementById('step-pane').innerHTML = steps[currentStep].html();
-    document.getElementById('btn-prev').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
-    document.getElementById('btn-next').style.visibility = currentStep === steps.length - 1 ? 'hidden' : 'visible';
-    renderRecap();
-  }
-
-  function renderRecap() {
-    var s = steps[currentStep];
-    var roleNames = { agence: 'agence', locataire: 'locataire', garant: 'garant' };
-    var mine = s.actor === currentRole || (s.also && s.also === currentRole);
-    var html = '<div class="title">Récapitulatif</div>';
-    html += '<ul>';
-    html += '<li><b>Étape en cours :</b> ' + (currentStep + 1) + ' — ' + s.title + '</li>';
-    html += '<li><b>Dernière action :</b> ' + s.last + '</li>';
-    html += '<li><b>Prochaine action :</b> ' + s.side + '</li>';
-    if (mine) {
-      html += '<li><b style="color:#900;">À vous de jouer</b> — cette action est de votre côté.</li>';
-    } else {
-      html += '<li><b>En attente</b> — action du côté de l\'espace ' + (roleNames[s.actor] || s.actor) + '.</li>';
-    }
-    html += '</ul>';
-    document.getElementById('dossier-recap').innerHTML = html;
-  }
-
-  function setStep(i) {
-    currentStep = i;
-    renderStep();
-  }
-
-  function moveStep(d) {
-    var n = currentStep + d;
-    if (n < 0 || n >= steps.length) return;
-    currentStep = n;
-    renderStep();
-  }
-
-  // état initial
-  showApp('role');
+/* ================= INIT ================= */
+renderAgence();renderLocDossiers();renderAvis();
+renderCoffre('coffre-l',COFFRE_L,true);renderCoffre('coffre-g',COFFRE_G,false);
+renderCompte('compte-l',{ini:'MM',civ:'Monsieur',nom:'Martin',prenom:'Marc',email:'m.martin@exemple.fr',tel:'06 12 34 56 78',adr:'4 rue de la Paix, 75002 Paris'});
+renderCompte('compte-g',{ini:'SD',civ:'Madame',nom:'Durand',prenom:'Sophie',email:'s.durand@exemple.fr',tel:'06 98 76 54 32',adr:'2 rue des Peupliers, 69003 Lyon'});
+renderCompte('compte-p',{ini:'PB',civ:'Monsieur',nom:'Bernard',prenom:'Paul',email:'p.bernard@exemple.fr',tel:'06 11 22 33 44',adr:'1 avenue des Champs, 75008 Paris'});
+hydrate();
+showView('role');
 </script>
-
+<style>@media(max-width:640px){.hide-sm{display:none}}</style>
 </body>
 </html>

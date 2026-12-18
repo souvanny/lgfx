@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Légiflux — Maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2b46; --navy-2:#153757; --navy-3:#1c4569;
+  --teal:#2a8b86; --teal-d:#1f706c; --teal-50:#eef7f6; --teal-100:#d8efec; --teal-200:#b4dfda;
+  --bg:#f2f5f8; --card:#fff; --line:#e2e8ee; --line-2:#eef2f6;
+  --ink:#13263a; --ink-2:#34495e; --muted:#6b7c8f;
+  --amber:#c98a1f; --amber-50:#fdf4e4; --red:#d4504a; --red-50:#fdeeed;
+  --green:#2e9a6a; --green-50:#e7f6ee; --violet:#6f58c4; --violet-50:#f0edfb;
+  --r:16px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(16,38,58,.04),0 6px 20px rgba(16,38,58,.05);
+  --shadow-lg:0 20px 50px rgba(16,38,58,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none;cursor:pointer}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hidden{display:none!important}
+
+/* ---------- Logo ---------- */
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#fff}
+.logo .mark{width:36px;height:36px;border:2.5px solid #5ec7bf;border-radius:8px;display:grid;place-items:center;font-size:19px;font-weight:700;color:#fff}
+.logo b{color:#5ec7bf;font-weight:800}
+.logo.dark{color:var(--navy)} .logo.dark .mark{color:var(--navy);border-color:var(--teal)} .logo.dark b{color:var(--teal)}
+
+/* ---------- Demo bar ---------- */
+.demobar{background:#0b1f33;color:#c9d6e3;font-size:13px;display:flex;align-items:center;gap:14px;padding:9px 22px;position:sticky;top:0;z-index:60}
+.demobar strong{color:#fff}
+.demobar .sp{flex:1}
+.demobar select{background:var(--navy-2);color:#fff;border:1px solid #3a5878;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
+@media(max-width:760px){.demobar .txt{display:none}.demobar{padding:8px 14px}}
+
+/* ---------- Buttons / chips ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px;background:var(--teal);color:#fff;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--teal-d)}
+.btn svg.i{width:18px;height:18px}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal-d)}
+.btn.soft{background:var(--teal-50);color:var(--teal-d)}
+.btn.soft:hover{background:var(--teal-100)}
+.btn.danger{background:#fff;color:var(--red);border-color:#f1c6c3}
+.btn.danger:hover{background:var(--red-50)}
+.btn.navy{background:var(--navy)} .btn.navy:hover{background:var(--navy-3)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.btn.lg{padding:14px 22px;font-size:16px;border-radius:12px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.row.between{justify-content:space-between}
+
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--line-2);color:var(--ink-2);white-space:nowrap}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.teal{background:var(--teal-50);color:var(--teal-d)}
+.chip.green{background:var(--green-50);color:var(--green)}
+.chip.amber{background:var(--amber-50);color:var(--amber)}
+.chip.red{background:var(--red-50);color:var(--red)}
+.chip.violet{background:var(--violet-50);color:var(--violet)}
+.chip.navy{background:#e6edf4;color:var(--navy)}
+
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em}
+.page-title{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin:6px 0 6px;color:var(--navy)}
+.page-sub{color:var(--muted);margin:0}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--teal-100);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.avatar.sm{width:30px;height:30px;font-size:11px}
+.avatar.lg{width:48px;height:48px;font-size:15px}
+.avatar.amber{background:#fbe8c6} .avatar.violet{background:#e3ddf7} .avatar.navy{background:#dbe5ef}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.card.tint{background:linear-gradient(180deg,#f2faf9,#eaf6f4);border-color:var(--teal-200)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card-title{font-size:19px;font-weight:600;color:var(--navy)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g-main{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.stack>*+*{margin-top:20px}
+
+.stat{display:flex;align-items:center;gap:16px;padding:22px}
+.stat .ico{width:54px;height:54px;border-radius:12px;border:2px solid var(--teal);color:var(--teal);display:grid;place-items:center;background:var(--teal-50)}
+.stat .ico svg.i{width:24px;height:24px}
+.stat .ico.amber{border-color:var(--amber);color:var(--amber);background:var(--amber-50)}
+.stat .ico.red{border-color:var(--red);color:var(--red);background:var(--red-50)}
+.stat .num{font-size:32px;font-weight:700;line-height:1;color:var(--navy)}
+.stat .lbl{font-weight:600;margin-top:6px;font-size:14px}
+@media(max-width:640px){.stat{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}.stat .ico{width:44px;height:44px}.stat .num{font-size:26px}}
+
+/* ---------- App shell ---------- */
+.view{display:none}.view.active{display:block}
+.shell{display:flex;min-height:calc(100vh - 38px)}
+.sidebar{width:250px;flex:none;background:var(--navy);color:#c6d4e2;display:flex;flex-direction:column;padding:26px 16px 20px;position:sticky;top:38px;height:calc(100vh - 38px)}
+.sidebar .logo{padding:0 10px 34px}
+.side-nav a{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:4px;border-radius:10px;color:#d5e0ea;font-size:15px;font-weight:500;white-space:nowrap;border-left:3px solid transparent}
+.side-nav a:hover{background:rgba(255,255,255,.06)}
+.side-nav a.active{background:var(--navy-3);color:#fff;border-left-color:#5ec7bf}
+.side-nav a .badge{margin-left:auto;background:#5ec7bf;color:var(--navy);border-radius:999px;font-size:11px;font-weight:700;padding:1px 8px}
+.sidebar .foot{margin-top:auto;padding:12px 14px;font-size:13px;color:#8fa6bd;display:flex;align-items:center;gap:10px;cursor:pointer;border-radius:10px}
+.sidebar .foot:hover{background:rgba(255,255,255,.06);color:#fff}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:16px;background:#fff;border-bottom:1px solid var(--line);padding:16px 36px;position:sticky;top:38px;z-index:30}
+.search{flex:1;max-width:580px;display:flex;align-items:center;gap:10px;background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--muted)}
+.search input{border:0;background:transparent;outline:0;width:100%;font-size:14.5px}
+.topbar .sp{flex:1}
+.shell:not(.top) .topbar .sp{flex:0 0 0}
+.icon-btn{position:relative;width:40px;height:40px;border-radius:10px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink-2)}
+.icon-btn:hover{background:var(--line-2)}
+.icon-btn .pip{position:absolute;top:3px;right:3px;background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 5px;border:2px solid #fff}
+.me{display:flex;align-items:center;gap:12px}
+.me .nm{font-weight:600;font-size:14.5px;line-height:1.2}
+.me .sb{font-size:13px;color:var(--muted)}
+.burger{display:none}
+.content{padding:34px 36px 60px;max-width:1320px;width:100%}
+
+/* top-nav layout (particuliers) */
+.shell.top{flex-direction:column}
+.shell.top .sidebar{display:none}
+.shell.top .topbar{padding:14px max(24px,calc((100vw - 1240px)/2))}
+.shell.top .topbar .search{display:none}
+.shell.top .topbar .logo{display:flex}
+.topbar .logo{display:none}
+.tabs{display:none;background:#fff;border-bottom:1px solid var(--line);padding:0 max(24px,calc((100vw - 1240px)/2));overflow-x:auto;scrollbar-width:none;position:sticky;top:109px;z-index:29}
+.tabs::-webkit-scrollbar{display:none}
+.shell.top .tabs{display:flex;gap:6px}
+.tabs a{padding:16px 18px;color:var(--ink-2);font-weight:600;font-size:14.5px;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tabs a:hover{color:var(--navy)}
+.tabs a.active{color:var(--navy);border-bottom-color:var(--teal)}
+.tabs a .badge{background:var(--teal);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.shell.top .content{margin:0 auto;max-width:1240px;padding:34px 24px 60px}
+
+@media(max-width:1023px){
+  .sidebar{position:fixed;left:0;top:0;height:100vh;z-index:80;transform:translateX(-100%);transition:transform .25s}
+  .shell.open .sidebar{transform:none;box-shadow:var(--shadow-lg)}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(11,31,51,.45);z-index:70}
+  .shell.open .scrim{display:block}
+  .burger{display:grid}
+  .topbar{padding:12px 18px;top:36px}
+  .topbar .logo{display:flex;font-size:19px}
+  .topbar .logo .mark{width:30px;height:30px;font-size:16px}
+  .shell:not(.top) .topbar .search{display:none}
+  .content{padding:24px 18px 50px}
+  .tabs{top:97px}
+}
+@media(max-width:640px){
+  .me .nm,.me .sb{display:none}
+  .topbar .help{display:none}
+  .tabs a{padding:14px 12px;font-size:14px}
+  .shell.top .content{padding:22px 16px 50px}
+  .card{padding:18px}
+}
+
+/* ---------- Lists ---------- */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line-2)}
+.li:first-child{border-top:0;padding-top:2px}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:600;font-size:14.5px}
+.li .s{font-size:13px;color:var(--muted)}
+.li .ic{width:38px;height:38px;border-radius:10px;background:var(--teal-50);color:var(--teal);display:grid;place-items:center;flex:none}
+.li .ic.amber{background:var(--amber-50);color:var(--amber)} .li .ic.red{background:var(--red-50);color:var(--red)} .li .ic.violet{background:var(--violet-50);color:var(--violet)}
+.timeline .li{position:relative}
+.tl-dot{width:12px;height:12px;border-radius:50%;border:3px solid var(--teal);background:#fff;flex:none;margin:0 13px}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.tbl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 18px;border-bottom:1px solid var(--line);background:#fbfcfd}
+.tbl td{padding:16px 18px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background .12s}
+.tbl tbody tr:hover{background:#f9fbfc}
+.who{display:flex;align-items:center;gap:12px}
+.who .t{font-weight:600}
+.who .s{font-size:12.5px;color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden;min-width:70px}
+.bar>i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar.amber>i{background:var(--amber)}
+.pct{font-weight:700;font-size:13px;margin-bottom:5px}
+@media(max-width:760px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{border:0;padding:6px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}
+  .tbl td::before{content:attr(data-label);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;text-align:left}
+  .tbl td.first{display:block;text-align:left;padding-bottom:8px}
+  .tbl td.first::before{display:none}
+  .tbl td.act{justify-content:flex-end}
+  .tbl td.act::before{display:none}
+}
+
+/* ---------- Forms ---------- */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.field label .req{color:var(--red)}
+.field .help{font-size:12px;color:var(--muted)}
+.input,.select,textarea.input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;outline:0;transition:.15s;font-size:14.5px}
+.input:focus,.select:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-50)}
+textarea.input{min-height:90px;resize:vertical}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.fgrid .full{grid-column:1/-1}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--line-2);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 14px;font-weight:600;font-size:13.5px;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--teal-d);box-shadow:var(--shadow)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice .opt{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:.15s;background:#fff}
+.choice .opt:hover{border-color:var(--teal-200)}
+.choice .opt.on{border-color:var(--teal);background:var(--teal-50)}
+.choice .opt .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:2px}
+.choice .opt.on .rd{border:5px solid var(--teal)}
+.choice .opt .t{font-weight:600;font-size:14px}
+.choice .opt .s{font-size:12.5px;color:var(--muted)}
+@media(max-width:520px){.choice{grid-template-columns:1fr}}
+.toggle{width:44px;height:26px;border-radius:99px;background:#cfd8e1;position:relative;flex:none;cursor:pointer;transition:.2s;border:0}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--teal)} .toggle.on::after{left:21px}
+.check{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:#fff}
+.check .bx{width:20px;height:20px;border-radius:6px;border:2px solid #c4ced8;display:grid;place-items:center;flex:none;color:#fff}
+.check.on{border-color:var(--teal-200);background:var(--teal-50)}
+.check.on .bx{background:var(--teal);border-color:var(--teal)}
+.check .bx svg.i{width:14px;height:14px;stroke-width:3}
+.drop{border:2px dashed var(--teal-200);border-radius:14px;padding:22px;text-align:center;background:#f8fcfb;color:var(--muted);font-size:14px}
+.drop .ic{width:46px;height:46px;border-radius:12px;background:var(--teal-50);color:var(--teal);display:grid;place-items:center;margin:0 auto 10px}
+.note{display:flex;gap:12px;padding:14px 16px;border-radius:12px;background:#eaf1f6;color:var(--ink-2);font-size:13.5px}
+.note svg.i{color:var(--teal);margin-top:1px}
+.note b{color:var(--navy)}
+.note.amber{background:var(--amber-50)} .note.amber svg.i{color:var(--amber)}
+.note.green{background:var(--green-50)} .note.green svg.i{color:var(--green)}
+
+/* ---------- Stepper ---------- */
+.stepper{display:flex;position:relative;overflow-x:auto;padding:6px 4px 4px;scrollbar-width:thin}
+.st{flex:1;min-width:104px;text-align:center;position:relative;cursor:pointer;padding:0 4px}
+.st::before{content:"";position:absolute;top:16px;left:calc(-50% + 20px);right:calc(50% + 20px);height:2px;background:var(--line)}
+.st:first-child::before{display:none}
+.st.done::before,.st.cur::before{background:var(--teal)}
+.st .n{width:34px;height:34px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--muted);background:#fff;border:2px solid var(--line);position:relative;z-index:1;transition:.15s}
+.st.done .n{background:var(--teal);border-color:var(--teal);color:#fff}
+.st.done .n svg.i{width:16px;height:16px;stroke-width:3}
+.st.cur .n{border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 6px var(--teal-50)}
+.st .l{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.25}
+.st.done .l,.st.cur .l{color:var(--teal-d)}
+.st .d{font-size:11.5px;color:#98a6b4;margin-top:3px}
+.st .chip{margin-top:6px;font-size:10.5px;padding:2px 8px}
+.st:hover .n{border-color:var(--teal)}
+
+/* ---------- Key/values ---------- */
+.kv{display:grid;grid-template-columns:150px 1fr;gap:16px 18px;font-size:14px}
+.kv dt{color:var(--muted);font-weight:500}
+.kv dd{margin:0;font-weight:600;color:var(--navy)}
+@media(max-width:520px){.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:12px}}
+
+/* ---------- Landing ---------- */
+.landing{min-height:calc(100vh - 38px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.hero{background:radial-gradient(1200px 500px at -10% 110%,#1e5a7a 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,#0c2238 100%);color:#fff;padding:48px 56px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:60px solid rgba(94,199,191,.08)}
+.hero h1{font-size:clamp(30px,3.4vw,46px);font-weight:800;line-height:1.08;margin:auto 0 16px;max-width:520px}
+.hero h1 em{font-style:normal;color:#5ec7bf}
+.hero p{color:#b9cad9;font-size:16.5px;max-width:470px;margin:0 0 30px}
+.hero .masc{width:min(300px,60%);border-radius:28px;background:#fcf9f4;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-3deg);margin-bottom:auto}
+.hero .feats{display:flex;gap:22px;flex-wrap:wrap;color:#cfe0ec;font-size:13.5px;margin-top:30px}
+.hero .feats span{display:flex;gap:8px;align-items:center}
+.hero .feats svg.i{color:#5ec7bf;width:18px;height:18px}
+.pane{padding:56px clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;background:#fff}
+.pane-inner{max-width:560px;width:100%;margin:0 auto}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 22px}
+.role{border:1.5px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.18s;background:#fff;position:relative}
+.role:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:var(--shadow)}
+.role .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:var(--teal-50);color:var(--teal)}
+.role .t{font-weight:700;color:var(--navy);margin-bottom:4px}
+.role .s{font-size:13px;color:var(--muted)}
+.role .arr{position:absolute;right:16px;top:18px;color:#b8c4d0}
+.role:hover .arr{color:var(--teal)}
+.qr-cta{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:linear-gradient(120deg,var(--teal-50),#f6fbfa);border:1px solid var(--teal-200);cursor:pointer}
+.qr-cta .ic{width:46px;height:46px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+@media(max-width:900px){
+  .landing{grid-template-columns:1fr}
+  .hero{padding:34px 24px 30px}
+  .hero h1{margin-top:28px}
+  .hero .masc{display:none}
+  .hero .feats{margin-top:10px}
+  .pane{padding:30px 20px 40px}
+}
+@media(max-width:480px){.roles{grid-template-columns:1fr}}
+
+/* ---------- Hero banner (particuliers) ---------- */
+.banner{border-radius:20px;padding:34px 36px;color:#fff;background:radial-gradient(600px 240px at 100% 0%,#2c6f86 0%,transparent 70%),linear-gradient(120deg,var(--navy) 0%,#1a4a63 100%);display:flex;align-items:center;gap:24px;position:relative;overflow:hidden}
+.banner .eyebrow{color:#7fd6cf}
+.banner h2{font-size:clamp(24px,3vw,34px);font-weight:600;margin:8px 0 8px}
+.banner p{margin:0;color:#c3d4e2;max-width:560px}
+.banner .masc{width:150px;border-radius:22px;background:#fcf9f4;padding:6px;flex:none;margin-left:auto;transform:rotate(4deg);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+@media(max-width:700px){.banner{padding:24px 22px}.banner .masc{width:90px;position:absolute;right:-8px;bottom:-14px;opacity:.95}.banner p{padding-right:70px}}
+
+/* ---------- Property cards ---------- */
+.prop{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.prop .ph{height:150px;position:relative;background:linear-gradient(135deg,#cfe7e4,#e9f0f6);display:grid;place-items:center;color:var(--teal)}
+.prop .ph svg.i{width:46px;height:46px;stroke-width:1.3;opacity:.7}
+.prop .ph .chip{position:absolute;left:14px;top:14px;background:#fff}
+.prop .ph .ref{position:absolute;right:14px;top:14px;background:rgba(15,43,70,.85);color:#fff;font-size:11.5px;border-radius:8px;padding:4px 8px;font-weight:600}
+.prop .bd{padding:18px 20px;flex:1;display:flex;flex-direction:column;gap:10px}
+.prop .tt{font-weight:700;color:var(--navy);font-size:16.5px}
+.prop .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.prop .meta span{display:flex;align-items:center;gap:5px}
+.prop .meta svg.i{width:15px;height:15px}
+.prop .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-top:1px solid var(--line-2);flex-wrap:wrap}
+.stack-av{display:flex}
+.stack-av .avatar{border:2px solid #fff;margin-left:-8px}
+.stack-av .avatar:first-child{margin-left:0}
+
+/* ---------- Docs (coffre-fort) ---------- */
+.doc{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line-2)}
+.doc:first-of-type{border-top:0}
+.doc .fi{width:38px;height:44px;border-radius:8px;background:#f2f6f9;color:var(--navy-3);display:grid;place-items:center;flex:none;position:relative}
+.doc .fi .ok{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;border:2px solid #fff}
+.doc .fi .ok svg.i{width:10px;height:10px;stroke-width:3.5}
+.doc .grow{flex:1;min-width:0}
+.doc .t{font-weight:600;font-size:14px}
+.doc .s{font-size:12.5px;color:var(--muted)}
+.cat-ic{width:40px;height:40px;border-radius:11px;background:var(--teal-50);color:var(--teal);display:grid;place-items:center}
+.ring{--p:70;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line-2) 0);display:grid;place-items:center;flex:none}
+.ring>div{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--navy)}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(11,31,51,.5);backdrop-filter:blur(3px)}
+.modal.open{display:flex;animation:fade .2s}
+.dialog{background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);width:100%;max-width:720px;max-height:calc(100vh - 48px);display:flex;flex-direction:column;animation:pop .22s}
+.dialog .dh{padding:22px 26px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dialog .db{padding:6px 26px 10px;overflow:auto}
+.dialog .df{padding:16px 26px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:640px){
+  .modal{padding:0;align-items:flex-end}
+  .dialog{border-radius:20px 20px 0 0;max-height:94vh}
+  .dialog .dh,.dialog .db,.dialog .df{padding-left:18px;padding-right:18px}
+  .dialog .df .btn{flex:1}
+}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--navy);color:#fff;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow-lg);display:flex;gap:10px;align-items:center;z-index:200;transition:.25s;font-size:14px;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg.i{color:#5ec7bf}
+
+/* ---------- Misc ---------- */
+.empty{text-align:center;padding:30px 20px}
+.empty .masc{width:120px;mix-blend-mode:multiply;margin-bottom:8px}
+.qrbox{width:150px;height:150px;padding:10px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.scan{border-radius:18px;background:var(--navy);color:#fff;padding:28px;text-align:center;position:relative;overflow:hidden}
+.scan .frame{width:170px;height:170px;margin:4px auto 16px;position:relative;display:grid;place-items:center;color:#5ec7bf}
+.scan .frame::before,.scan .frame::after{content:"";position:absolute;inset:0;border:4px solid #5ec7bf;border-radius:18px;-webkit-mask:linear-gradient(#000 0 0) top/100% 26px no-repeat,linear-gradient(#000 0 0) bottom/100% 26px no-repeat;mask:linear-gradient(#000 0 0) top/100% 26px no-repeat,linear-gradient(#000 0 0) bottom/100% 26px no-repeat;opacity:.9}
+.scan .frame::after{-webkit-mask:linear-gradient(#000 0 0) left/26px 100% no-repeat,linear-gradient(#000 0 0) right/26px 100% no-repeat;mask:linear-gradient(#000 0 0) left/26px 100% no-repeat,linear-gradient(#000 0 0) right/26px 100% no-repeat}
+.scan .line{position:absolute;left:14px;right:14px;height:2px;background:#5ec7bf;box-shadow:0 0 12px #5ec7bf;animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:18px}50%{top:150px}}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.success{text-align:center;padding:10px 0}
+.success .big{width:84px;height:84px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 0 0 12px var(--teal-50)}
+.success .big svg.i{width:42px;height:42px;stroke-width:2.6}
+.cand{padding:0;overflow:hidden}
+.cand .top{padding:20px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line-2)}
+.cand .mid{padding:18px 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px}
+.cand .mid .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.cand .mid .v{font-weight:700;color:var(--navy);margin-top:3px}
+.cand .bot{padding:16px 22px;background:#fbfcfd;border-top:1px solid var(--line-2);display:flex;gap:10px;flex-wrap:wrap}
+.cand.chosen{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-100)}
+.annonce{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--teal-200);background:var(--teal-50);border-radius:14px}
+.annonce .ph{width:74px;height:60px;border-radius:10px;background:linear-gradient(135deg,#bfe0dc,#dfe9f2);display:grid;place-items:center;color:var(--teal);flex:none}
+.action-zone{margin-top:22px;padding-top:20px;border-top:1px dashed var(--teal-200)}
+.wait{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px}
+.wait .spin{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 5px var(--amber-50);flex:none}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#fff}
+.slot .d{font-weight:700;color:var(--navy)} .slot .h{font-size:13px;color:var(--muted)}
+.slot.on{border-color:var(--teal);background:var(--teal-50)}
+@media(max-width:520px){.slots{grid-template-columns:1fr 1fr}}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14px;margin-bottom:14px}
+.back:hover{color:var(--teal)}
+</style>
+</head>
+<body>
+
+<!-- =============== DEMO BAR =============== -->
+<div class="demobar">
+  <span class="txt"><strong>Mode démonstration Légiflux</strong> · Parcours locatif interactif, données fictives</span>
+  <span class="sp"></span>
+  <span>Voir l'espace</span>
+  <select id="demo-role" onchange="demoSwitch(this.value)">
+    <option value="">Accueil</option>
+    <option value="agence">Agence</option>
+    <option value="locataire">Locataire</option>
+    <option value="garant">Garant</option>
+    <option value="proprietaire">Propriétaire</option>
+  </select>
+</div>
+
+<!-- =============== LANDING : CHOIX DE L'ESPACE =============== -->
+<section class="view" id="v-role">
+  <div class="landing">
+    <div class="hero">
+      <div class="logo"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
+      <h1>Le dossier avance.<br><em>La confiance commence.</em></h1>
+      <p>Vos documents restent les vôtres : vous autorisez chaque partage, démarche par démarche. Les agences reçoivent des dossiers complets et vérifiés.</p>
+      <img class="masc" src="" data-masc alt="Mascotte Légiflux">
+      <div class="feats">
+        <span><i data-i="lock"></i>Documents chiffrés</span>
+        <span><i data-i="checks"></i>Dossiers complets</span>
+        <span><i data-i="refresh"></i>Pièces réutilisables</span>
+      </div>
+    </div>
+    <div class="pane">
+      <div class="pane-inner">
+        <div class="eyebrow">Bienvenue</div>
+        <h2 class="page-title">Choisissez votre espace</h2>
+        <p class="page-sub">Connectez-vous à l'espace qui correspond à votre rôle dans le dossier.</p>
+        <div class="roles">
+          <div class="role" onclick="pickRole('agence')"><i class="arr" data-i="arrowRight"></i><div class="ic"><i data-i="building"></i></div><div class="t">Espace agence</div><div class="s">Biens, dossiers, candidats et instruction.</div></div>
+          <div class="role" onclick="pickRole('locataire')"><i class="arr" data-i="arrowRight"></i><div class="ic"><i data-i="user"></i></div><div class="t">Espace locataire</div><div class="s">Coffre-fort, dossiers et candidatures.</div></div>
+          <div class="role" onclick="pickRole('garant')"><i class="arr" data-i="arrowRight"></i><div class="ic"><i data-i="shieldCheck"></i></div><div class="t">Espace garant</div><div class="s">Invité au dossier, dépôt des pièces garant.</div></div>
+          <div class="role" onclick="pickRole('proprietaire')"><i class="arr" data-i="arrowRight"></i><div class="ic"><i data-i="key"></i></div><div class="t">Espace propriétaire</div><div class="s">Sur invitation : biens et avis sur les candidats.</div></div>
+        </div>
+        <div class="qr-cta" onclick="startCandidatureFromLanding()">
+          <div class="ic"><i data-i="qr"></i></div>
+          <div style="flex:1"><div style="font-weight:700;color:var(--navy)">Vous avez vu une annonce ?</div><div class="small muted">Scannez le QR code ou saisissez le numéro pour candidater.</div></div>
+          <i data-i="arrowRight" style="color:var(--teal)"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== LOGIN =============== -->
+<section class="view" id="v-login">
+  <div class="landing">
+    <div class="hero">
+      <div class="logo"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
+      <h1 id="login-hero">Espace agence</h1>
+      <p id="login-hero-sub">Retrouvez vos dossiers, vos relances et vos prochaines actions.</p>
+      <img class="masc" src="" data-masc alt="">
+    </div>
+    <div class="pane">
+      <div class="pane-inner" style="max-width:440px">
+        <a class="back" onclick="showView('role')"><i data-i="arrowLeft"></i>Changer d'espace</a>
+        <div class="eyebrow" id="login-eyebrow">Espace agence</div>
+        <h2 class="page-title">Connexion</h2>
+        <p class="page-sub" style="margin-bottom:26px">Saisissez vos identifiants pour continuer.</p>
+        <div class="field"><label>Adresse email</label><input class="input" type="email" placeholder="prenom@exemple.fr"></div>
+        <div class="field"><label>Mot de passe</label><input class="input" type="password" placeholder="••••••••"><span class="help"><a>Mot de passe oublié ?</a></span></div>
+        <button class="btn lg block" onclick="login()">Se connecter <i data-i="arrowRight"></i></button>
+        <p class="small muted" id="login-foot" style="text-align:center;margin-top:20px">Pas encore de compte ? <a>Créer un compte</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== APP SHELL =============== -->
+<section class="view" id="v-app">
+  <div class="shell" id="shell">
+    <div class="scrim" onclick="toggleNav(false)"></div>
+    <aside class="sidebar">
+      <div class="logo"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
+      <nav class="side-nav" id="side-nav"></nav>
+      <div class="foot" onclick="logout()"><i data-i="logout"></i>Changer d'espace</div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn burger" onclick="toggleNav(true)" aria-label="Menu"><i data-i="menu"></i></button>
+        <div class="logo dark"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
+        <div class="search"><i data-i="search"></i><input placeholder="Rechercher un dossier, un candidat…"></div>
+        <span class="sp"></span>
+        <button class="icon-btn" onclick="toast('3 nouvelles notifications')"><i data-i="bell"></i><span class="pip" id="pip">3</span></button>
+        <button class="icon-btn help"><i data-i="help"></i></button>
+        <div class="me"><div class="avatar" id="me-ini">CL</div><div><div class="nm" id="me-name">Claire Leroy</div><div class="sb" id="me-sub">Agence Alpha</div></div></div>
+        <button class="icon-btn" onclick="logout()" title="Changer d'espace"><i data-i="logout"></i></button>
+      </header>
+      <nav class="tabs" id="tabs"></nav>
+
+      <main class="content">
+
+<!-- ================= AGENCE : TABLEAU DE BORD ================= -->
+<div class="page" id="p-a-dash">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Tableau de bord agence</div>
+      <h1 class="page-title">Bonjour Claire, voici vos dossiers</h1>
+      <p class="page-sub">Suivez les pièces, les visites et les prochaines actions.</p>
+    </div>
+    <button class="btn" onclick="openGestion()"><i data-i="plus"></i>Créer un dossier</button>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:22px">
+    <div class="card stat"><div class="ico"><i data-i="files"></i></div><div><div class="num">6</div><div class="lbl">Dossiers actifs</div></div></div>
+    <div class="card stat"><div class="ico"><i data-i="checks"></i></div><div><div class="num">4</div><div class="lbl">Complets</div></div></div>
+    <div class="card stat"><div class="ico amber"><i data-i="clipboard"></i></div><div><div class="num">3</div><div class="lbl">À vérifier</div></div></div>
+    <div class="card stat"><div class="ico red"><i data-i="alert"></i></div><div><div class="num">1</div><div class="lbl">Bloqué</div></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:22px">
+    <div class="row between">
+      <div>
+        <div class="eyebrow">Choix à venir</div>
+        <div class="card-title" style="margin:6px 0 4px">T3 · 12 rue des Lilas, Nantes</div>
+        <div class="small muted">2 dossiers complets et visités sont prêts à être examinés.</div>
+      </div>
+      <div class="row"><span class="chip teal">Participation propriétaire</span><span class="small" style="font-weight:600">Paul Bernard doit indiquer son choix</span></div>
+    </div>
+  </div>
+
+  <div class="grid g-main" style="margin-bottom:22px">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Actions en cours</div><span class="chip amber">7 à traiter</span></div>
+      <div class="list">
+        <div class="li"><div class="ic amber"><i data-i="clipboard"></i></div><div class="grow"><div class="t">3 dossiers à vérifier</div><div class="s">Pièces déposées, en attente de votre validation</div></div><button class="btn sm ghost" onclick="goto('a-dossiers')">Voir</button></div>
+        <div class="li"><div class="ic"><i data-i="calendar"></i></div><div class="grow"><div class="t">2 visites à planifier</div><div class="s">Proposez une date aux candidats acceptés</div></div><button class="btn sm ghost" onclick="openDossier('#11',3)">Proposer</button></div>
+        <div class="li"><div class="ic violet"><i data-i="qr"></i></div><div class="grow"><div class="t">1 nouvelle candidature via annonce</div><div class="s">5 quai de la Loire · Thomas Leroy</div></div><span class="chip violet">Nouveau</span></div>
+        <div class="li"><div class="ic red"><i data-i="megaphone"></i></div><div class="grow"><div class="t">1 relance locataire</div><div class="s">Avis d'imposition manquant · Marc Martin</div></div><button class="btn sm ghost" onclick="toast('Relance envoyée à Marc Martin')">Relancer</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Activité récente</div></div>
+      <div class="list timeline">
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Candidature reçue via annonce</div><div class="s">Dossier #13 · il y a 20 min</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Pièces déposées</div><div class="s">Dossier #12 · il y a 2 h</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Visite confirmée</div><div class="s">Dossier #11 · hier</div></div></div>
+        <div class="li"><span class="tl-dot" style="border-color:var(--muted)"></span><div class="grow"><div class="t small">Dossier clôturé</div><div class="s">Dossier #10 · lundi</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <div class="tbl-top">
+      <div><div class="eyebrow">Portefeuille locatif</div><div class="card-title" style="margin-top:4px">Biens et personnes positionnées</div></div>
+      <a onclick="goto('a-dossiers')" style="font-weight:600">Voir tous les dossiers →</a>
+    </div>
+    <table class="tbl" id="tbl-dash"></table>
+  </div>
+</div>
+
+<!-- ================= AGENCE : GESTION DE DOSSIER ================= -->
+<div class="page" id="p-a-biens">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Portefeuille locatif</div>
+      <h1 class="page-title">Gestion de dossier</h1>
+      <p class="page-sub">Un bien correspond au logement. Les dossiers placés dessous correspondent aux candidatures reçues.</p>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="toast('Import depuis votre logiciel — bientôt disponible')"><i data-i="upload"></i>Importer</button><button class="btn" onclick="openGestion()"><i data-i="plus"></i>Créer un dossier</button></div>
+  </div>
+  <div class="row between" style="margin-bottom:18px">
+    <div class="seg" id="seg-biens"><button class="on">Tous les biens</button><button>Les miens</button><button>Avec propriétaire</button></div>
+    <span class="small muted">4 biens · 7 dossiers</span>
+  </div>
+  <div class="grid g3" id="biens-grid"></div>
+</div>
+
+<!-- ================= AGENCE : DOSSIERS EN COURS ================= -->
+<div class="page" id="p-a-dossiers">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Suivi des parcours</div>
+      <h1 class="page-title">Dossiers en cours</h1>
+      <p class="page-sub">Chaque dossier suit le parcours en 8 étapes, de l'invitation à la clôture.</p>
+    </div>
+  </div>
+  <div class="row" style="margin-bottom:18px"><div class="seg"><button class="on">Tous <b>· 5</b></button><button>À traiter · 3</button><button>Visite · 1</button><button>Clôturés · 1</button></div></div>
+  <div class="tbl-wrap"><table class="tbl" id="tbl-dossiers"></table></div>
+</div>
+
+<!-- ================= AGENCE : LOCATAIRES ================= -->
+<div class="page" id="p-a-locataires">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Personnes</div>
+      <h1 class="page-title">Locataires</h1>
+      <p class="page-sub">Candidats et locataires rattachés à vos dossiers.</p>
+    </div>
+    <button class="btn ghost" onclick="openShare('#12')"><i data-i="mail"></i>Inviter un candidat</button>
+  </div>
+  <div class="tbl-wrap"><table class="tbl" id="tbl-locs"></table></div>
+</div>
+
+<!-- ================= LOCATAIRE : ACCUEIL ================= -->
+<div class="page" id="p-l-home">
+  <div class="banner" style="margin-bottom:24px">
+    <div>
+      <div class="eyebrow">Votre espace locatif personnel</div>
+      <h2>Bonjour Marc, votre espace Légiflux</h2>
+      <p>Vos pièces sont déposées une seule fois et réutilisables pour chaque démarche. Vous autorisez chaque partage.</p>
+    </div>
+    <img class="masc" src="" data-masc alt="">
+  </div>
+
+  <div class="grid g2" style="margin-bottom:22px">
+    <div class="card tint">
+      <div class="eyebrow">Démarche disponible</div>
+      <div class="card-title" style="margin:8px 0 6px">Répondre à une annonce</div>
+      <p class="small muted" style="margin:0 0 18px">Vous avez vu une annonce ? Scannez son QR code ou saisissez son numéro d'identification : Légiflux prépare votre candidature avec vos pièces.</p>
+      <div class="row"><button class="btn" onclick="openCandidature()"><i data-i="qr"></i>Répondre à une offre</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="margin-bottom:8px"><div class="card-title">Prochaine étape</div><span class="chip amber"><span class="dot"></span>À vous de jouer</span></div>
+      <div class="li" style="padding-top:6px"><div class="avatar" style="background:var(--teal-50);color:var(--teal)">2</div><div class="grow"><span class="chip teal" style="font-size:10.5px">EN COURS</span><div class="t" style="margin-top:6px">Compléter mes informations · Dossier #12</div><div class="s">12 rue des Lilas — il manque 1 pièce</div></div></div>
+      <div class="row" style="margin-top:14px"><button class="btn soft" onclick="openDossier('#12',1)">Continuer mon dossier <i data-i="arrowRight"></i></button></div>
+    </div>
+  </div>
+
+  <div class="grid g-main">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Actions en cours</div></div>
+      <div class="list">
+        <div class="li"><div class="ic amber"><i data-i="file"></i></div><div class="grow"><div class="t">Déposer le dernier avis d'imposition</div><div class="s">Demandé par Agence Alpha · Dossier #12</div></div><button class="btn sm ghost" onclick="goto('l-coffre')">Déposer</button></div>
+        <div class="li"><div class="ic"><i data-i="calendar"></i></div><div class="grow"><div class="t">Répondre à la visite proposée</div><div class="s">Jeudi 20 déc. · 14 h 00 · Dossier #8</div></div><button class="btn sm ghost" onclick="openDossier('#8',4)">Répondre</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Activité récente</div></div>
+      <div class="list timeline">
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Agence Beta a proposé une visite</div><div class="s">Hier · 18 h 20</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Invitation reçue · 12 rue des Lilas</div><div class="s">Lundi</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Paul Martin (garant) a rejoint le dossier</div><div class="s">Lundi</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LOCATAIRE : DOSSIERS ================= -->
+<div class="page" id="p-l-dossiers">
+  <div class="page-head">
+    <div><div class="eyebrow">Mes démarches</div><h1 class="page-title">Mes dossiers</h1><p class="page-sub">Suivez l'avancement de chaque candidature.</p></div>
+    <button class="btn" onclick="openCandidature()"><i data-i="qr"></i>Répondre à une offre</button>
+  </div>
+  <div class="grid g2" id="l-dossiers-list"></div>
+</div>
+
+<!-- ================= COFFRE-FORT (locataire / garant) ================= -->
+<div class="page" id="p-l-coffre"><div id="coffre-l"></div></div>
+<div class="page" id="p-g-coffre"><div id="coffre-g"></div></div>
+
+<!-- ================= MON COMPTE ================= -->
+<div class="page" id="p-l-compte"><div id="compte-l"></div></div>
+<div class="page" id="p-g-compte"><div id="compte-g"></div></div>
+<div class="page" id="p-p-compte"><div id="compte-p"></div></div>
+
+<!-- ================= GARANT : ACCUEIL ================= -->
+<div class="page" id="p-g-home">
+  <div class="banner" style="margin-bottom:24px">
+    <div>
+      <div class="eyebrow">Espace garant</div>
+      <h2>Bonjour Sophie</h2>
+      <p>Marc Martin vous a désigné comme garant. Déposez vos justificatifs : ils ne sont partagés qu'avec l'agence du dossier.</p>
+    </div>
+    <img class="masc" src="" data-masc alt="">
+  </div>
+  <div class="grid g-main">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Actions en cours</div><span class="chip amber">2 pièces</span></div>
+      <div class="list">
+        <div class="li"><div class="ic amber"><i data-i="file"></i></div><div class="grow"><div class="t">Déposer mes documents garant</div><div class="s">Dossier #12 · 12 rue des Lilas · Locataire : Marc Martin</div></div><button class="btn sm" onclick="goto('g-coffre')">Déposer</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Activité récente</div></div>
+      <div class="list timeline">
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Invitation reçue · 12 rue des Lilas</div><div class="s">Lundi</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GARANT : DOSSIERS ================= -->
+<div class="page" id="p-g-dossiers">
+  <div class="page-head"><div><div class="eyebrow">Invitations reçues</div><h1 class="page-title">Dossiers</h1><p class="page-sub">Les dossiers pour lesquels vous vous portez garant.</p></div></div>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Bien</th><th>Locataire</th><th>Agence</th><th>Ma contribution</th><th></th></tr></thead>
+    <tbody><tr>
+      <td class="first"><div class="who"><div class="cat-ic"><i data-i="home"></i></div><div><div class="t">12 rue des Lilas</div><div class="s">Dossier #12 · T3 · Nantes</div></div></div></td>
+      <td data-label="Locataire">Marc Martin</td><td data-label="Agence">Agence Alpha</td>
+      <td data-label="Ma contribution"><div style="min-width:120px"><div class="pct">50 %</div><div class="bar amber"><i style="width:50%"></i></div></div></td>
+      <td class="act"><button class="btn sm ghost" onclick="openDossier('#12',1)">Voir le dossier</button></td>
+    </tr></tbody>
+  </table></div>
+</div>
+
+<!-- ================= PROPRIETAIRE : ACCUEIL ================= -->
+<div class="page" id="p-p-home">
+  <div class="banner" style="margin-bottom:24px">
+    <div>
+      <div class="eyebrow">Espace propriétaire</div>
+      <h2>Bonjour Paul</h2>
+      <p>Agence Alpha vous a invité à suivre vos biens et à donner votre avis sur les candidats.</p>
+    </div>
+    <img class="masc" src="" data-masc alt="">
+  </div>
+  <div class="card tint" style="margin-bottom:22px">
+    <div class="row between">
+      <div class="row" style="gap:16px;flex-wrap:nowrap">
+        <div class="cat-ic" style="background:#fff;width:52px;height:52px"><i data-i="users"></i></div>
+        <div><div class="eyebrow">Avis demandé</div><div class="card-title" style="margin-top:4px">12 rue des Lilas — 2 candidats à départager</div><div class="small muted">Demandé par Claire Leroy · Agence Alpha · il y a 1 h</div></div>
+      </div>
+      <button class="btn" onclick="goto('p-avis')">Donner mon avis <i data-i="arrowRight"></i></button>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Mes biens</div><a onclick="goto('p-biens')" class="small" style="font-weight:600">Tout voir →</a></div>
+      <div class="list">
+        <div class="li"><div class="ic"><i data-i="home"></i></div><div class="grow"><div class="t">12 rue des Lilas</div><div class="s">T3 · 52 m² · 2 candidats</div></div><span class="chip amber">Avis demandé</span></div>
+        <div class="li"><div class="ic"><i data-i="home"></i></div><div class="grow"><div class="t">8 av. Victor Hugo</div><div class="s">Studio · 24 m² · 1 candidat</div></div><span class="chip teal">En cours</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Activité récente</div></div>
+      <div class="list timeline">
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Avis demandé sur 2 candidats</div><div class="s">Aujourd'hui · 12 rue des Lilas</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Invitation de l'agence Alpha acceptée</div><div class="s">Lundi</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROPRIETAIRE : BIENS ================= -->
+<div class="page" id="p-p-biens">
+  <div class="page-head"><div><div class="eyebrow">Mon patrimoine</div><h1 class="page-title">Mes biens</h1><p class="page-sub">Vos biens gérés par l'agence, vus à travers leurs dossiers.</p></div></div>
+  <div class="grid g3" id="p-biens-grid"></div>
+</div>
+
+<!-- ================= PROPRIETAIRE : AVIS ================= -->
+<div class="page" id="p-p-avis">
+  <a class="back" onclick="goto('p-home')"><i data-i="arrowLeft"></i>Retour</a>
+  <div class="page-head">
+    <div><div class="eyebrow">Avis demandé · Dossier #12</div><h1 class="page-title">Choisir votre locataire</h1><p class="page-sub">12 rue des Lilas, Nantes · T3 · loyer 950 € + 80 € de charges. L'agence vous demande votre avis sur les candidats ci-dessous.</p></div>
+  </div>
+  <div class="note" style="margin-bottom:22px"><i data-i="info"></i><div>Les deux dossiers sont <b>complets et vérifiés</b> par l'agence, et les visites ont eu lieu. Votre choix est transmis à Claire Leroy, qui confirme au candidat.</div></div>
+  <div class="grid g2" id="avis-grid"></div>
+</div>
+
+<!-- ================= CANDIDATURE VIA ANNONCE ================= -->
+<div class="page" id="p-l-candidature">
+  <a class="back" onclick="goto('l-home')"><i data-i="arrowLeft"></i>Retour</a>
+  <div style="max-width:760px;margin:0 auto">
+    <div class="eyebrow">Nouvelle candidature</div>
+    <h1 class="page-title">Répondre à une offre immobilière</h1>
+    <p class="page-sub" style="margin-bottom:22px">Depuis une annonce : QR code ou numéro d'identification.</p>
+    <div class="card">
+      <div class="stepper" id="cand-stepper" style="margin-bottom:24px"></div>
+      <div id="cand-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DETAIL DOSSIER ================= -->
+<div class="page" id="p-dossier">
+  <a class="back" onclick="goBack()"><i data-i="arrowLeft"></i>Retour</a>
+  <div class="page-head" style="margin-bottom:20px">
+    <div>
+      <h1 class="page-title" style="margin-top:0">Coordination du dossier</h1>
+      <p class="page-sub" id="dz-sub">Candidature · T3 · 12 rue des Lilas</p>
+      <div class="row" style="margin-top:10px"><span class="chip navy" id="dz-id">ID dossier : LOC-0012</span><span class="chip green" id="dz-status"><span class="dot"></span>En cours</span></div>
+    </div>
+    <div class="row"><button class="btn ghost" onclick="toast('Rapport de synthèse PDF généré')"><i data-i="file"></i>Rapport de synthèse</button></div>
+  </div>
+  <div class="card" style="margin-bottom:22px;padding:22px 14px"><div class="stepper" id="dz-stepper"></div></div>
+  <div class="grid g-main">
+    <div class="card tint" id="dz-main"></div>
+    <div class="stack">
+      <div class="card" id="dz-next"></div>
+      <div class="card" id="dz-actors"></div>
+      <div class="card">
+        <div class="card-head" style="margin-bottom:6px"><div class="card-title">Démo</div><span class="chip">simulation</span></div>
+        <p class="small muted" style="margin:0 0 12px">Naviguer dans les étapes du parcours.</p>
+        <div class="row"><button class="btn sm ghost" onclick="moveStep(-1)"><i data-i="arrowLeft"></i>Précédente</button><button class="btn sm ghost" onclick="moveStep(1)">Suivante<i data-i="arrowRight"></i></button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- =============== MODAL : CREER / MODIFIER UN DOSSIER =============== -->
+<div class="modal" id="m-gestion" onclick="if(event.target===this)closeModal('m-gestion')">
+  <div class="dialog">
+    <div class="dh">
+      <div><div class="eyebrow">Nouveau dossier de candidature</div><div class="card-title" id="g-title" style="margin-top:4px">Créer un dossier locatif</div></div>
+      <button class="icon-btn" onclick="closeModal('m-gestion')"><i data-i="x"></i></button>
+    </div>
+    <div class="db">
+      <div class="stepper" id="g-stepper" style="margin-bottom:18px"></div>
+      <div id="g-body"></div>
+    </div>
+    <div class="df">
+      <button class="btn ghost" id="g-prev" onclick="gMove(-1)">Retour</button>
+      <button class="btn" id="g-next" onclick="gMove(1)">Continuer <i data-i="arrowRight"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- =============== MODAL : PARTAGER =============== -->
+<div class="modal" id="m-share" onclick="if(event.target===this)closeModal('m-share')">
+  <div class="dialog" style="max-width:640px">
+    <div class="dh">
+      <div><div class="eyebrow">Partager le dossier</div><div class="card-title" id="share-title" style="margin-top:4px">12 rue des Lilas</div></div>
+      <button class="icon-btn" onclick="closeModal('m-share')"><i data-i="x"></i></button>
+    </div>
+    <div class="db">
+      <div class="annonce" style="margin-bottom:20px;background:#fff;border-color:var(--line)">
+        <div class="qrbox" id="share-qr" style="width:96px;height:96px;padding:6px"></div>
+        <div style="flex:1;min-width:0"><div class="tiny muted" style="font-weight:700;letter-spacing:.08em">IDENTIFIANT D'ANNONCE</div><div style="font-weight:800;font-size:18px;color:var(--navy);margin:2px 0 6px" id="share-code">LF-2026-000012</div><div class="small muted">À imprimer sur l'annonce : les candidats scannent le QR code ou saisissent ce numéro.</div></div>
+      </div>
+      <div class="field" style="margin-bottom:8px"><label>Inviter des candidats par email</label>
+        <div class="row" style="flex-wrap:nowrap"><input class="input" id="s-email" placeholder="candidat@exemple.fr" onkeydown="if(event.key==='Enter')addCandidate()"><button class="btn" onclick="addCandidate()"><i data-i="plus"></i>Ajouter</button></div>
+      </div>
+      <div class="list" id="share-list" style="margin-top:8px"></div>
+    </div>
+    <div class="df">
+      <button class="btn ghost" onclick="closeModal('m-share')">Fermer</button>
+      <button class="btn" onclick="sendShare()"><i data-i="send"></i>Envoyer les invitations</button>
+    </div>
+  </div>
+</div>
+
+<!-- =============== MODAL : INVITER GARANT =============== -->
+<div class="modal" id="m-garant" onclick="if(event.target===this)closeModal('m-garant')">
+  <div class="dialog" style="max-width:520px">
+    <div class="dh"><div><div class="eyebrow">Garant</div><div class="card-title" style="margin-top:4px">Inviter mon garant</div></div><button class="icon-btn" onclick="closeModal('m-garant')"><i data-i="x"></i></button></div>
+    <div class="db">
+      <p class="small muted" style="margin-top:0">Votre garant reçoit un lien pour créer son espace et déposer ses propres justificatifs. Vous ne voyez pas ses documents.</p>
+      <div class="fgrid"><div class="field"><label>Prénom</label><input class="input" value="Sophie"></div><div class="field"><label>Nom</label><input class="input" value="Durand"></div><div class="field full"><label>Email</label><input class="input" value="s.durand@exemple.fr"></div></div>
+    </div>
+    <div class="df"><button class="btn ghost" onclick="closeModal('m-garant')">Annuler</button><button class="btn" onclick="closeModal('m-garant');toast('Invitation envoyée à Sophie Durand')"><i data-i="send"></i>Envoyer l'invitation</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i data-i="checkCircle"></i><span id="toast-txt"></span></div>
+
+<script>
+var MASC="data:image/jpeg;base64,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";
+/* ================= ICONS ================= */
+var ICONS={
+ home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+ folder:'<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>',
+ files:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+ lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ shieldCheck:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+ search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ checks:'<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+ checkCircle:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',
+ clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/>',
+ calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ file:'<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+ qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+ edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+ arrowRight:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+ arrowLeft:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+ chevronRight:'<path d="m9 18 6-6-6-6"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+ key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+ megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+ flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+ refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
+ ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/>',
+ euro:'<path d="M4 10h12M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
+ briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8M16 12H8M13 16H8"/>',
+ umbrella:'<path d="M22 12a10.1 10.1 0 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/>',
+ idcard:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4M5 16.5c.5-1 1.6-1.5 3-1.5s2.5.5 3 1.5"/>',
+ scale:'<path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="m2 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+ camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+ thumbUp:'<path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z"/>',
+ thumbDown:'<path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.8a2 2 0 0 0-1.8 1.1L12 22a3.1 3.1 0 0 1-3-3.9Z"/>'
+};
+function ic(n,style){return '<svg class="i" viewBox="0 0 24 24"'+(style?' style="'+style+'"':'')+'>'+(ICONS[n]||'')+'</svg>';}
+function hydrate(root){(root||document).querySelectorAll('img[data-masc]').forEach(function(i){i.src=MASC});(root||document).querySelectorAll('i[data-i]').forEach(function(el){var s=document.createElement('span');s.innerHTML=ic(el.getAttribute('data-i'),el.getAttribute('style'));var svg=s.firstChild;if(el.className)svg.setAttribute('class','i '+el.className);el.replaceWith(svg);});}
+
+/* ================= DATA ================= */
+var ROLES={
+ agence:{layout:'side',name:'Claire Leroy',sub:'Agence Alpha',ini:'CL',hero:'Espace agence',heroSub:'Retrouvez vos biens, vos dossiers, les candidats et les prochaines actions.',
+   nav:[['a-dash','Tableau de bord','grid'],['a-biens','Gestion de dossier','home'],['a-dossiers','Dossiers en cours','folder',5],['a-locataires','Locataires','users']]},
+ locataire:{layout:'top',name:'Marc Martin',sub:'Ma GED locative',ini:'MM',hero:'Espace locataire',heroSub:'Votre coffre-fort de documents et le suivi de vos candidatures.',
+   nav:[['l-home','Accueil'],['l-dossiers','Mes dossiers',null,2],['l-coffre','Coffre-fort'],['l-compte','Mon compte']]},
+ garant:{layout:'top',name:'Sophie Durand',sub:'Garant',ini:'SD',hero:'Espace garant',heroSub:'Déposez vos justificatifs pour le dossier de votre proche.',
+   nav:[['g-home','Accueil'],['g-dossiers','Dossiers',null,1],['g-coffre','Coffre-fort'],['g-compte','Mon compte']]},
+ proprietaire:{layout:'top',name:'Paul Bernard',sub:'Propriétaire',ini:'PB',hero:'Espace propriétaire',heroSub:'Sur invitation de votre agence : suivez vos biens et choisissez vos locataires.',
+   nav:[['p-home','Accueil'],['p-biens','Mes biens'],['p-compte','Mon compte']]}
+};
+var BIENS=[
+ {ref:'#12',adr:'12 rue des Lilas',ville:'44000 Nantes',type:'T3',surf:52,loyer:950,ch:80,cand:['MM','AD'],prop:true,owner:'Paul Bernard',status:['amber','Avis demandé'],desc:'Appartement 3 pièces lumineux, 3e étage avec ascenseur.',cond:['CDI ou garant','Revenus ≥ 3× le loyer']},
+ {ref:'#11',adr:'8 av. Victor Hugo',ville:'44000 Nantes',type:'Studio',surf:24,loyer:620,ch:40,cand:['JD'],prop:true,owner:'Paul Bernard',status:['teal','Visite'],desc:'Studio rénové, proche tramway.',cond:['Garant demandé']},
+ {ref:'#13',adr:'5 quai de la Loire',ville:'44000 Nantes',type:'T4',surf:84,loyer:1340,ch:120,cand:['TL'],prop:false,status:['violet','Via annonce'],desc:'Grand T4 avec vue sur la Loire.',cond:['CDI','Revenus ≥ 3× le loyer']},
+ {ref:'#10',adr:'3 bd Gambetta',ville:'44000 Nantes',type:'T2',surf:40,loyer:780,ch:60,cand:['PP'],prop:false,status:['green','Clôturé'],desc:'T2 avec balcon.',cond:['CDI']}
+];
+var BIENS_X=[{ref:'#8',adr:'17 rue Crébillon',ville:'44000 Nantes',type:'T2',surf:45,loyer:820,ch:50,cand:['MM'],prop:false},{ref:'#5',adr:'2 place Royale',ville:'44000 Nantes',type:'Studio',surf:28,loyer:560,ch:30,cand:['MM'],prop:false}];
+function findBien(r){return BIENS.concat(BIENS_X).filter(function(x){return x.ref===r})[0]||BIENS[0];}
+var DOSSIERS=[
+ {ref:'#13',bien:'5 quai de la Loire',type:'T4',cand:'Thomas Leroy',ini:'TL',step:1,pct:40,next:"Le candidat complète ses pièces après sa réponse à l'annonce.",chip:['violet','Candidature reçue'],resp:'Claire L.'},
+ {ref:'#12',bien:'12 rue des Lilas',type:'T3',cand:'Marc Martin',ini:'MM',step:2,pct:83,next:"L'agence vérifie les pièces et accepte le dossier.",chip:['amber','À vérifier'],resp:'Claire L.'},
+ {ref:'#12',bien:'12 rue des Lilas',type:'T3',cand:'Anne Duval',ini:'AD',step:2,pct:100,next:"L'agence vérifie les pièces et accepte le dossier.",chip:['amber','À vérifier'],resp:'Claire L.'},
+ {ref:'#11',bien:'8 av. Victor Hugo',type:'Studio',cand:'Julie Dupont',ini:'JD',step:3,pct:100,next:"L'agence propose une date de visite.",chip:['teal','Visite à proposer'],resp:'Claire L.'},
+ {ref:'#10',bien:'3 bd Gambetta',type:'T2',cand:'Pierre Petit',ini:'PP',step:7,pct:100,next:'Dossier terminé.',chip:['green','Clôturé'],resp:'Claire L.'}
+];
+var STEPS=[
+ {t:'Invitation',actor:'agence',date:'05 déc.'},
+ {t:'Informations',actor:'locataire',also:'garant',date:'08 déc.'},
+ {t:'Acceptation agence',actor:'agence',date:'10 déc.'},
+ {t:'Proposition de visite',actor:'agence',date:'11 déc.'},
+ {t:'Visite',actor:'locataire',date:'20 déc.'},
+ {t:'Réponse locataire',actor:'locataire',date:''},
+ {t:'Réponse agence',actor:'agence',also:'proprietaire',date:''},
+ {t:'Clôture',actor:'all',date:''}
+];
+var ACTOR_LABEL={agence:"l'agence",locataire:'le locataire',garant:'le garant',proprietaire:'le propriétaire',all:'tous les acteurs'};
+
+/* ================= STATE / NAV ================= */
+var role=null,pending=null,page=null,history_=[];
+function showView(v){document.querySelectorAll('.view').forEach(function(e){e.classList.toggle('active',e.id==='v-'+v)});window.scrollTo(0,0);if(v!=='app')document.getElementById('demo-role').value='';}
+function pickRole(r){pending=r;var R=ROLES[r];document.getElementById('login-hero').textContent=R.hero;document.getElementById('login-hero-sub').textContent=R.heroSub;document.getElementById('login-eyebrow').textContent=R.hero;
+  document.getElementById('login-foot').innerHTML=(r==='garant'||r==='proprietaire')?'Accès sur invitation uniquement. <a>J\'ai reçu une invitation</a>':'Pas encore de compte ? <a>Créer un compte</a>';showView('login');}
+function login(){enter(pending||'agence');}
+function demoSwitch(r){if(!r){showView('role');return;}enter(r);}
+function logout(){toggleNav(false);showView('role');}
+function enter(r,firstPage){
+  role=r;var R=ROLES[r];document.getElementById('demo-role').value=r;
+  var sh=document.getElementById('shell');sh.className='shell'+(R.layout==='top'?' top':'');
+  document.getElementById('me-name').textContent=R.name;document.getElementById('me-sub').textContent=R.sub;document.getElementById('me-ini').textContent=R.ini;
+  var side='',tabs='';
+  R.nav.forEach(function(n){var b=n[3]?'<span class="badge">'+n[3]+'</span>':'';
+    side+='<a data-p="'+n[0]+'" onclick="goto(\''+n[0]+'\')">'+ic(n[2]||'home')+n[1]+b+'</a>';
+    tabs+='<a data-p="'+n[0]+'" onclick="goto(\''+n[0]+'\')">'+n[1]+b+'</a>';});
+  document.getElementById('side-nav').innerHTML=side;document.getElementById('tabs').innerHTML=tabs;
+  showView('app');history_=[];goto(firstPage||R.nav[0][0],true);
+}
+function goto(p,noHist){
+  if(page&&!noHist&&page!==p)history_.push(page);
+  page=p;toggleNav(false);
+  document.querySelectorAll('.page').forEach(function(e){e.style.display=e.id==='p-'+p?'block':'none'});
+  var key=p;if(p==='p-avis')key='p-home';if(p==='l-candidature')key='l-home';
+  document.querySelectorAll('#side-nav a,#tabs a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-p')===key||(p==='dossier'&&a.getAttribute('data-p')===dossierNavKey()))});
+  window.scrollTo(0,0);
+}
+function dossierNavKey(){return {agence:'a-dossiers',locataire:'l-dossiers',garant:'g-dossiers',proprietaire:'p-biens'}[role];}
+function goBack(){var p=history_.pop();goto(p||ROLES[role].nav[0][0],true);}
+function toggleNav(o){document.getElementById('shell').classList.toggle('open',!!o);}
+function toast(t){var el=document.getElementById('toast');document.getElementById('toast-txt').textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},2600);}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function seg(el){el.parentNode.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});el.classList.add('on');}
+document.addEventListener('click',function(e){var b=e.target.closest('.seg button');if(b)seg(b);var c=e.target.closest('.check');if(c&&!c.hasAttribute('data-static')){c.classList.toggle('on');}});
+
+/* ================= RENDER : AGENCE ================= */
+function stepChip(i){return '<span class="chip '+(i===7?'green':'teal')+'">'+(i+1)+'/8 · '+STEPS[i].t+'</span>';}
+function renderAgence(){
+  var h='<thead><tr><th>Candidat</th><th>Bien</th><th>Étape</th><th>Complétude</th><th>Prochaine action</th><th></th></tr></thead><tbody>';
+  DOSSIERS.slice(0,4).forEach(function(d){
+    h+='<tr><td class="first"><div class="who"><div class="avatar">'+d.ini+'</div><div><div class="t">'+d.cand+'</div><div class="s">Dossier '+d.ref+'</div></div></div></td>'+
+    '<td data-label="Bien"><b>'+d.type+'</b> · '+d.bien+'</td><td data-label="Étape">'+stepChip(d.step)+'</td>'+
+    '<td data-label="Complétude"><div style="min-width:110px"><div class="pct">'+d.pct+' %</div><div class="bar'+(d.pct<60?' amber':'')+'"><i style="width:'+d.pct+'%"></i></div></div></td>'+
+    '<td data-label="Prochaine action" class="small muted" style="max-width:280px">'+d.next+'</td>'+
+    '<td class="act"><button class="btn sm ghost" onclick="openDossier(\''+d.ref+'\','+d.step+',\''+d.cand+'\')">Ouvrir</button></td></tr>';});
+  document.getElementById('tbl-dash').innerHTML=h+'</tbody>';
+
+  h='<thead><tr><th>Dossier</th><th>Candidat</th><th>Étape</th><th>Statut</th><th>Responsable</th><th></th></tr></thead><tbody>';
+  DOSSIERS.forEach(function(d){
+    var prog='<div style="min-width:120px"><div class="small" style="font-weight:600;margin-bottom:5px">'+(d.step+1)+' / 8 · '+STEPS[d.step].t+'</div><div class="bar"><i style="width:'+((d.step+1)/8*100)+'%"></i></div></div>';
+    h+='<tr><td class="first"><div class="who"><div class="cat-ic">'+ic('home')+'</div><div><div class="t">'+d.bien+'</div><div class="s">'+d.ref+' · '+d.type+'</div></div></div></td>'+
+    '<td data-label="Candidat"><div class="who"><div class="avatar sm">'+d.ini+'</div>'+d.cand+'</div></td>'+
+    '<td data-label="Étape">'+prog+'</td><td data-label="Statut"><span class="chip '+d.chip[0]+'"><span class="dot"></span>'+d.chip[1]+'</span></td>'+
+    '<td data-label="Responsable"><div class="who"><div class="avatar sm navy">CL</div>'+d.resp+'</div></td>'+
+    '<td class="act"><div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" onclick="openShare(\''+d.ref+'\')" title="Partager">'+ic('share')+'</button><button class="btn sm" onclick="openDossier(\''+d.ref+'\','+d.step+',\''+d.cand+'\')">Ouvrir</button></div></td></tr>';});
+  document.getElementById('tbl-dossiers').innerHTML=h+'</tbody>';
+
+  h='<thead><tr><th>Nom</th><th>Email</th><th>Dossier</th><th>Coffre-fort</th><th>Garant</th><th></th></tr></thead><tbody>';
+  [['MM','Marc Martin','m.martin@exemple.fr','#12',83,'Sophie Durand'],['AD','Anne Duval','a.duval@exemple.fr','#12',100,'—'],['JD','Julie Dupont','j.dupont@exemple.fr','#11',100,'Nadia Dupont'],['TL','Thomas Leroy','t.leroy@exemple.fr','#13',40,'—'],['PP','Pierre Petit','p.petit@exemple.fr','#10',100,'—']].forEach(function(l){
+    h+='<tr><td class="first"><div class="who"><div class="avatar">'+l[0]+'</div><div><div class="t">'+l[1]+'</div><div class="s">Candidat</div></div></div></td><td data-label="Email" class="small">'+l[2]+'</td><td data-label="Dossier"><span class="chip navy">'+l[3]+'</span></td>'+
+    '<td data-label="Coffre-fort"><div style="min-width:110px"><div class="pct">'+l[4]+' %</div><div class="bar'+(l[4]<60?' amber':'')+'"><i style="width:'+l[4]+'%"></i></div></div></td><td data-label="Garant" class="small">'+l[5]+'</td>'+
+    '<td class="act"><button class="btn sm ghost" onclick="toast(\'Relance envoyée à '+l[1]+'\')">'+ic('megaphone')+'Relancer</button></td></tr>';});
+  document.getElementById('tbl-locs').innerHTML=h+'</tbody>';
+
+  document.getElementById('biens-grid').innerHTML=BIENS.map(function(b){return propCard(b,true)}).join('')+
+   '<div class="card empty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-style:dashed"><img class="masc" src="" data-masc alt=""><div style="font-weight:700;color:var(--navy)">Ajouter un bien</div><p class="small muted" style="margin:6px 0 14px">Indiquez le bien et l\'email du candidat : il recevra un lien pour déposer ses pièces.</p><button class="btn" onclick="openGestion()">'+ic('plus')+'Créer un dossier</button></div>';
+  document.getElementById('p-biens-grid').innerHTML=BIENS.filter(function(b){return b.prop}).map(function(b){return propCard(b,false)}).join('');
+}
+function propCard(b,agency){
+  var av=b.cand.map(function(c){return '<div class="avatar sm">'+c+'</div>'}).join('');
+  var acts=agency?'<div class="row"><button class="btn sm ghost" onclick="openGestion(\''+b.ref+'\')">'+ic('edit')+'Modifier</button><button class="btn sm soft" onclick="openShare(\''+b.ref+'\')">'+ic('share')+'Partager</button></div>'
+    :(b.status[1]==='Avis demandé'?'<button class="btn sm" onclick="goto(\'p-avis\')">Donner mon avis</button>':'<button class="btn sm ghost" onclick="openDossier(\''+b.ref+'\',4)">Voir le dossier</button>');
+  return '<div class="card prop"><div class="ph">'+ic('home')+'<span class="chip '+b.status[0]+'"><span class="dot"></span>'+b.status[1]+'</span><span class="ref">'+b.ref+'</span></div>'+
+   '<div class="bd"><div><div class="tt">'+b.adr+'</div><div class="small muted">'+b.ville+'</div></div>'+
+   '<div class="meta"><span>'+ic('home')+b.type+'</span><span>'+ic('ruler')+b.surf+' m²</span><span>'+ic('euro')+b.loyer+' € + '+b.ch+' €</span></div>'+
+   (agency?'<div class="small">'+(b.prop?'<span class="chip teal">'+ic('key','width:13px;height:13px')+'Propriétaire participe · '+b.owner+'</span>':'<span class="chip">Choix par l\'agence</span>')+'</div>':'')+
+   '</div><div class="ft"><div class="row" style="gap:8px"><div class="stack-av">'+av+'</div><span class="small muted">'+b.cand.length+' candidat'+(b.cand.length>1?'s':'')+'</span></div>'+acts+'</div></div>';
+}
+
+/* ================= RENDER : LOCATAIRE DOSSIERS ================= */
+function miniSteps(cur){var h='<div style="display:flex;gap:4px;margin:14px 0 8px">';for(var i=0;i<8;i++)h+='<span style="flex:1;height:6px;border-radius:9px;background:'+(i<cur?'var(--teal)':i===cur?'var(--teal-200)':'var(--line-2)')+'"></span>';return h+'</div>';}
+function renderLocDossiers(){
+  var L=[['#12','12 rue des Lilas','T3 · 52 m² · 950 €','Agence Alpha',1,['amber','À vous de jouer'],'Compléter mes informations'],['#8','17 rue Crébillon','T2 · 45 m² · 820 €','Agence Beta',4,['amber','À vous de jouer'],'Répondre à la date de visite'],['#5','2 place Royale','Studio · 28 m²','Agence Alpha',7,['green','Clôturé'],'Dossier terminé']];
+  document.getElementById('l-dossiers-list').innerHTML=L.map(function(d){
+    return '<div class="card"><div class="row between"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="cat-ic">'+ic('home')+'</div><div><div style="font-weight:700;color:var(--navy)">'+d[1]+'</div><div class="small muted">'+d[2]+' · '+d[3]+'</div></div></div><span class="chip '+d[5][0]+'"><span class="dot"></span>'+d[5][1]+'</span></div>'+
+     miniSteps(d[4])+'<div class="row between"><div class="small"><span class="muted">Étape '+(d[4]+1)+'/8 · </span><b>'+STEPS[d[4]].t+'</b><div class="muted">'+d[6]+'</div></div><button class="btn sm '+(d[4]===7?'ghost':'')+'" onclick="openDossier(\''+d[0]+'\','+d[4]+')">'+(d[4]===7?'Consulter':'Continuer')+ic('arrowRight')+'</button></div></div>';}).join('');
+}
+
+/* ================= COFFRE-FORT ================= */
+var COFFRE_L=[
+ ['Identité','idcard',[['Pièce d\'identité','Carte nationale · recto/verso',1],['Justificatif de domicile','Facture électricité · nov. 2026',1]]],
+ ['Travail','briefcase',[['Contrat de travail','CDI · cadre',1],['3 derniers bulletins de salaire','Sept. → nov. 2026',1]]],
+ ['Impôts','receipt',[['Dernier avis d\'imposition','2026 — revenus 2025',0]]],
+ ['Bail','file',[['Contrat de bail','Logement actuel',1],['État des lieux d\'entrée','',0]]],
+ ['Quittances','receipt',[['Quittances de loyer','3 derniers mois',1]]],
+ ['Assurances','umbrella',[['Attestation d\'assurance habitation','Valable jusqu\'en 2027',1]]]
+];
+var COFFRE_G=[
+ ['Identité','idcard',[['Pièce d\'identité','Passeport',1],['Justificatif de domicile','',0]]],
+ ['Revenus','euro',[['Justificatif de revenus','3 derniers bulletins',1],['Dernier avis d\'imposition','2026 — revenus 2025',0]]]
+];
+function renderCoffre(id,data,isLoc){
+  var tot=0,ok=0;data.forEach(function(c){c[2].forEach(function(d){tot++;ok+=d[2]})});var p=Math.round(ok/tot*100);
+  var h='<div class="page-head"><div><div class="eyebrow">Mes documents</div><h1 class="page-title">Coffre-fort</h1><p class="page-sub">Vous restez propriétaire de vos pièces. Déposées une fois, réutilisables pour chaque démarche.</p></div><button class="btn" onclick="toast(\'Sélectionnez un fichier à déposer\')">'+ic('upload')+'Déposer un document</button></div>';
+  h+='<div class="card" style="margin-bottom:22px"><div class="row" style="gap:22px"><div class="ring" style="--p:'+p+'"><div>'+p+'%</div></div><div style="flex:1;min-width:200px"><div class="card-title">'+ok+' pièces sur '+tot+' déposées</div><p class="small muted" style="margin:4px 0 10px">Chaque partage est autorisé par vous, démarche par démarche. Les documents sont chiffrés et horodatés.</p><div class="row"><span class="chip green">'+ic('check','width:13px;height:13px')+ok+' ajoutées</span><span class="chip amber">'+(tot-ok)+' manquantes</span><span class="chip navy">'+ic('lock','width:13px;height:13px')+'Chiffré</span></div></div></div></div>';
+  h+='<div class="grid g2">';
+  data.forEach(function(c){
+    h+='<div class="card"><div class="card-head" style="margin-bottom:8px"><div class="row" style="gap:12px"><div class="cat-ic">'+ic(c[1])+'</div><div class="card-title" style="font-size:17px">'+c[0]+'</div></div><span class="small muted">'+c[2].length+' doc.</span></div>';
+    c[2].forEach(function(d){h+='<div class="doc"><div class="fi">'+ic('file')+(d[2]?'<span class="ok">'+ic('check')+'</span>':'')+'</div><div class="grow"><div class="t">'+d[0]+'</div><div class="s">'+(d[1]||'Aucun fichier')+'</div></div>'+(d[2]?'<span class="chip green">Ajouté</span><button class="icon-btn" title="Voir">'+ic('eye')+'</button>':'<button class="btn sm soft" onclick="toast(\'Document déposé\')">'+ic('upload')+'Déposer</button>')+'</div>';});
+    h+='</div>';});
+  if(isLoc){h+='<div class="card"><div class="card-head" style="margin-bottom:8px"><div class="row" style="gap:12px"><div class="cat-ic" style="background:var(--violet-50);color:var(--violet)">'+ic('shieldCheck')+'</div><div class="card-title" style="font-size:17px">Garant</div></div><span class="chip violet">Espace séparé</span></div>'+
+    '<div class="li"><div class="avatar violet">SD</div><div class="grow"><div class="t">Sophie Durand</div><div class="s">A rejoint le dossier #12 · 2 pièces sur 4</div></div><span class="chip amber">En cours</span></div>'+
+    '<p class="small muted" style="margin:10px 0 14px">Votre garant dépose ses justificatifs dans son propre espace.</p><button class="btn ghost sm" onclick="openModal(\'m-garant\')">'+ic('mail')+'Inviter un autre garant</button></div>';}
+  h+='</div><div class="drop" style="margin-top:22px"><div class="ic">'+ic('upload')+'</div><b style="color:var(--navy)">Glissez vos fichiers ici</b><br>PDF, JPG ou PNG · 10 Mo max.</div>';
+  document.getElementById(id).innerHTML=h;
+}
+function renderCompte(id,u){
+  document.getElementById(id).innerHTML='<div class="page-head"><div><div class="eyebrow">Paramètres</div><h1 class="page-title">Mon compte</h1><p class="page-sub">Gérez vos informations personnelles et vos préférences.</p></div></div>'+
+  '<div class="grid g-main"><div class="card"><div class="row" style="gap:16px;margin-bottom:22px"><div class="avatar lg">'+u.ini+'</div><div><div class="card-title">'+u.prenom+' '+u.nom+'</div><div class="small muted">'+u.email+'</div></div></div>'+
+  '<div class="fgrid"><div class="field"><label>Civilité</label><select class="input select"><option>'+u.civ+'</option><option>Madame</option><option>Monsieur</option></select></div><div class="field"></div>'+
+  '<div class="field"><label>Nom</label><input class="input" value="'+u.nom+'"></div><div class="field"><label>Prénom</label><input class="input" value="'+u.prenom+'"></div>'+
+  '<div class="field"><label>Email</label><input class="input" value="'+u.email+'"></div><div class="field"><label>Téléphone</label><input class="input" value="'+u.tel+'"></div>'+
+  '<div class="field full"><label>Adresse</label><input class="input" value="'+u.adr+'"></div></div>'+
+  '<div class="row end"><button class="btn ghost">Annuler</button><button class="btn" onclick="toast(\'Informations enregistrées\')">Enregistrer</button></div></div>'+
+  '<div class="stack"><div class="card"><div class="card-title" style="margin-bottom:12px">Notifications</div>'+
+  [['Email','Nouvelles demandes et étapes du dossier',1],['SMS','Rappels de visite et relances',1],['Résumé hebdomadaire','Activité de vos dossiers',0]].map(function(n){return '<div class="li"><div class="grow"><div class="t">'+n[0]+'</div><div class="s">'+n[1]+'</div></div><button class="toggle'+(n[2]?' on':'')+'" onclick="this.classList.toggle(\'on\')"></button></div>'}).join('')+
+  '</div><div class="card"><div class="card-title" style="margin-bottom:12px">Sécurité</div><div class="li"><div class="ic">'+ic('lock')+'</div><div class="grow"><div class="t">Mot de passe</div><div class="s">Modifié il y a 3 mois</div></div><button class="btn sm ghost">Modifier</button></div></div></div></div>';
+}
+
+/* ================= AVIS PROPRIETAIRE ================= */
+var chosen=null;
+function renderAvis(){
+  var C=[['MM','Marc Martin','CDI · cadre','3 200 €','32,2 %','Oui · Sophie Durand',83,'Visite le 18 déc.'],['AD','Anne Duval','CDD · 18 mois','2 400 €','42,9 %','Non',100,'Visite le 17 déc.']];
+  document.getElementById('avis-grid').innerHTML=C.map(function(c,i){var on=chosen===c[1];
+    return '<div class="card cand'+(on?' chosen':'')+'"><div class="top"><div class="avatar lg">'+c[0]+'</div><div style="flex:1"><div style="font-weight:700;color:var(--navy);font-size:17px">Candidat '+(i+1)+' — '+c[1]+'</div><div class="small muted">'+c[7]+'</div></div>'+(on?'<span class="chip teal">'+ic('check','width:13px;height:13px')+'Votre choix</span>':'')+'</div>'+
+    '<div class="mid"><div><div class="k">Situation</div><div class="v">'+c[2]+'</div></div><div><div class="k">Revenus nets</div><div class="v">'+c[3]+' / mois</div></div>'+
+    '<div><div class="k">Taux d\'effort</div><div class="v" style="color:'+(parseFloat(c[4])>35?'var(--amber)':'var(--green)')+'">'+c[4]+'</div></div><div><div class="k">Garant</div><div class="v">'+c[5]+'</div></div>'+
+    '<div style="grid-column:1/-1"><div class="k" style="margin-bottom:6px">Complétude du dossier · '+c[6]+' %</div><div class="bar"><i style="width:'+c[6]+'%"></i></div></div></div>'+
+    '<div class="bot"><button class="btn ghost sm" onclick="openDossier(\'#12\',6,\''+c[1]+'\')">'+ic('eye')+'Voir le dossier</button><span style="flex:1"></span><button class="btn sm" onclick="choisir(\''+c[1]+'\')">'+ic('thumbUp')+'Choisir ce candidat</button></div></div>';}).join('');
+}
+function choisir(n){chosen=n;renderAvis();toast('Avis transmis à l\'agence : '+n+' choisi');}
+
+/* ================= CANDIDATURE ================= */
+var cStep=0,cFound=false;
+function openCandidature(){cStep=0;cFound=false;goto('l-candidature');renderCand();}
+function startCandidatureFromLanding(){enter('locataire');openCandidature();}
+function stepperHTML(labels,cur,fn){return labels.map(function(l,i){var c=i<cur?'done':i===cur?'cur':'';return '<div class="st '+c+'" '+(fn?'onclick="'+fn+'('+i+')"':'')+'><div class="n">'+(i<cur?ic('check'):(i+1))+'</div><div class="l">'+l+'</div></div>'}).join('');}
+function renderCand(){
+  document.getElementById('cand-stepper').innerHTML=stepperHTML(['Annonce','Informations','Envoi'],cStep);
+  var h='';
+  if(cStep===0){
+    h='<div class="grid g2" style="align-items:start"><div class="scan"><div class="frame"><span class="line"></span>'+ic('qr','width:70px;height:70px;stroke-width:1.2;opacity:.85')+'</div><div style="font-weight:700">Scanner le QR code</div><div class="small" style="color:#b9cad9;margin:4px 0 16px">Pointez la caméra vers le QR code de l\'annonce.</div><button class="btn" onclick="findAnnonce()">'+ic('camera')+'Ouvrir la caméra</button></div>'+
+      '<div><div class="field"><label>Numéro d\'identification de l\'annonce</label><input class="input" id="c-code" placeholder="Ex. LF-2026-000013" value="LF-2026-000013"><span class="help">Indiqué sous le QR code, sur l\'annonce.</span></div><button class="btn ghost block" onclick="findAnnonce()">'+ic('search')+'Rechercher l\'annonce</button>'+
+      (cFound?'<div class="annonce" style="margin-top:18px"><div class="ph">'+ic('home')+'</div><div style="flex:1;min-width:0"><div style="font-weight:700;color:var(--navy)">T4 · 5 quai de la Loire</div><div class="small muted">84 m² · 1 340 € + 120 € · Agence Alpha</div><span class="chip green" style="margin-top:6px">'+ic('check','width:13px;height:13px')+'Annonce trouvée</span></div></div>':'')+
+      '</div></div><div class="row end" style="margin-top:24px"><button class="btn" '+(cFound?'':'disabled')+' onclick="cMove(1)">Continuer'+ic('arrowRight')+'</button></div>';
+  } else if(cStep===1){
+    h='<div class="annonce" style="margin-bottom:20px"><div class="ph">'+ic('home')+'</div><div><div style="font-weight:700;color:var(--navy)">T4 · 5 quai de la Loire</div><div class="small muted">Conditions : CDI · revenus ≥ 3× le loyer</div></div></div>'+
+    '<div class="eyebrow" style="margin-bottom:12px">Informations à renseigner</div><div class="fgrid">'+
+    '<div class="field"><label>Nom et prénom <span class="req">*</span></label><input class="input" value="Marc Martin"></div><div class="field"><label>Situation familiale</label><select class="input"><option>Célibataire</option><option>En couple</option></select></div>'+
+    '<div class="field"><label>Situation professionnelle <span class="req">*</span></label><select class="input"><option>CDI</option><option>CDD</option><option>Indépendant</option></select></div><div class="field"><label>Revenus nets mensuels <span class="req">*</span></label><input class="input" value="3 200 €"></div>'+
+    '<div class="field full"><label>Garant</label><input class="input" value="Sophie Durand (optionnel)"></div></div>'+
+    '<div class="eyebrow" style="margin:6px 0 12px">Pièces depuis mon coffre-fort</div><div class="grid g2" style="gap:10px">'+
+    [['Pièce d\'identité',1],['Justificatif de domicile',1],['Bulletins de salaire',1],['Contrat de travail',1],['Avis d\'imposition',0]].map(function(d){return d[1]?'<div class="check on"><span class="bx">'+ic('check')+'</span>'+d[0]+'</div>':'<div class="check" data-static style="border-style:dashed"><span class="bx" style="border-color:var(--amber)"></span>'+d[0]+'<span class="chip amber" style="margin-left:auto">À déposer</span></div>'}).join('')+'</div>'+
+    '<div class="note" style="margin-top:18px"><i data-i="lock"></i><div>En validant, vous <b>autorisez l\'envoi</b> de ces 4 pièces à Agence Alpha, pour cette démarche uniquement.</div></div>'+
+    '<div class="row between" style="margin-top:24px"><button class="btn ghost" onclick="cMove(-1)">'+ic('arrowLeft')+'Retour</button><button class="btn" onclick="cMove(1)">Valider et envoyer'+ic('send')+'</button></div>';
+  } else {
+    h='<div class="success"><div class="big">'+ic('check')+'</div><h2 style="font-size:26px;color:var(--navy)">Candidature envoyée</h2><p class="muted" style="max-width:440px;margin:8px auto 22px">Une notification a été envoyée à Agence Alpha. Vous suivrez ensuite le parcours habituel : vérification, visite, réponse et clôture.</p>'+
+      '<div class="grid g2" style="text-align:left;max-width:520px;margin:0 auto 24px;gap:12px"><div class="note green"><i data-i="checkCircle"></i><div><b>4 pièces transmises</b><br>Horodatées et chiffrées</div></div><div class="note"><i data-i="bell"></i><div><b>Agence notifiée</b><br>Réponse sous 48 h</div></div></div>'+
+      '<div class="row" style="justify-content:center"><button class="btn ghost" onclick="goto(\'l-home\')">Retour à l\'accueil</button><button class="btn" onclick="openDossier(\'#13\',1)">Suivre mon dossier'+ic('arrowRight')+'</button></div></div>';
+  }
+  var b=document.getElementById('cand-body');b.innerHTML=h;hydrate(b);
+}
+function findAnnonce(){cFound=true;renderCand();toast('Annonce LF-2026-000013 trouvée');}
+function cMove(d){cStep=Math.max(0,Math.min(2,cStep+d));renderCand();window.scrollTo(0,0);}
+
+/* ================= GESTION (création / modification) ================= */
+var gStep=0,gRef=null,gProp=true;
+function openGestion(ref){gStep=0;gRef=ref||null;var b=BIENS.filter(function(x){return x.ref===ref})[0];gProp=b?b.prop:true;
+  document.getElementById('g-title').textContent=b?'Modifier le dossier '+ref:'Créer un dossier locatif';renderGestion();openModal('m-gestion');}
+function gMove(d){var n=gStep+d;if(n<0){closeModal('m-gestion');return;}if(n>2){closeModal('m-gestion');toast(gRef?'Dossier '+gRef+' enregistré':'Dossier créé · invitations envoyées');return;}gStep=n;renderGestion();}
+function renderGestion(){
+  var b=BIENS.filter(function(x){return x.ref===gRef})[0]||{};
+  document.getElementById('g-stepper').innerHTML=stepperHTML(['Bien','Conditions','Propriétaire & invitation'],gStep,'gGo');
+  var h='';
+  if(gStep===0){
+    h='<div class="note" style="margin-bottom:18px"><i data-i="home"></i><div><b>Un bien contient plusieurs dossiers.</b> Le bien est le logement géré ; chaque candidat possède ensuite son propre dossier, rattaché à ce bien.</div></div><div class="fgrid">'+
+    '<div class="field"><label>Transaction</label><select class="input"><option>À louer</option></select></div><div class="field"><label>Type</label><select class="input"><option>'+(b.type||'T3')+'</option><option>Studio</option><option>T2</option><option>T4</option></select></div>'+
+    '<div class="field full"><label>Adresse <span class="req">*</span></label><input class="input" value="'+(b.adr||'')+'" placeholder="12 rue Victor Hugo"></div>'+
+    '<div class="field"><label>Code postal</label><input class="input" value="44000"></div><div class="field"><label>Ville</label><input class="input" value="Nantes"></div>'+
+    '<div class="field"><label>Surface (m²)</label><input class="input" value="'+(b.surf||'')+'"></div><div class="field"><label>Étage</label><input class="input" placeholder="0 : rez-de-chaussée"></div>'+
+    '<div class="field"><label>Loyer HC (€)</label><input class="input" value="'+(b.loyer||'')+'"></div><div class="field"><label>Charges (€)</label><input class="input" value="'+(b.ch||'')+'"></div>'+
+    '<div class="field"><label>Dépôt de garantie (€)</label><input class="input" value="'+(b.loyer||'')+'"></div><div class="field"><label>Disponible le</label><input class="input" type="date" value="2027-01-15"></div>'+
+    '<div class="field full"><label>Description</label><textarea class="input">'+(b.desc||'')+'</textarea></div></div>'+
+    '<div class="field"><label>Photos du bien</label><div class="drop" style="padding:16px"><b style="color:var(--navy)">'+ic('camera','width:18px;height:18px;vertical-align:-4px;margin-right:6px')+'Ajouter des photos</b> · '+(gRef?'5 photos jointes':'glissez vos images ici')+'</div></div>';
+  } else if(gStep===1){
+    h='<div class="eyebrow" style="margin-bottom:12px">Conditions requises</div><div class="grid g2" style="gap:10px;margin-bottom:22px">'+
+    ['CDI ou fonctionnaire','Garant obligatoire','Revenus ≥ 3× le loyer','Pas d\'animaux','Non-fumeur','Assurance habitation'].map(function(c,i){return '<div class="check'+(i<3?' on':'')+'"><span class="bx">'+ic('check')+'</span>'+c+'</div>'}).join('')+'</div>'+
+    '<div class="eyebrow" style="margin-bottom:12px">Pièces demandées au candidat</div><div class="grid g2" style="gap:10px">'+
+    ['Pièce d\'identité','Justificatif de domicile','3 derniers bulletins de salaire','Contrat de travail','Dernier avis d\'imposition','Justificatifs du garant'].map(function(c){return '<div class="check on"><span class="bx">'+ic('check')+'</span>'+c+'</div>'}).join('')+'</div>';
+  } else {
+    h='<div class="field"><label>Le propriétaire participe-t-il au choix des locataires ?</label><div class="choice">'+
+    '<div class="opt'+(gProp?' on':'')+'" onclick="gProp=true;renderGestion()"><span class="rd"></span><div><div class="t">Oui, il participe</div><div class="s">Il est invité dans son espace et donne son avis sur les candidats.</div></div></div>'+
+    '<div class="opt'+(!gProp?' on':'')+'" onclick="gProp=false;renderGestion()"><span class="rd"></span><div><div class="t">Non</div><div class="s">L\'agence choisit seule le locataire.</div></div></div></div></div>'+
+    (gProp?'<div class="fgrid"><div class="field"><label>Nom du propriétaire</label><input class="input" value="Paul Bernard"></div><div class="field"><label>Email du propriétaire</label><input class="input" value="p.bernard@exemple.fr"><span class="help">Il recevra une invitation à son espace propriétaire.</span></div></div>':'')+
+    '<div class="field" style="margin-top:6px"><label>Inviter des candidats (optionnel)</label><input class="input" placeholder="candidat@exemple.fr, autre@exemple.fr"><span class="help">Vous pourrez aussi partager le dossier plus tard.</span></div>'+
+    '<div class="annonce" style="background:#fff;border-color:var(--line)"><div class="qrbox" style="width:88px;height:88px;padding:6px">'+fakeQR(29)+'</div><div><div class="tiny muted" style="font-weight:700;letter-spacing:.08em">QR CODE D\'ANNONCE GÉNÉRÉ</div><div style="font-weight:800;color:var(--navy);font-size:17px">LF-2026-000014</div><div class="small muted">À ajouter sur votre annonce pour recevoir des candidatures.</div></div></div>';
+  }
+  var body=document.getElementById('g-body');body.innerHTML=h;hydrate(body);
+  document.getElementById('g-prev').textContent=gStep===0?'Annuler':'Retour';
+  document.getElementById('g-next').innerHTML=gStep===2?(gRef?'Enregistrer':'Créer le dossier')+ic('check'):'Continuer'+ic('arrowRight');
+}
+function gGo(i){gStep=i;renderGestion();}
+
+/* ================= PARTAGE ================= */
+var SHARE={'#12':[['m.martin@exemple.fr','green','A déposé ses pièces'],['a.duval@exemple.fr','green','A déposé ses pièces']],'#11':[['j.dupont@exemple.fr','teal','Visite proposée']],'#10':[['p.petit@exemple.fr','green','Clôturé']],'#13':[['t.leroy@exemple.fr','violet','Via annonce']]},shareRef='#12';
+function openShare(ref){shareRef=ref;var b=BIENS.filter(function(x){return x.ref===ref})[0];document.getElementById('share-title').textContent=b?b.adr:ref;document.getElementById('share-code').textContent='LF-2026-0000'+ref.replace('#','');document.getElementById('share-qr').innerHTML=fakeQR(29,ref.length+parseInt(ref.slice(1)));renderShare();openModal('m-share');}
+function renderShare(){var l=SHARE[shareRef]||[];document.getElementById('share-list').innerHTML=l.length?l.map(function(c){return '<div class="li"><div class="avatar sm">'+c[0].slice(0,2).toUpperCase()+'</div><div class="grow"><div class="t small">'+c[0]+'</div></div><span class="chip '+c[1]+'">'+c[2]+'</span></div>'}).join(''):'<p class="small muted">Aucun candidat pour le moment.</p>';}
+function addCandidate(){var e=document.getElementById('s-email');var v=e.value.trim();if(!v)return;(SHARE[shareRef]=SHARE[shareRef]||[]).push([v,'amber','À inviter']);e.value='';renderShare();}
+function sendShare(){(SHARE[shareRef]||[]).forEach(function(c){if(c[2]==='À inviter'){c[1]='navy';c[2]='Invité';}});renderShare();toast('Invitations envoyées aux candidats');setTimeout(function(){closeModal('m-share')},600);}
+
+/* ================= QR factice ================= */
+function fakeQR(n,seed){seed=seed||7;var r=function(){seed=(seed*9301+49297)%233280;return seed/233280;};var s='<svg viewBox="0 0 '+n+' '+n+'" width="100%" height="100%" shape-rendering="crispEdges"><rect width="'+n+'" height="'+n+'" fill="#fff"/>';
+  function finder(x,y){s+='<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#0f2b46"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#0f2b46"/>';}
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){var inF=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);if(!inF&&r()>.52)s+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#0f2b46"/>';}
+  finder(0,0);finder(n-7,0);finder(0,n-7);return s+'</svg>';}
+
+/* ================= DOSSIER : PARCOURS 8 ETAPES ================= */
+var dz={ref:'#12',step:2,cand:'Marc Martin'},slot=0,visitOk=false;
+function openDossier(ref,step,cand){dz={ref:ref,step:step,cand:cand||(ref==='#13'?'Thomas Leroy':'Marc Martin')};slot=0;goto('dossier');renderDossier();}
+function setStep(i){dz.step=i;renderDossier();}
+function moveStep(d){var n=dz.step+d;if(n<0||n>7)return;dz.step=n;renderDossier();}
+function mine(s){return s.actor==='all'||s.actor===role||s.also===role;}
+function act(label,cls,msg,next){return '<button class="btn '+(cls||'')+'" onclick="toast(\''+msg.replace(/'/g,"\\'")+'\')'+(next?';moveStep(1)':'')+'">'+label+'</button>';}
+function stepContent(i){
+  var b=findBien(dz.ref);
+  var C=[
+   {sit:'Le dossier a été créé par l\'agence et l\'invitation envoyée au candidat.',att:'Le candidat accepte ou refuse l\'invitation.',apres:'Le candidat renseigne ses informations.',
+    body:function(){if(role==='agence')return '<div class="fgrid"><div class="field full"><label>Email du locataire</label><input class="input" value="m.martin@exemple.fr"></div></div><div class="row">'+act(ic('send')+'Renvoyer l\'invitation','','Invitation renvoyée')+'</div>';
+      if(role==='locataire')return '<div class="note" style="margin-bottom:14px"><i data-i="mail"></i><div><b>Agence Alpha</b> vous invite à candidater pour <b>'+b.adr+'</b> ('+b.type+', '+b.surf+' m², '+b.loyer+' € + '+b.ch+' €).</div></div><div class="row">'+act(ic('check')+'Accepter l\'invitation','','Invitation acceptée',1)+act('Refuser','danger','Invitation refusée')+'</div>';return null;}},
+   {sit:'Le dossier est complété à 67 %. Le garant complète sa contribution dans son espace privé.',att:'Le candidat et le garant ajoutent leurs pièces manquantes, puis valident chacun leur contribution.',apres:'Transmission du dossier complet à l\'agence.',
+    body:function(){if(role==='locataire'||role==='garant'){var docs=role==='garant'?[['Pièce d\'identité',1],['Justificatif de revenus',1],['Avis d\'imposition',0]]:[['Pièce d\'identité',1],['Justificatif de domicile',1],['Bulletins de salaire',1],['Avis d\'imposition',0]];
+      return '<div class="grid g2" style="gap:10px;margin-bottom:16px">'+docs.map(function(d){return d[1]?'<div class="check on" data-static><span class="bx">'+ic('check')+'</span>'+d[0]+'</div>':'<div class="check" data-static style="border-style:dashed"><span class="bx" style="border-color:var(--amber)"></span>'+d[0]+'<button class="btn sm soft" style="margin-left:auto" onclick="toast(\'Pièce déposée\')">Déposer</button></div>'}).join('')+'</div>'+
+      '<div class="row">'+act(ic('send')+'Valider ma contribution','','Contribution validée · l\'agence est notifiée',1)+(role==='locataire'?'<button class="btn ghost" onclick="openModal(\'m-garant\')">'+ic('mail')+'Inviter mon garant</button>':'')+'</div>';}return null;}},
+   {sit:'Le candidat a déposé ses pièces et demandé la validation.',att:'L\'agence vérifie les pièces, fait ses retours puis accepte ou refuse le dossier.',apres:'L\'agence propose une date de visite.',
+    body:function(){if(role!=='agence')return null;return '<div class="grid g2" style="gap:10px;margin-bottom:14px"><div class="note green"><i data-i="checkCircle"></i><div><b>Complétude 100 %</b><br>6 pièces vérifiées</div></div><div class="note"><i data-i="scale"></i><div><b>Taux d\'effort 32,2 %</b><br>1 030 € / 3 200 €</div></div></div>'+
+      '<div class="field"><label>Retour / commentaire pour le candidat</label><textarea class="input" placeholder="Ex. merci d\'ajouter votre dernier avis d\'imposition"></textarea></div><div class="row">'+act(ic('check')+'Accepter le dossier','','Dossier accepté',1)+act('Demander un complément','ghost','Demande de complément envoyée')+act('Refuser','danger','Dossier refusé')+'</div>';}},
+   {sit:'Dossier accepté par l\'agence.',att:'L\'agence propose une ou plusieurs dates de visite au candidat.',apres:'Le candidat confirme la date et la visite a lieu.',
+    body:function(){if(role!=='agence')return null;var S=[['Jeu. 20 déc.','14 h 00'],['Ven. 21 déc.','10 h 30'],['Sam. 22 déc.','11 h 00']];
+      return '<div class="field"><label>Créneaux proposés</label><div class="slots">'+S.map(function(s,k){return '<div class="slot'+(k<2?' on':'')+'" onclick="this.classList.toggle(\'on\')"><div class="d">'+s[0]+'</div><div class="h">'+s[1]+'</div></div>'}).join('')+'</div></div><div class="row">'+act(ic('calendar')+'Proposer les dates','','Dates proposées · le candidat est notifié',1)+'<button class="btn ghost">'+ic('plus')+'Autre créneau</button></div>';}},
+   {sit:'L\'agence a proposé 2 dates de visite.',att:'Le candidat choisit une date ; la visite a lieu sur place.',apres:'Le candidat donne sa réponse après la visite.',
+    body:function(){if(role==='locataire'){var S=[['Jeu. 20 déc.','14 h 00'],['Ven. 21 déc.','10 h 30']];
+      return '<div class="field"><label>Choisissez un créneau</label><div class="slots">'+S.map(function(s,k){return '<div class="slot'+(slot===k?' on':'')+'" onclick="slot='+k+';renderDossier()"><div class="d">'+s[0]+'</div><div class="h">'+s[1]+'</div></div>'}).join('')+'</div></div><div class="row">'+act(ic('check')+'Confirmer ce créneau','','Visite confirmée · rappel SMS la veille',1)+act('Proposer une autre date','ghost','Demande envoyée à l\'agence')+'</div>';}
+      if(role==='agence')return '<div class="row">'+act(ic('check')+'Marquer la visite comme effectuée','','Visite effectuée',1)+'</div>';return null;}},
+   {sit:'La visite a été effectuée le 20 décembre.',att:'Le candidat indique s\'il souhaite louer le logement.',apres:'L\'agence (et le propriétaire s\'il participe) donne sa réponse.',
+    body:function(){if(role!=='locataire')return null;return '<div class="row">'+act(ic('thumbUp')+'Je suis intéressé','','Réponse envoyée : intéressé',1)+act(ic('thumbDown')+'Pas intéressé','ghost','Réponse envoyée : pas intéressé')+'</div>';}},
+   {sit:'Le candidat est intéressé. '+(b.prop?'Le propriétaire participe au choix.':'L\'agence choisit seule.'),att:b.prop?'Le propriétaire donne son avis, puis l\'agence confirme au candidat.':'L\'agence confirme ou refuse la candidature.',apres:'Clôture du dossier et préparation du bail.',
+    body:function(){var own=b.prop?'<div class="note" style="margin-bottom:14px"><i data-i="key"></i><div><b>Avis du propriétaire</b> · Paul Bernard '+(chosen?'a choisi <b>'+chosen+'</b>.':'n\'a pas encore donné son avis.')+'</div></div>':'';
+      if(role==='agence')return own+'<div class="row">'+act(ic('check')+'Confirmer le candidat','','Candidat confirmé',1)+act('Refuser','danger','Candidature refusée')+(b.prop&&!chosen?act(ic('megaphone')+'Relancer le propriétaire','ghost','Relance envoyée à Paul Bernard'):'')+'</div>';
+      if(role==='proprietaire')return '<div class="row"><button class="btn" onclick="goto(\'p-avis\')">'+ic('users')+'Comparer les candidats</button></div>';return own||null;}},
+   {sit:'L\'agence a confirmé la candidature.',att:'Clôture du dossier : le bail peut être signé.',apres:'Les pièces restent dans votre coffre-fort, réutilisables.',
+    body:function(){return '<div class="success" style="text-align:left;display:flex;gap:18px;align-items:center;padding:0"><div class="big" style="margin:0;width:60px;height:60px;box-shadow:0 0 0 8px var(--teal-50)">'+ic('flag','width:28px;height:28px')+'</div><div><div style="font-weight:700;color:var(--navy);font-size:18px">Dossier clôturé</div><div class="small muted">Merci et à bientôt sur Légiflux. Un récapitulatif est disponible pour chaque acteur.</div></div></div>'+
+      '<div class="row" style="margin-top:16px">'+act(ic('file')+'Télécharger le récapitulatif','ghost','Récapitulatif téléchargé')+(role==='agence'?act(ic('flag')+'Clôturer définitivement','','Dossier archivé'):'')+'</div>';}}
+  ];
+  return C[i];
+}
+function renderDossier(){
+  var b=findBien(dz.ref);var s=STEPS[dz.step],c=stepContent(dz.step);
+  document.getElementById('dz-sub').textContent=(role==='agence'?dz.cand+' · ':'Votre candidature · ')+b.type+' · '+b.adr+', Nantes';
+  document.getElementById('dz-id').textContent='ID dossier : LOC-00'+dz.ref.slice(1);
+  var st=document.getElementById('dz-status');st.className='chip '+(dz.step===7?'navy':'green');st.innerHTML='<span class="dot"></span>'+(dz.step===7?'Clôturé':'En cours');
+  var h='';STEPS.forEach(function(x,i){var cl=i<dz.step?'done':i===dz.step?'cur':'';h+='<div class="st '+cl+'" onclick="setStep('+i+')"><div class="n">'+(i<dz.step?ic('check'):(i+1))+'</div><div class="l">'+x.t+'</div>'+(x.date&&i<=dz.step?'<div class="d">'+x.date+'</div>':'')+(i===dz.step&&i<7?'<span class="chip teal">En cours</span>':'')+'</div>';});
+  document.getElementById('dz-stepper').innerHTML=h;
+  var cur=document.querySelector('#dz-stepper .st.cur');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+  var isMine=mine(s),body=c.body();
+  var m='<div class="row between" style="margin-bottom:6px"><div class="eyebrow">Étape '+(dz.step+1)+' sur 8</div>'+(isMine&&dz.step<7?'<span class="chip amber"><span class="dot"></span>À vous de jouer</span>':'')+'</div>'+
+   '<h2 style="font-size:26px;font-weight:600;color:var(--navy);margin-bottom:18px">'+s.t+'</h2>'+
+   '<div class="row" style="align-items:flex-start;gap:22px;flex-wrap:wrap"><img src="" data-masc alt="" style="width:120px;border-radius:16px;background:#fcf9f4;flex:none" class="hide-sm"><dl class="kv" style="flex:1;min-width:240px;margin:0">'+
+   '<dt>Situation actuelle</dt><dd>'+c.sit+'</dd><dt>Action attendue</dt><dd>'+c.att+'</dd><dt>Acteur attendu</dt><dd style="text-transform:capitalize">'+ACTOR_LABEL[s.actor]+(s.also?' · '+ACTOR_LABEL[s.also]:'')+'</dd><dt>Après cette étape</dt><dd>'+c.apres+'</dd></dl></div>';
+  m+='<div class="action-zone">'+(body||'<div class="wait"><span class="spin"></span><div><b>En attente</b> — cette action est du côté de '+ACTOR_LABEL[s.actor]+'. Vous serez notifié dès qu\'elle est réalisée.</div></div>')+'</div>';
+  var mainEl=document.getElementById('dz-main');mainEl.innerHTML=m;hydrate(mainEl);
+  var n=dz.step<7?STEPS[dz.step+1]:null;
+  document.getElementById('dz-next').innerHTML='<div class="card-title" style="margin-bottom:14px">Prochaine étape</div>'+(n?'<div class="li" style="padding:0"><div class="avatar" style="background:var(--line-2);color:var(--muted)">'+(dz.step+2)+'</div><div class="grow"><span class="chip">À VENIR</span><div class="t" style="margin-top:6px">'+n.t+'</div><div class="s">Action de '+ACTOR_LABEL[n.actor]+'</div></div></div>':'<div class="note green"><i data-i="checkCircle"></i><div><b>Parcours terminé</b><br>Toutes les étapes sont validées.</div></div>');
+  hydrate(document.getElementById('dz-next'));
+  var A=[['MM',dz.cand+' (candidat)','locataire',''],['SD','Sophie Durand (garant)','garant','violet'],['CL','Claire L. (agence)','agence','navy']];if(b.prop)A.push(['PB','Paul Bernard (propriétaire)','proprietaire','amber']);
+  document.getElementById('dz-actors').innerHTML='<div class="card-title" style="margin-bottom:10px">Acteurs et avancement</div><div class="list">'+A.map(function(a){var me=a[2]===role,doing=s.actor===a[2]||s.also===a[2]||s.actor==='all';
+    var stt=dz.step===7?'<span class="chip green">Terminé</span>':doing?'<span class="chip amber">Doit agir</span>':'<span class="small muted">En attente</span>';
+    return '<div class="li"><div class="avatar sm '+a[3]+'">'+(a[2]==='locataire'?dz.cand.split(' ').map(function(w){return w[0]}).join(''):a[0])+'</div><div class="grow"><div class="t small">'+a[1]+(me?' · <span style="color:var(--teal)">Vous</span>':'')+'</div></div>'+stt+'</div>'}).join('')+'</div>';
+}
+
+/* ================= INIT ================= */
+renderAgence();renderLocDossiers();renderAvis();
+renderCoffre('coffre-l',COFFRE_L,true);renderCoffre('coffre-g',COFFRE_G,false);
+renderCompte('compte-l',{ini:'MM',civ:'Monsieur',nom:'Martin',prenom:'Marc',email:'m.martin@exemple.fr',tel:'06 12 34 56 78',adr:'4 rue de la Paix, 75002 Paris'});
+renderCompte('compte-g',{ini:'SD',civ:'Madame',nom:'Durand',prenom:'Sophie',email:'s.durand@exemple.fr',tel:'06 98 76 54 32',adr:'2 rue des Peupliers, 69003 Lyon'});
+renderCompte('compte-p',{ini:'PB',civ:'Monsieur',nom:'Bernard',prenom:'Paul',email:'p.bernard@exemple.fr',tel:'06 11 22 33 44',adr:'1 avenue des Champs, 75008 Paris'});
+hydrate();
+document.querySelectorAll('img[data-masc]').forEach(function(i){i.src=MASC});
+showView('role');
+</script>
+<style>@media(max-width:640px){.hide-sm{display:none}}</style>
+</body>
+</html>
