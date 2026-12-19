@@ -189,7 +189,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl tbody tr{transition:background .12s}
 .tbl tbody tr:hover{background:#f9fbfc}
 .who{display:flex;align-items:center;gap:12px}
-.who .t{font-weight:600}
+.who .t{font-weight:600;white-space:nowrap}
 .who .s{font-size:12.5px;color:var(--muted)}
 .bar{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden;min-width:70px}
 .bar>i{display:block;height:100%;background:var(--teal);border-radius:99px}
@@ -392,6 +392,38 @@ textarea.input{min-height:90px;resize:vertical}
 .slot .d{font-weight:700;color:var(--navy)} .slot .h{font-size:13px;color:var(--muted)}
 .slot.on{border-color:var(--teal);background:var(--teal-50)}
 @media(max-width:520px){.slots{grid-template-columns:1fr 1fr}}
+.contact{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.contact a{display:inline-flex;align-items:center;gap:7px;color:var(--ink-2);font-weight:500}
+.contact a:hover{color:var(--teal)}
+.contact svg.i{width:15px;height:15px;color:var(--teal)}
+@media(max-width:760px){.contact{align-items:flex-end}}
+.add-bien{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--teal-200);background:linear-gradient(180deg,#f6fbfa,#fff);cursor:pointer;transition:.18s}
+.add-bien:hover{border-color:var(--teal);transform:translateY(-2px)}
+.add-bien img{width:150px;margin-bottom:6px}
+.demarche{display:flex;gap:0;background:#fff;border:1px solid var(--teal-200);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.demarche img{width:300px;object-fit:cover;flex:none;background:#eef6f4}
+.demarche .bd{padding:28px 30px;flex:1}
+@media(max-width:700px){.demarche{flex-direction:column}.demarche img{width:100%;height:170px;object-fit:contain}.demarche .bd{padding:22px}}
+.soon{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.pdf{width:40px;height:46px;border-radius:8px;background:var(--red-50);color:var(--red);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.vault{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vcard{display:flex;align-items:center;background:linear-gradient(110deg,#f3faf8,#fff 60%);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.18s;box-shadow:var(--shadow)}
+.vcard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.vcard img{width:170px;height:100px;object-fit:cover;flex:none}
+.vcard .vb{padding:12px 18px;min-width:0}
+.vcard .vi{width:34px;height:34px;border-radius:9px;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.vcard .vi svg.i{width:18px;height:18px}
+.vcard .vt{font-weight:800;font-size:19px;color:var(--navy)}
+.vcard .vd{font-size:13px;color:var(--ink-2);margin-top:4px}
+@media(max-width:900px){.vault{grid-template-columns:1fr}}
+@media(max-width:480px){.vcard img{width:112px;height:96px}.vcard .vt{font-size:17px}.vcard .vb{padding:10px 12px}}
+.dcard{display:flex;padding:0;overflow:hidden}
+.dcard img{width:150px;object-fit:cover;flex:none;background:#eef6f4}
+.dcard .bd{padding:20px;flex:1;min-width:0}
+@media(max-width:520px){.dcard{flex-direction:column}.dcard img{width:100%;height:140px;object-fit:contain}}
+@media(max-width:420px){.topbar{gap:6px;padding:10px 12px}.shell.top .topbar{padding:10px 12px}.topbar .logo{font-size:17px}.icon-btn{width:36px;height:36px}}
+@media(max-width:1023px){.shell.top .burger{display:none}}
+@media(max-width:340px){.topbar .logo>span:last-child{display:none}}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14px;margin-bottom:14px}
 .back:hover{color:var(--teal)}
 </style>
@@ -419,7 +451,7 @@ textarea.input{min-height:90px;resize:vertical}
       <div class="logo"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
       <h1>Le dossier avance.<br><em>La confiance commence.</em></h1>
       <p>Vos documents restent les vôtres : vous autorisez chaque partage, démarche par démarche. Les agences reçoivent des dossiers complets et vérifiés.</p>
-      <img class="masc" src="assets/mascotte.jpg" alt="Mascotte Légiflux">
+      <img class="masc" data-a="mascotte.jpg" alt="Mascotte Légiflux">
       <div class="feats">
         <span><i data-i="lock"></i>Documents chiffrés</span>
         <span><i data-i="checks"></i>Dossiers complets</span>
@@ -454,7 +486,7 @@ textarea.input{min-height:90px;resize:vertical}
       <div class="logo"><span class="mark">L</span><span>Légi<b>flux</b></span></div>
       <h1 id="login-hero">Espace agence</h1>
       <p id="login-hero-sub">Retrouvez vos dossiers, vos relances et vos prochaines actions.</p>
-      <img class="masc" src="assets/mascotte.jpg" alt="">
+      <img class="masc" data-a="mascotte.jpg" alt="">
     </div>
     <div class="pane">
       <div class="pane-inner" style="max-width:440px">
@@ -524,14 +556,14 @@ textarea.input{min-height:90px;resize:vertical}
     </div>
   </div>
 
-  <div class="grid g-main" style="margin-bottom:22px">
+  <div class="grid g-main">
     <div class="card">
-      <div class="card-head"><div class="card-title">Actions en cours</div><span class="chip amber">7 à traiter</span></div>
+      <div class="card-head"><div class="card-title">Actions en cours</div><span class="chip amber">6 à traiter</span></div>
       <div class="list">
         <div class="li"><div class="ic amber"><i data-i="clipboard"></i></div><div class="grow"><div class="t">3 dossiers à vérifier</div><div class="s">Pièces déposées, en attente de votre validation</div></div><button class="btn sm ghost" onclick="goto('a-dossiers')">Voir</button></div>
         <div class="li"><div class="ic"><i data-i="calendar"></i></div><div class="grow"><div class="t">2 visites à planifier</div><div class="s">Proposez une date aux candidats acceptés</div></div><button class="btn sm ghost" onclick="openDossier('#11',3)">Proposer</button></div>
         <div class="li"><div class="ic violet"><i data-i="qr"></i></div><div class="grow"><div class="t">1 nouvelle candidature via annonce</div><div class="s">5 quai de la Loire · Thomas Leroy</div></div><span class="chip violet">Nouveau</span></div>
-        <div class="li"><div class="ic red"><i data-i="megaphone"></i></div><div class="grow"><div class="t">1 relance locataire</div><div class="s">Avis d'imposition manquant · Marc Martin</div></div><button class="btn sm ghost" onclick="toast('Relance envoyée à Marc Martin')">Relancer</button></div>
+        <div class="li"><div class="ic"><i data-i="refresh"></i></div><div class="grow"><div class="t">2 relances automatiques programmées</div><div class="s">Avis d'imposition manquant · Marc Martin · prochaine le 21 déc.</div></div><span class="chip teal">Auto</span></div>
       </div>
     </div>
     <div class="card">
@@ -545,13 +577,6 @@ textarea.input{min-height:90px;resize:vertical}
     </div>
   </div>
 
-  <div class="tbl-wrap">
-    <div class="tbl-top">
-      <div><div class="eyebrow">Portefeuille locatif</div><div class="card-title" style="margin-top:4px">Biens et personnes positionnées</div></div>
-      <a onclick="goto('a-dossiers')" style="font-weight:600">Voir tous les dossiers →</a>
-    </div>
-    <table class="tbl" id="tbl-dash"></table>
-  </div>
 </div>
 
 <!-- ================= AGENCE : GESTION DE DOSSIER ================= -->
@@ -562,7 +587,7 @@ textarea.input{min-height:90px;resize:vertical}
       <h1 class="page-title">Gestion de dossier</h1>
       <p class="page-sub">Un bien correspond au logement. Les dossiers placés dessous correspondent aux candidatures reçues.</p>
     </div>
-    <div class="row"><button class="btn ghost" onclick="toast('Import depuis votre logiciel — bientôt disponible')"><i data-i="upload"></i>Importer</button><button class="btn" onclick="openGestion()"><i data-i="plus"></i>Créer un dossier</button></div>
+    <button class="btn ghost" onclick="toast('Import depuis votre logiciel — bientôt disponible')"><i data-i="upload"></i>Importer</button>
   </div>
   <div class="row between" style="margin-bottom:18px">
     <div class="seg" id="seg-biens"><button class="on">Tous les biens</button><button>Les miens</button><button>Avec propriétaire</button></div>
@@ -594,37 +619,48 @@ textarea.input{min-height:90px;resize:vertical}
     </div>
     <button class="btn ghost" onclick="openShare('#12')"><i data-i="mail"></i>Inviter un candidat</button>
   </div>
+  <div class="note" style="margin-bottom:18px;align-items:center"><i data-i="refresh"></i><div style="flex:1"><b>Relances automatiques activées.</b> Tant qu'un dossier est incomplet, Légiflux relance la bonne personne (candidat ou garant) par email et SMS tous les 2 jours, avec le motif précis.</div><button class="toggle on" onclick="this.classList.toggle('on')" aria-label="Relances automatiques"></button></div>
   <div class="tbl-wrap"><table class="tbl" id="tbl-locs"></table></div>
 </div>
 
 <!-- ================= LOCATAIRE : ACCUEIL ================= -->
 <div class="page" id="p-l-home">
-  <div class="banner" style="margin-bottom:24px">
+  <div class="banner" style="margin-bottom:26px">
     <div>
-      <div class="eyebrow">Votre espace locatif personnel</div>
-      <h2>Bonjour Marc, votre espace Légiflux</h2>
+      <div class="eyebrow">Votre espace personnel</div>
+      <h2>Bonjour Marc, bienvenue sur Légiflux</h2>
       <p>Vos pièces sont déposées une seule fois et réutilisables pour chaque démarche. Vous autorisez chaque partage.</p>
     </div>
-    <img class="masc" src="assets/mascotte.jpg" alt="">
+    <img class="masc" data-a="mascotte.jpg" alt="">
   </div>
-
-  <div class="grid g2" style="margin-bottom:22px">
-    <div class="card tint">
-      <div class="eyebrow">Démarche disponible</div>
-      <div class="card-title" style="margin:8px 0 6px">Répondre à une annonce</div>
-      <p class="small muted" style="margin:0 0 18px">Vous avez vu une annonce ? Scannez son QR code ou saisissez son numéro d'identification : Légiflux prépare votre candidature avec vos pièces.</p>
-      <div class="row"><button class="btn" onclick="openCandidature()"><i data-i="qr"></i>Répondre à une offre</button></div>
-    </div>
-    <div class="card">
-      <div class="card-head" style="margin-bottom:8px"><div class="card-title">Prochaine étape</div><span class="chip amber"><span class="dot"></span>À vous de jouer</span></div>
-      <div class="li" style="padding-top:6px"><div class="avatar" style="background:var(--teal-50);color:var(--teal)">2</div><div class="grow"><span class="chip teal" style="font-size:10.5px">EN COURS</span><div class="t" style="margin-top:6px">Compléter mes informations · Dossier #12</div><div class="s">12 rue des Lilas — il manque 1 pièce</div></div></div>
-      <div class="row" style="margin-top:14px"><button class="btn soft" onclick="openDossier('#12',1)">Continuer mon dossier <i data-i="arrowRight"></i></button></div>
+  <div class="eyebrow" style="margin-bottom:12px">Mes démarches</div>
+  <div class="demarche">
+    <img data-a="coffre/logement.jpg" alt="">
+    <div class="bd">
+      <div class="row" style="gap:10px"><div class="card-title" style="font-size:22px">Location immobilière</div><span class="chip amber"><span class="dot"></span>3 dossiers en cours</span></div>
+      <p class="muted" style="margin:6px 0 18px">Répondez à une annonce avec son QR code ou son numéro, puis suivez vos candidatures jusqu'à la signature du bail.</p>
+      <div class="row"><button class="btn" onclick="openCandidature()"><i data-i="qr"></i>Répondre à une annonce</button><button class="btn ghost" onclick="goto('l-dossiers')">Mes dossiers<i data-i="arrowRight"></i></button></div>
     </div>
   </div>
+  <div class="soon">
+    <span class="muted small" style="font-weight:600">Bientôt sur Légiflux :</span>
+    <span class="chip">Crédit immobilier</span><span class="chip">Inscription en crèche</span><span class="chip">Inscription scolaire</span>
+  </div>
+</div>
 
+<!-- ================= LOCATAIRE : TABLEAU DE BORD ================= -->
+<div class="page" id="p-l-dash">
+  <div class="page-head"><div><div class="eyebrow">Suivi</div><h1 class="page-title">Tableau de bord</h1><p class="page-sub">Ce qui vous attend, et ce qui s'est passé récemment.</p></div></div>
+  <div class="card tint" style="margin-bottom:22px">
+    <div class="card-head" style="margin-bottom:8px"><div class="card-title">Prochaine étape</div><span class="chip amber"><span class="dot"></span>À vous de jouer</span></div>
+    <div class="row between">
+      <div class="li" style="padding:4px 0 0;border:0"><div class="avatar" style="background:#fff;color:var(--teal)">2</div><div class="grow"><span class="chip teal" style="font-size:10.5px">EN COURS</span><div class="t" style="margin-top:6px">Compléter mes informations · Dossier #12</div><div class="s">12 rue des Lilas — il manque 1 pièce</div></div></div>
+      <button class="btn" onclick="openDossier('#12',1)">Continuer mon dossier <i data-i="arrowRight"></i></button>
+    </div>
+  </div>
   <div class="grid g-main">
     <div class="card">
-      <div class="card-head"><div class="card-title">Actions en cours</div></div>
+      <div class="card-head"><div class="card-title">Actions en cours</div><span class="chip amber">2</span></div>
       <div class="list">
         <div class="li"><div class="ic amber"><i data-i="file"></i></div><div class="grow"><div class="t">Déposer le dernier avis d'imposition</div><div class="s">Demandé par Agence Alpha · Dossier #12</div></div><button class="btn sm ghost" onclick="goto('l-coffre')">Déposer</button></div>
         <div class="li"><div class="ic"><i data-i="calendar"></i></div><div class="grow"><div class="t">Répondre à la visite proposée</div><div class="s">Jeudi 20 déc. · 14 h 00 · Dossier #8</div></div><button class="btn sm ghost" onclick="openDossier('#8',4)">Répondre</button></div>
@@ -635,7 +671,7 @@ textarea.input{min-height:90px;resize:vertical}
       <div class="list timeline">
         <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Agence Beta a proposé une visite</div><div class="s">Hier · 18 h 20</div></div></div>
         <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Invitation reçue · 12 rue des Lilas</div><div class="s">Lundi</div></div></div>
-        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Paul Martin (garant) a rejoint le dossier</div><div class="s">Lundi</div></div></div>
+        <div class="li"><span class="tl-dot"></span><div class="grow"><div class="t small">Sophie Durand (garant) a rejoint le dossier</div><div class="s">Lundi</div></div></div>
       </div>
     </div>
   </div>
@@ -644,15 +680,38 @@ textarea.input{min-height:90px;resize:vertical}
 <!-- ================= LOCATAIRE : DOSSIERS ================= -->
 <div class="page" id="p-l-dossiers">
   <div class="page-head">
-    <div><div class="eyebrow">Mes démarches</div><h1 class="page-title">Mes dossiers</h1><p class="page-sub">Suivez l'avancement de chaque candidature.</p></div>
-    <button class="btn" onclick="openCandidature()"><i data-i="qr"></i>Répondre à une offre</button>
+    <div><div class="eyebrow">Location immobilière</div><h1 class="page-title">Mes dossiers</h1><p class="page-sub">Suivez l'avancement de chaque candidature en cours.</p></div>
+    <button class="btn" onclick="openCandidature()"><i data-i="qr"></i>Répondre à une annonce</button>
   </div>
   <div class="grid g2" id="l-dossiers-list"></div>
 </div>
 
-<!-- ================= COFFRE-FORT (locataire / garant) ================= -->
+<!-- ================= LOCATAIRE : DEMARCHES PASSEES ================= -->
+<div class="page" id="p-l-passees">
+  <div class="page-head"><div><div class="eyebrow">Historique</div><h1 class="page-title">Mes démarches passées</h1><p class="page-sub">Vos démarches terminées et leur rapport de synthèse en PDF.</p></div></div>
+  <div class="card" style="padding:8px 22px">
+    <div class="list">
+      <div class="li"><div class="pdf">PDF</div><div class="grow"><div class="t">Location · 2 place Royale, Nantes</div><div class="s">Agence Alpha · Dossier #5 · clôturé le 12 sept. 2026 · bail signé</div></div><span class="chip green hide-sm">Clôturé</span><button class="btn sm ghost" onclick="toast('Rapport de synthèse téléchargé')"><i data-i="download"></i><span class="hide-sm">Télécharger</span></button></div>
+      <div class="li"><div class="pdf">PDF</div><div class="grow"><div class="t">Location · 9 rue Kervégan, Nantes</div><div class="s">Agence Beta · Dossier #3 · terminé le 4 juin 2026 · candidature non retenue</div></div><span class="chip hide-sm">Non retenue</span><button class="btn sm ghost" onclick="toast('Rapport de synthèse téléchargé')"><i data-i="download"></i><span class="hide-sm">Télécharger</span></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= COFFRE-FORT ================= -->
 <div class="page" id="p-l-coffre"><div id="coffre-l"></div></div>
 <div class="page" id="p-g-coffre"><div id="coffre-g"></div></div>
+<div class="page" id="p-p-coffre"><div id="coffre-p"></div></div>
+
+<!-- ================= PROPRIETAIRE : MES DOSSIERS ================= -->
+<div class="page" id="p-p-dossiers">
+  <div class="page-head"><div><div class="eyebrow">Mes démarches personnelles</div><h1 class="page-title">Mes dossiers</h1><p class="page-sub">Vos propres démarches Légiflux, en dehors de votre rôle de propriétaire.</p></div></div>
+  <div class="card empty">
+    <img class="masc" data-a="mascotte.jpg" alt="" style="width:140px">
+    <div class="card-title">Aucune démarche personnelle pour l'instant</div>
+    <p class="muted small" style="max-width:460px;margin:8px auto 18px">Légiflux vous sert aussi pour vous-même : louer un logement, préparer un crédit, inscrire un enfant à la crèche… Vos documents du coffre-fort sont réutilisés à chaque fois.</p>
+    <div class="row" style="justify-content:center"><button class="btn" onclick="toast('Démarche « Location immobilière » ouverte')"><i data-i="home"></i>Location immobilière</button><button class="btn ghost" onclick="goto('p-coffre')"><i data-i="lock"></i>Mon coffre-fort</button></div>
+  </div>
+</div>
 
 <!-- ================= MON COMPTE ================= -->
 <div class="page" id="p-l-compte"><div id="compte-l"></div></div>
@@ -667,7 +726,7 @@ textarea.input{min-height:90px;resize:vertical}
       <h2>Bonjour Sophie</h2>
       <p>Marc Martin vous a désigné comme garant. Déposez vos justificatifs : ils ne sont partagés qu'avec l'agence du dossier.</p>
     </div>
-    <img class="masc" src="assets/mascotte.jpg" alt="">
+    <img class="masc" data-a="mascotte.jpg" alt="">
   </div>
   <div class="grid g-main">
     <div class="card">
@@ -707,7 +766,7 @@ textarea.input{min-height:90px;resize:vertical}
       <h2>Bonjour Paul</h2>
       <p>Agence Alpha vous a invité à suivre vos biens et à donner votre avis sur les candidats.</p>
     </div>
-    <img class="masc" src="assets/mascotte.jpg" alt="">
+    <img class="masc" data-a="mascotte.jpg" alt="">
   </div>
   <div class="card tint" style="margin-bottom:22px">
     <div class="row between">
@@ -749,6 +808,7 @@ textarea.input{min-height:90px;resize:vertical}
     <div><div class="eyebrow">Avis demandé · Dossier #12</div><h1 class="page-title">Choisir votre locataire</h1><p class="page-sub">12 rue des Lilas, Nantes · T3 · loyer 950 € + 80 € de charges. L'agence vous demande votre avis sur les candidats ci-dessous.</p></div>
   </div>
   <div class="note" style="margin-bottom:22px"><i data-i="info"></i><div>Les deux dossiers sont <b>complets et vérifiés</b> par l'agence, et les visites ont eu lieu. Votre choix est transmis à Claire Leroy, qui confirme au candidat.</div></div>
+  <div id="avis-alert"></div>
   <div class="grid g2" id="avis-grid"></div>
 </div>
 
@@ -775,7 +835,7 @@ textarea.input{min-height:90px;resize:vertical}
       <p class="page-sub" id="dz-sub">Candidature · T3 · 12 rue des Lilas</p>
       <div class="row" style="margin-top:10px"><span class="chip navy" id="dz-id">ID dossier : LOC-0012</span><span class="chip green" id="dz-status"><span class="dot"></span>En cours</span></div>
     </div>
-    <div class="row"><button class="btn ghost" onclick="toast('Rapport de synthèse PDF généré')"><i data-i="file"></i>Rapport de synthèse</button></div>
+    <div class="row"><button class="btn ghost" onclick="toast('Rapport de synthèse PDF généré')"><i data-i="download"></i>Rapport de synthèse (PDF)</button></div>
   </div>
   <div class="card" style="margin-bottom:22px;padding:22px 14px"><div class="stepper" id="dz-stepper"></div></div>
   <div class="grid g-main">
@@ -851,6 +911,17 @@ textarea.input{min-height:90px;resize:vertical}
   </div>
 </div>
 
+<!-- =============== MODAL : DOMAINE DU COFFRE-FORT =============== -->
+<div class="modal" id="m-cat" onclick="if(event.target===this)closeModal('m-cat')">
+  <div class="dialog" style="max-width:600px">
+    <div class="dh">
+      <div class="row" style="gap:14px;flex-wrap:nowrap"><img id="cat-img" data-a="coffre/identite.jpg" alt="" style="width:96px;height:58px;object-fit:cover;border-radius:10px"><div><div class="eyebrow">Mon coffre-fort</div><div class="card-title" id="cat-title" style="margin-top:2px">Identité</div><div class="small muted" id="cat-sub"></div></div></div>
+      <button class="icon-btn" onclick="closeModal('m-cat')"><i data-i="x"></i></button>
+    </div>
+    <div class="db" id="cat-body" style="padding-bottom:22px"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"><i data-i="checkCircle"></i><span id="toast-txt"></span></div>
 
 <script>
@@ -887,6 +958,14 @@ var ICONS={
  building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
  key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
  megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ sms:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+ graduation:'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
+ cross:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+ calculator:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>',
+ bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3M8 15h.01M16 15h.01"/>',
+ backpack:'<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M8 21v-5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5"/>',
+ factory:'<path d="M2 20V9l6 4V9l6 4V4h6v16z"/><path d="M6 17h.01M10 17h.01M14 17h.01M18 17h.01"/>',
  mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>',
  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
  eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
@@ -908,18 +987,19 @@ var ICONS={
  thumbDown:'<path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.8a2 2 0 0 0-1.8 1.1L12 22a3.1 3.1 0 0 1-3-3.9Z"/>'
 };
 function ic(n,style){return '<svg class="i" viewBox="0 0 24 24"'+(style?' style="'+style+'"':'')+'>'+(ICONS[n]||'')+'</svg>';}
-function hydrate(root){(root||document).querySelectorAll('i[data-i]').forEach(function(el){var s=document.createElement('span');s.innerHTML=ic(el.getAttribute('data-i'),el.getAttribute('style'));var svg=s.firstChild;if(el.className)svg.setAttribute('class','i '+el.className);el.replaceWith(svg);});}
+var ASSETS=null;function A(n){return (ASSETS&&ASSETS[n])||'assets/'+n;}
+function hydrate(root){(root||document).querySelectorAll('img[data-a]').forEach(function(i){var u=A(i.getAttribute('data-a'));if(i.getAttribute('src')!==u)i.src=u;});(root||document).querySelectorAll('i[data-i]').forEach(function(el){var s=document.createElement('span');s.innerHTML=ic(el.getAttribute('data-i'),el.getAttribute('style'));var svg=s.firstChild;if(el.className)svg.setAttribute('class','i '+el.className);el.replaceWith(svg);});}
 
 /* ================= DATA ================= */
 var ROLES={
  agence:{layout:'side',name:'Claire Leroy',sub:'Agence Alpha',ini:'CL',hero:'Espace agence',heroSub:'Retrouvez vos biens, vos dossiers, les candidats et les prochaines actions.',
    nav:[['a-dash','Tableau de bord','grid'],['a-biens','Gestion de dossier','home'],['a-dossiers','Dossiers en cours','folder',5],['a-locataires','Locataires','users']]},
  locataire:{layout:'top',name:'Marc Martin',sub:'Ma GED locative',ini:'MM',hero:'Espace locataire',heroSub:'Votre coffre-fort de documents et le suivi de vos candidatures.',
-   nav:[['l-home','Accueil'],['l-dossiers','Mes dossiers',null,2],['l-coffre','Coffre-fort'],['l-compte','Mon compte']]},
+   nav:[['l-home','Accueil'],['l-dash','Tableau de bord'],['l-dossiers','Mes dossiers',null,3],['l-passees','Mes démarches passées'],['l-coffre','Coffre-fort'],['l-compte','Mon compte']]},
  garant:{layout:'top',name:'Sophie Durand',sub:'Garant',ini:'SD',hero:'Espace garant',heroSub:'Déposez vos justificatifs pour le dossier de votre proche.',
    nav:[['g-home','Accueil'],['g-dossiers','Dossiers',null,1],['g-coffre','Coffre-fort'],['g-compte','Mon compte']]},
  proprietaire:{layout:'top',name:'Paul Bernard',sub:'Propriétaire',ini:'PB',hero:'Espace propriétaire',heroSub:'Sur invitation de votre agence : suivez vos biens et choisissez vos locataires.',
-   nav:[['p-home','Accueil'],['p-biens','Mes biens'],['p-compte','Mon compte']]}
+   nav:[['p-home','Accueil'],['p-biens','Mes biens'],['p-dossiers','Mes dossiers'],['p-coffre','Coffre-fort'],['p-compte','Mon compte']]}
 };
 var BIENS=[
  {ref:'#12',adr:'12 rue des Lilas',ville:'44000 Nantes',type:'T3',surf:52,loyer:950,ch:80,cand:['MM','AD'],prop:true,owner:'Paul Bernard',status:['amber','Avis demandé'],desc:'Appartement 3 pièces lumineux, 3e étage avec ascenseur.',cond:['CDI ou garant','Revenus ≥ 3× le loyer']},
@@ -941,11 +1021,12 @@ var STEPS=[
  {t:'Informations',actor:'locataire',also:'garant',date:'08 déc.'},
  {t:'Acceptation agence',actor:'agence',date:'10 déc.'},
  {t:'Proposition de visite',actor:'agence',date:'11 déc.'},
- {t:'Visite',actor:'locataire',date:'20 déc.'},
+ {t:'Visite',actor:'locataire',also:'garant',date:'20 déc.'},
  {t:'Réponse locataire',actor:'locataire',date:''},
  {t:'Réponse agence',actor:'agence',also:'proprietaire',date:''},
- {t:'Clôture',actor:'all',date:''}
+ {t:'Clôture',actor:'agence',date:''}
 ];
+var STEP_IMG=['coffre/identite.jpg','coffre/emploi.jpg','coffre/fiscalite.jpg','coffre/logement.jpg','coffre/logement.jpg','coffre/famille.jpg','coffre/entreprise.jpg','mascotte.jpg'];
 var ACTOR_LABEL={agence:"l'agence",locataire:'le locataire',garant:'le garant',proprietaire:'le propriétaire',all:'tous les acteurs'};
 
 /* ================= STATE / NAV ================= */
@@ -971,8 +1052,9 @@ function goto(p,noHist){
   if(page&&!noHist&&page!==p)history_.push(page);
   page=p;toggleNav(false);
   document.querySelectorAll('.page').forEach(function(e){e.style.display=e.id==='p-'+p?'block':'none'});
-  var key=p;if(p==='p-avis')key='p-home';if(p==='l-candidature')key='l-home';
+  var key=p;if(p==='p-avis')key='p-home';if(p==='l-candidature')key='l-dossiers';
   document.querySelectorAll('#side-nav a,#tabs a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-p')===key||(p==='dossier'&&a.getAttribute('data-p')===dossierNavKey()))});
+  var at=document.querySelector('#tabs a.active');if(at&&at.scrollIntoView)at.scrollIntoView({block:'nearest',inline:'center'});
   window.scrollTo(0,0);
 }
 function dossierNavKey(){return {agence:'a-dossiers',locataire:'l-dossiers',garant:'g-dossiers',proprietaire:'p-biens'}[role];}
@@ -987,15 +1069,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.seg butto
 /* ================= RENDER : AGENCE ================= */
 function stepChip(i){return '<span class="chip '+(i===7?'green':'teal')+'">'+(i+1)+'/8 · '+STEPS[i].t+'</span>';}
 function renderAgence(){
-  var h='<thead><tr><th>Candidat</th><th>Bien</th><th>Étape</th><th>Complétude</th><th>Prochaine action</th><th></th></tr></thead><tbody>';
-  DOSSIERS.slice(0,4).forEach(function(d){
-    h+='<tr><td class="first"><div class="who"><div class="avatar">'+d.ini+'</div><div><div class="t">'+d.cand+'</div><div class="s">Dossier '+d.ref+'</div></div></div></td>'+
-    '<td data-label="Bien"><b>'+d.type+'</b> · '+d.bien+'</td><td data-label="Étape">'+stepChip(d.step)+'</td>'+
-    '<td data-label="Complétude"><div style="min-width:110px"><div class="pct">'+d.pct+' %</div><div class="bar'+(d.pct<60?' amber':'')+'"><i style="width:'+d.pct+'%"></i></div></div></td>'+
-    '<td data-label="Prochaine action" class="small muted" style="max-width:280px">'+d.next+'</td>'+
-    '<td class="act"><button class="btn sm ghost" onclick="openDossier(\''+d.ref+'\','+d.step+',\''+d.cand+'\')">Ouvrir</button></td></tr>';});
-  document.getElementById('tbl-dash').innerHTML=h+'</tbody>';
-
+  var h;
   h='<thead><tr><th>Dossier</th><th>Candidat</th><th>Étape</th><th>Statut</th><th>Responsable</th><th></th></tr></thead><tbody>';
   DOSSIERS.forEach(function(d){
     var prog='<div style="min-width:120px"><div class="small" style="font-weight:600;margin-bottom:5px">'+(d.step+1)+' / 8 · '+STEPS[d.step].t+'</div><div class="bar"><i style="width:'+((d.step+1)/8*100)+'%"></i></div></div>';
@@ -1003,18 +1077,20 @@ function renderAgence(){
     '<td data-label="Candidat"><div class="who"><div class="avatar sm">'+d.ini+'</div>'+d.cand+'</div></td>'+
     '<td data-label="Étape">'+prog+'</td><td data-label="Statut"><span class="chip '+d.chip[0]+'"><span class="dot"></span>'+d.chip[1]+'</span></td>'+
     '<td data-label="Responsable"><div class="who"><div class="avatar sm navy">CL</div>'+d.resp+'</div></td>'+
-    '<td class="act"><div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" onclick="openShare(\''+d.ref+'\')" title="Partager">'+ic('share')+'</button><button class="btn sm" onclick="openDossier(\''+d.ref+'\','+d.step+',\''+d.cand+'\')">Ouvrir</button></div></td></tr>';});
+    '<td class="act"><div class="row" style="flex-wrap:nowrap"><button class="btn sm" onclick="openDossier(\''+d.ref+'\','+d.step+',\''+d.cand+'\')">Ouvrir</button></div></td></tr>';});
   document.getElementById('tbl-dossiers').innerHTML=h+'</tbody>';
 
-  h='<thead><tr><th>Nom</th><th>Email</th><th>Dossier</th><th>Coffre-fort</th><th>Garant</th><th></th></tr></thead><tbody>';
-  [['MM','Marc Martin','m.martin@exemple.fr','#12',83,'Sophie Durand'],['AD','Anne Duval','a.duval@exemple.fr','#12',100,'—'],['JD','Julie Dupont','j.dupont@exemple.fr','#11',100,'Nadia Dupont'],['TL','Thomas Leroy','t.leroy@exemple.fr','#13',40,'—'],['PP','Pierre Petit','p.petit@exemple.fr','#10',100,'—']].forEach(function(l){
-    h+='<tr><td class="first"><div class="who"><div class="avatar">'+l[0]+'</div><div><div class="t">'+l[1]+'</div><div class="s">Candidat</div></div></div></td><td data-label="Email" class="small">'+l[2]+'</td><td data-label="Dossier"><span class="chip navy">'+l[3]+'</span></td>'+
-    '<td data-label="Coffre-fort"><div style="min-width:110px"><div class="pct">'+l[4]+' %</div><div class="bar'+(l[4]<60?' amber':'')+'"><i style="width:'+l[4]+'%"></i></div></div></td><td data-label="Garant" class="small">'+l[5]+'</td>'+
-    '<td class="act"><button class="btn sm ghost" onclick="toast(\'Relance envoyée à '+l[1]+'\')">'+ic('megaphone')+'Relancer</button></td></tr>';});
+  h='<thead><tr><th>Nom</th><th>Contact</th><th>Dossier</th><th>Complétude du dossier</th><th>Garant</th><th>Relances</th></tr></thead><tbody>';
+  [['MM','Marc Martin','m.martin@exemple.fr','06 12 34 56 78','#12',83,'Sophie Durand','Auto · prochaine le 21 déc.'],['AD','Anne Duval','a.duval@exemple.fr','06 45 87 21 09','#12',100,'—',''],['JD','Julie Dupont','j.dupont@exemple.fr','07 81 22 64 13','#11',100,'Nadia Dupont',''],['TL','Thomas Leroy','t.leroy@exemple.fr','06 33 90 12 47','#13',40,'—','Auto · prochaine demain'],['PP','Pierre Petit','p.petit@exemple.fr','06 74 18 55 30','#10',100,'—','']].forEach(function(l){
+    var tel=l[3].replace(/ /g,'');
+    h+='<tr><td class="first"><div class="who"><div class="avatar">'+l[0]+'</div><div><div class="t">'+l[1]+'</div><div class="s">Candidat</div></div></div></td>'+
+    '<td data-label="Contact"><div class="contact"><a href="mailto:'+l[2]+'" title="Envoyer un email">'+ic('mail')+l[2]+'</a><a href="sms:'+tel+'" title="Envoyer un SMS">'+ic('sms')+l[3]+'</a></div></td>'+
+    '<td data-label="Dossier"><span class="chip navy">'+l[4]+'</span></td>'+
+    '<td data-label="Complétude du dossier"><div style="min-width:110px"><div class="pct">'+l[5]+' %</div><div class="bar'+(l[5]<60?' amber':'')+'"><i style="width:'+l[5]+'%"></i></div></div></td><td data-label="Garant" class="small">'+l[6]+'</td>'+
+    '<td data-label="Relances">'+(l[7]?'<span class="chip amber">'+ic('refresh','width:13px;height:13px')+l[7]+'</span>':'<span class="chip green">'+ic('check','width:13px;height:13px')+'Dossier complet</span>')+'</td></tr>';});
   document.getElementById('tbl-locs').innerHTML=h+'</tbody>';
 
-  document.getElementById('biens-grid').innerHTML=BIENS.map(function(b){return propCard(b,true)}).join('')+
-   '<div class="card empty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-style:dashed"><img class="masc" src="assets/mascotte.jpg" alt=""><div style="font-weight:700;color:var(--navy)">Ajouter un bien</div><p class="small muted" style="margin:6px 0 14px">Indiquez le bien et l\'email du candidat : il recevra un lien pour déposer ses pièces.</p><button class="btn" onclick="openGestion()">'+ic('plus')+'Créer un dossier</button></div>';
+  document.getElementById('biens-grid').innerHTML='<div class="card add-bien" onclick="openGestion()"><img data-a="mascotte-bien.webp" alt=""><div style="font-weight:700;color:var(--navy);font-size:17px">Ajouter un bien</div><p class="small muted" style="margin:6px 0 16px">Indiquez le bien et l\'email du candidat : il recevra un lien pour déposer ses pièces.</p><button class="btn">'+ic('plus')+'Créer un dossier</button></div>'+BIENS.map(function(b){return propCard(b,true)}).join('');
   document.getElementById('p-biens-grid').innerHTML=BIENS.filter(function(b){return b.prop}).map(function(b){return propCard(b,false)}).join('');
 }
 function propCard(b,agency){
@@ -1031,39 +1107,50 @@ function propCard(b,agency){
 /* ================= RENDER : LOCATAIRE DOSSIERS ================= */
 function miniSteps(cur){var h='<div style="display:flex;gap:4px;margin:14px 0 8px">';for(var i=0;i<8;i++)h+='<span style="flex:1;height:6px;border-radius:9px;background:'+(i<cur?'var(--teal)':i===cur?'var(--teal-200)':'var(--line-2)')+'"></span>';return h+'</div>';}
 function renderLocDossiers(){
-  var L=[['#12','12 rue des Lilas','T3 · 52 m² · 950 €','Agence Alpha',1,['amber','À vous de jouer'],'Compléter mes informations'],['#8','17 rue Crébillon','T2 · 45 m² · 820 €','Agence Beta',4,['amber','À vous de jouer'],'Répondre à la date de visite'],['#5','2 place Royale','Studio · 28 m²','Agence Alpha',7,['green','Clôturé'],'Dossier terminé']];
+  var L=[['#12','12 rue des Lilas','T3 · 52 m² · 950 €','Agence Alpha',1,['amber','À vous de jouer'],'Compléter mes informations'],['#8','17 rue Crébillon','T2 · 45 m² · 820 €','Agence Beta',4,['amber','À vous de jouer'],'Choisir une date de visite'],['#13','5 quai de la Loire','T4 · 84 m² · 1 340 €','Agence Alpha',2,['teal','Chez l\'agence'],'L\'agence vérifie vos pièces']];
   document.getElementById('l-dossiers-list').innerHTML=L.map(function(d){
-    return '<div class="card"><div class="row between"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="cat-ic">'+ic('home')+'</div><div><div style="font-weight:700;color:var(--navy)">'+d[1]+'</div><div class="small muted">'+d[2]+' · '+d[3]+'</div></div></div><span class="chip '+d[5][0]+'"><span class="dot"></span>'+d[5][1]+'</span></div>'+
-     miniSteps(d[4])+'<div class="row between"><div class="small"><span class="muted">Étape '+(d[4]+1)+'/8 · </span><b>'+STEPS[d[4]].t+'</b><div class="muted">'+d[6]+'</div></div><button class="btn sm '+(d[4]===7?'ghost':'')+'" onclick="openDossier(\''+d[0]+'\','+d[4]+')">'+(d[4]===7?'Consulter':'Continuer')+ic('arrowRight')+'</button></div></div>';}).join('');
+    return '<div class="card dcard"><img data-a="'+STEP_IMG[d[4]]+'" alt="" title="Étape : '+STEPS[d[4]].t+'"><div class="bd"><div class="row between" style="align-items:flex-start"><div><div style="font-weight:700;color:var(--navy)">'+d[1]+'</div><div class="small muted">'+d[2]+' · '+d[3]+'</div></div><span class="chip '+d[5][0]+'"><span class="dot"></span>'+d[5][1]+'</span></div>'+
+     miniSteps(d[4])+'<div class="row between"><div class="small"><span class="muted">Étape '+(d[4]+1)+'/8 · </span><b>'+STEPS[d[4]].t+'</b><div class="muted">'+d[6]+'</div></div><button class="btn sm" onclick="openDossier(\''+d[0]+'\','+d[4]+')">Continuer'+ic('arrowRight')+'</button></div></div></div>';}).join('');
+  hydrate(document.getElementById('l-dossiers-list'));
 }
 
 /* ================= COFFRE-FORT ================= */
-var COFFRE_L=[
- ['Identité','idcard',[['Pièce d\'identité','Carte nationale · recto/verso',1],['Justificatif de domicile','Facture électricité · nov. 2026',1]]],
- ['Travail','briefcase',[['Contrat de travail','CDI · cadre',1],['3 derniers bulletins de salaire','Sept. → nov. 2026',1]]],
- ['Impôts','receipt',[['Dernier avis d\'imposition','2026 — revenus 2025',0]]],
- ['Bail','file',[['Contrat de bail','Logement actuel',1],['État des lieux d\'entrée','',0]]],
- ['Quittances','receipt',[['Quittances de loyer','3 derniers mois',1]]],
- ['Assurances','umbrella',[['Attestation d\'assurance habitation','Valable jusqu\'en 2027',1]]]
+var DOMAINES=[
+ ['identite','Identité','idcard','CNI, passeport, titres, attestations'],
+ ['logement','Logement','home','Bail, quittances, assurances, justificatifs'],
+ ['emploi','Emploi','briefcase','Contrat, bulletins de salaire, attestations, France Travail'],
+ ['formation','Formation','graduation','Diplômes, attestations, conventions, certificats'],
+ ['famille','Famille','users','Livret de famille, actes, autorisations, allocations'],
+ ['sante','Santé','cross','Carte Vitale, remboursements, certificats, examens'],
+ ['fiscalite','Fiscalité','calculator','Avis d\'imposition, déclarations, justificatifs'],
+ ['mobilite','Mobilité','bus','Permis, carte grise, assurances, abonnements'],
+ ['scolarite','Scolarité','backpack','Inscriptions, certificats, bulletins, attestations'],
+ ['entreprise','Entreprise','factory','Statuts, Kbis, procès-verbaux, documents administratifs']
 ];
-var COFFRE_G=[
- ['Identité','idcard',[['Pièce d\'identité','Passeport',1],['Justificatif de domicile','',0]]],
- ['Revenus','euro',[['Justificatif de revenus','3 derniers bulletins',1],['Dernier avis d\'imposition','2026 — revenus 2025',0]]]
-];
-function renderCoffre(id,data,isLoc){
-  var tot=0,ok=0;data.forEach(function(c){c[2].forEach(function(d){tot++;ok+=d[2]})});var p=Math.round(ok/tot*100);
-  var h='<div class="page-head"><div><div class="eyebrow">Mes documents</div><h1 class="page-title">Coffre-fort</h1><p class="page-sub">Vous restez propriétaire de vos pièces. Déposées une fois, réutilisables pour chaque démarche.</p></div><button class="btn" onclick="toast(\'Sélectionnez un fichier à déposer\')">'+ic('upload')+'Déposer un document</button></div>';
-  h+='<div class="card" style="margin-bottom:22px"><div class="row" style="gap:22px"><div class="ring" style="--p:'+p+'"><div>'+p+'%</div></div><div style="flex:1;min-width:200px"><div class="card-title">'+ok+' pièces sur '+tot+' déposées</div><p class="small muted" style="margin:4px 0 10px">Chaque partage est autorisé par vous, démarche par démarche. Les documents sont chiffrés et horodatés.</p><div class="row"><span class="chip green">'+ic('check','width:13px;height:13px')+ok+' ajoutées</span><span class="chip amber">'+(tot-ok)+' manquantes</span><span class="chip navy">'+ic('lock','width:13px;height:13px')+'Chiffré</span></div></div></div></div>';
-  h+='<div class="grid g2">';
-  data.forEach(function(c){
-    h+='<div class="card"><div class="card-head" style="margin-bottom:8px"><div class="row" style="gap:12px"><div class="cat-ic">'+ic(c[1])+'</div><div class="card-title" style="font-size:17px">'+c[0]+'</div></div><span class="small muted">'+c[2].length+' doc.</span></div>';
-    c[2].forEach(function(d){h+='<div class="doc"><div class="fi">'+ic('file')+(d[2]?'<span class="ok">'+ic('check')+'</span>':'')+'</div><div class="grow"><div class="t">'+d[0]+'</div><div class="s">'+(d[1]||'Aucun fichier')+'</div></div>'+(d[2]?'<span class="chip green">Ajouté</span><button class="icon-btn" title="Voir">'+ic('eye')+'</button>':'<button class="btn sm soft" onclick="toast(\'Document déposé\')">'+ic('upload')+'Déposer</button>')+'</div>';});
-    h+='</div>';});
-  if(isLoc){h+='<div class="card"><div class="card-head" style="margin-bottom:8px"><div class="row" style="gap:12px"><div class="cat-ic" style="background:var(--violet-50);color:var(--violet)">'+ic('shieldCheck')+'</div><div class="card-title" style="font-size:17px">Garant</div></div><span class="chip violet">Espace séparé</span></div>'+
-    '<div class="li"><div class="avatar violet">SD</div><div class="grow"><div class="t">Sophie Durand</div><div class="s">A rejoint le dossier #12 · 2 pièces sur 4</div></div><span class="chip amber">En cours</span></div>'+
-    '<p class="small muted" style="margin:10px 0 14px">Votre garant dépose ses justificatifs dans son propre espace.</p><button class="btn ghost sm" onclick="openModal(\'m-garant\')">'+ic('mail')+'Inviter un autre garant</button></div>';}
-  h+='</div><div class="drop" style="margin-top:22px"><div class="ic">'+ic('upload')+'</div><b style="color:var(--navy)">Glissez vos fichiers ici</b><br>PDF, JPG ou PNG · 10 Mo max.</div>';
-  document.getElementById(id).innerHTML=h;
+var DOCS={
+ l:{identite:[['Carte nationale d\'identité','Recto / verso · valable 2031',1],['Justificatif de domicile','Facture électricité · nov. 2026',1]],logement:[['Contrat de bail actuel','Signé en 2023',1],['Quittances de loyer','3 derniers mois',1],['Attestation d\'assurance habitation','Valable jusqu\'en 2027',1]],emploi:[['Contrat de travail','CDI · cadre',1],['3 derniers bulletins de salaire','Sept. → nov. 2026',1]],fiscalite:[['Dernier avis d\'imposition','2026 — revenus 2025',0]],sante:[['Attestation carte Vitale','',1]],mobilite:[['Permis de conduire','Catégorie B',1]]},
+ g:{identite:[['Passeport','Valable 2029',1],['Justificatif de domicile','',0]],emploi:[['3 derniers bulletins de salaire','',1]],fiscalite:[['Dernier avis d\'imposition','2026 — revenus 2025',0]],famille:[['Livret de famille','',1]]},
+ p:{identite:[['Carte nationale d\'identité','',1]],logement:[['Titre de propriété · 12 rue des Lilas','Acte notarié',1],['Titre de propriété · 8 av. Victor Hugo','Acte notarié',1],['Diagnostics (DPE, électricité…)','12 rue des Lilas',1]],fiscalite:[['Taxe foncière 2026','',1],['Dernier avis d\'imposition','',1]],entreprise:[['Statuts SCI Bernard','',1],['Extrait Kbis','Moins de 3 mois',0]]}
+};
+var coffreWho='l';
+function renderCoffre(id,who,extra){
+  var D=DOCS[who],tot=0,ok=0;Object.keys(D).forEach(function(k){D[k].forEach(function(d){tot++;ok+=d[2]})});
+  var h='<div class="page-head"><div><div class="eyebrow">Tous mes documents</div><h1 class="page-title">Mon coffre-fort</h1><p class="page-sub">Classés par domaine et réutilisables pour toutes mes démarches. Vous restez propriétaire de vos pièces.</p></div><button class="btn" onclick="toast(\'Sélectionnez un fichier à déposer\')">'+ic('upload')+'Déposer un document</button></div>';
+  h+='<div class="row" style="margin-bottom:20px"><span class="chip navy">'+ic('lock','width:13px;height:13px')+'Chiffré et horodaté</span><span class="chip green">'+ic('check','width:13px;height:13px')+ok+' documents</span>'+(tot-ok?'<span class="chip amber">'+(tot-ok)+' à déposer</span>':'')+'</div>';
+  if(extra)h+=extra;
+  h+='<div class="vault">';
+  DOMAINES.forEach(function(m){var docs=D[m[0]]||[],n=docs.filter(function(d){return d[2]}).length,miss=docs.length-n;
+    h+='<div class="vcard" onclick="openCat(\''+who+'\',\''+m[0]+'\')"><img data-a="coffre/'+m[0]+'.jpg" alt=""><div class="vb"><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="vi">'+ic(m[2])+'</span><span class="vt">'+m[1]+'</span></div><div class="vd">'+m[3]+'</div><div class="row" style="gap:6px;margin-top:8px">'+(docs.length?'<span class="chip teal">'+n+' doc.</span>'+(miss?'<span class="chip amber">'+miss+' à déposer</span>':''):'<span class="chip">Vide</span>')+'</div></div></div>';});
+  h+='</div>';
+  var el=document.getElementById(id);el.innerHTML=h;hydrate(el);
+}
+function openCat(who,key){
+  var m=DOMAINES.filter(function(x){return x[0]===key})[0],docs=DOCS[who][key]||[];
+  document.getElementById('cat-title').textContent=m[1];document.getElementById('cat-sub').textContent=m[3];
+  var img=document.getElementById('cat-img');img.setAttribute('data-a','coffre/'+key+'.jpg');
+  var h=docs.length?docs.map(function(d){return '<div class="doc"><div class="fi">'+ic('file')+(d[2]?'<span class="ok">'+ic('check')+'</span>':'')+'</div><div class="grow"><div class="t">'+d[0]+'</div><div class="s">'+(d[1]||(d[2]?'':'Aucun fichier'))+'</div></div>'+(d[2]?'<span class="chip green">Ajouté</span><button class="icon-btn" title="Voir">'+ic('eye')+'</button>':'<button class="btn sm soft" onclick="toast(\'Document déposé\')">'+ic('upload')+'Déposer</button>')+'</div>'}).join(''):'<p class="muted small">Aucun document dans ce domaine pour l\'instant.</p>';
+  h+='<div class="drop" style="margin-top:16px"><div class="ic">'+ic('upload')+'</div><b style="color:var(--navy)">Ajouter un document « '+m[1]+' »</b><br>PDF, JPG ou PNG · 10 Mo max.</div>';
+  var b=document.getElementById('cat-body');b.innerHTML=h;hydrate(document.getElementById('m-cat'));openModal('m-cat');
 }
 function renderCompte(id,u){
   document.getElementById(id).innerHTML='<div class="page-head"><div><div class="eyebrow">Paramètres</div><h1 class="page-title">Mon compte</h1><p class="page-sub">Gérez vos informations personnelles et vos préférences.</p></div></div>'+
@@ -1074,13 +1161,18 @@ function renderCompte(id,u){
   '<div class="field full"><label>Adresse</label><input class="input" value="'+u.adr+'"></div></div>'+
   '<div class="row end"><button class="btn ghost">Annuler</button><button class="btn" onclick="toast(\'Informations enregistrées\')">Enregistrer</button></div></div>'+
   '<div class="stack"><div class="card"><div class="card-title" style="margin-bottom:12px">Notifications</div>'+
-  [['Email','Nouvelles demandes et étapes du dossier',1],['SMS','Rappels de visite et relances',1],['Résumé hebdomadaire','Activité de vos dossiers',0]].map(function(n){return '<div class="li"><div class="grow"><div class="t">'+n[0]+'</div><div class="s">'+n[1]+'</div></div><button class="toggle'+(n[2]?' on':'')+'" onclick="this.classList.toggle(\'on\')"></button></div>'}).join('')+
+  [['Email','Nouvelles demandes et étapes de vos dossiers',1],['SMS','Rappels de visite et relances',1]].map(function(n){return '<div class="li"><div class="grow"><div class="t">'+n[0]+'</div><div class="s">'+n[1]+'</div></div><button class="toggle'+(n[2]?' on':'')+'" onclick="this.classList.toggle(\'on\')"></button></div>'}).join('')+
   '</div><div class="card"><div class="card-title" style="margin-bottom:12px">Sécurité</div><div class="li"><div class="ic">'+ic('lock')+'</div><div class="grow"><div class="t">Mot de passe</div><div class="s">Modifié il y a 3 mois</div></div><button class="btn sm ghost">Modifier</button></div></div></div></div>';
 }
 
 /* ================= AVIS PROPRIETAIRE ================= */
 var chosen=null;
 function renderAvis(){
+  var box=document.getElementById('avis-alert');
+  if(delegated)box.innerHTML='<div class="note green" style="margin-bottom:22px"><i data-i="checkCircle"></i><div><b>Choix délégué à l\'agence.</b> Claire Leroy choisira le locataire et vous tiendra informé. Vous pouvez reprendre la main à tout moment.</div><button class="btn sm ghost" onclick="delegated=false;renderAvis()">Reprendre la main</button></div>';
+  else if(refused)box.innerHTML='<div class="card" style="margin-bottom:22px;border-color:#f1c6c3;background:#fffafa"><div class="row" style="gap:14px;align-items:flex-start;flex-wrap:nowrap"><div class="cat-ic" style="background:var(--red-50);color:var(--red);flex:none">'+ic('alert')+'</div><div style="flex:1"><div class="card-title" style="font-size:17px">'+chosen+' a finalement refusé le logement</div><p class="small muted" style="margin:4px 0 14px">Souhaitez-vous choisir un autre candidat, ou laisser l\'agence décider à votre place ?</p><div class="row"><button class="btn" onclick="continuerChoix()">'+ic('users')+'Continuer à choisir</button><button class="btn ghost" onclick="deleguer()">'+ic('send')+'Déléguer mon choix à l\'agence</button></div></div></div></div>';
+  else box.innerHTML=chosen?'<div class="row end" style="margin:-8px 0 14px"><a class="small" onclick="simulerRefus()" style="font-weight:600">Démo : simuler le refus du candidat choisi →</a></div>':'';
+  hydrate(box);
   var C=[['MM','Marc Martin','CDI · cadre','3 200 €','32,2 %','Oui · Sophie Durand',83,'Visite le 18 déc.'],['AD','Anne Duval','CDD · 18 mois','2 400 €','42,9 %','Non',100,'Visite le 17 déc.']];
   document.getElementById('avis-grid').innerHTML=C.map(function(c,i){var on=chosen===c[1];
     return '<div class="card cand'+(on?' chosen':'')+'"><div class="top"><div class="avatar lg">'+c[0]+'</div><div style="flex:1"><div style="font-weight:700;color:var(--navy);font-size:17px">Candidat '+(i+1)+' — '+c[1]+'</div><div class="small muted">'+c[7]+'</div></div>'+(on?'<span class="chip teal">'+ic('check','width:13px;height:13px')+'Votre choix</span>':'')+'</div>'+
@@ -1089,7 +1181,11 @@ function renderAvis(){
     '<div style="grid-column:1/-1"><div class="k" style="margin-bottom:6px">Complétude du dossier · '+c[6]+' %</div><div class="bar"><i style="width:'+c[6]+'%"></i></div></div></div>'+
     '<div class="bot"><button class="btn ghost sm" onclick="openDossier(\'#12\',6,\''+c[1]+'\')">'+ic('eye')+'Voir le dossier</button><span style="flex:1"></span><button class="btn sm" onclick="choisir(\''+c[1]+'\')">'+ic('thumbUp')+'Choisir ce candidat</button></div></div>';}).join('');
 }
-function choisir(n){chosen=n;renderAvis();toast('Avis transmis à l\'agence : '+n+' choisi');}
+function choisir(n){chosen=n;refused=false;renderAvis();toast('Avis transmis à l\'agence : '+n+' choisi');}
+var refused=false,delegated=false;
+function simulerRefus(){refused=true;renderAvis();window.scrollTo(0,0);}
+function deleguer(){delegated=true;renderAvis();toast('Choix délégué à Agence Alpha');}
+function continuerChoix(){refused=false;chosen=null;renderAvis();toast('Vous pouvez choisir un autre candidat');}
 
 /* ================= CANDIDATURE ================= */
 var cStep=0,cFound=false;
@@ -1195,28 +1291,30 @@ function stepContent(i){
    {sit:'Le candidat a déposé ses pièces et demandé la validation.',att:'L\'agence vérifie les pièces, fait ses retours puis accepte ou refuse le dossier.',apres:'L\'agence propose une date de visite.',
     body:function(){if(role!=='agence')return null;return '<div class="grid g2" style="gap:10px;margin-bottom:14px"><div class="note green"><i data-i="checkCircle"></i><div><b>Complétude 100 %</b><br>6 pièces vérifiées</div></div><div class="note"><i data-i="scale"></i><div><b>Taux d\'effort 32,2 %</b><br>1 030 € / 3 200 €</div></div></div>'+
       '<div class="field"><label>Retour / commentaire pour le candidat</label><textarea class="input" placeholder="Ex. merci d\'ajouter votre dernier avis d\'imposition"></textarea></div><div class="row">'+act(ic('check')+'Accepter le dossier','','Dossier accepté',1)+act('Demander un complément','ghost','Demande de complément envoyée')+act('Refuser','danger','Dossier refusé')+'</div>';}},
-   {sit:'Dossier accepté par l\'agence.',att:'L\'agence propose une ou plusieurs dates de visite au candidat.',apres:'Le candidat confirme la date et la visite a lieu.',
+   {sit:'Dossier accepté par l\'agence.',att:'L\'agence propose une ou plusieurs dates de visite au candidat, et au garant s\'il souhaite y participer.',apres:'Le candidat (et le garant) confirme la date, puis la visite a lieu.',
     body:function(){if(role!=='agence')return null;var S=[['Jeu. 20 déc.','14 h 00'],['Ven. 21 déc.','10 h 30'],['Sam. 22 déc.','11 h 00']];
-      return '<div class="field"><label>Créneaux proposés</label><div class="slots">'+S.map(function(s,k){return '<div class="slot'+(k<2?' on':'')+'" onclick="this.classList.toggle(\'on\')"><div class="d">'+s[0]+'</div><div class="h">'+s[1]+'</div></div>'}).join('')+'</div></div><div class="row">'+act(ic('calendar')+'Proposer les dates','','Dates proposées · le candidat est notifié',1)+'<button class="btn ghost">'+ic('plus')+'Autre créneau</button></div>';}},
-   {sit:'L\'agence a proposé 2 dates de visite.',att:'Le candidat choisit une date ; la visite a lieu sur place.',apres:'Le candidat donne sa réponse après la visite.',
-    body:function(){if(role==='locataire'){var S=[['Jeu. 20 déc.','14 h 00'],['Ven. 21 déc.','10 h 30']];
-      return '<div class="field"><label>Choisissez un créneau</label><div class="slots">'+S.map(function(s,k){return '<div class="slot'+(slot===k?' on':'')+'" onclick="slot='+k+';renderDossier()"><div class="d">'+s[0]+'</div><div class="h">'+s[1]+'</div></div>'}).join('')+'</div></div><div class="row">'+act(ic('check')+'Confirmer ce créneau','','Visite confirmée · rappel SMS la veille',1)+act('Proposer une autre date','ghost','Demande envoyée à l\'agence')+'</div>';}
+      return '<div class="field"><label>Créneaux proposés</label><div class="slots">'+S.map(function(s,k){return '<div class="slot'+(k<2?' on':'')+'" onclick="this.classList.toggle(\'on\')"><div class="d">'+s[0]+'</div><div class="h">'+s[1]+'</div></div>'}).join('')+'</div></div><div class="check on" style="margin-bottom:16px"><span class="bx">'+ic('check')+'</span>Proposer aussi au garant (Sophie Durand) de participer à la visite</div><div class="row">'+act(ic('calendar')+'Proposer les dates','','Dates proposées · candidat et garant notifiés',1)+'<button class="btn ghost">'+ic('plus')+'Autre créneau</button></div>';}},
+   {sit:'L\'agence a proposé 2 dates de visite au candidat et au garant.',att:'Le candidat choisit une date. Le garant peut participer à la visite ; s\'il n\'est pas disponible, l\'agence propose une nouvelle date à tous les deux.',apres:'Le candidat donne sa réponse après la visite.',
+    body:function(){if(role==='garant'){var S=[['Jeu. 20 déc.','14 h 00'],['Ven. 21 déc.','10 h 30']];
+      return '<div class="note" style="margin-bottom:14px"><i data-i="users"></i><div>Marc Martin a choisi le <b>jeudi 20 déc. à 14 h 00</b>. Souhaitez-vous participer à la visite ?</div></div><div class="field"><label>Créneaux proposés</label><div class="slots">'+S.map(function(s,k){return '<div class="slot'+(slot===k?' on':'')+'" onclick="slot='+k+';renderDossier()"><div class="d">'+s[0]+'</div><div class="h">'+s[1]+'</div></div>'}).join('')+'</div></div><div class="row">'+act(ic('check')+'Je participe à la visite','','Participation confirmée · rappel SMS la veille')+act('Je ne suis pas disponible','ghost','L\'agence est prévenue : une nouvelle date sera proposée au candidat et à vous')+act('Je ne participe pas','ghost','Noté : la visite se fera sans vous')+'</div>';}
+      if(role==='locataire'){var S=[['Jeu. 20 déc.','14 h 00'],['Ven. 21 déc.','10 h 30']];
+      return '<div class="field"><label>Choisissez un créneau</label><div class="slots">'+S.map(function(s,k){return '<div class="slot'+(slot===k?' on':'')+'" onclick="slot='+k+';renderDossier()"><div class="d">'+s[0]+'</div><div class="h">'+s[1]+'</div></div>'}).join('')+'</div></div><div class="row">'+act(ic('check')+'Confirmer ce créneau','','Visite confirmée · rappel SMS la veille',1)+act('Proposer une autre date','ghost','Demande envoyée à l\'agence')+'</div><p class="small muted" style="margin:12px 0 0">Votre garant, Sophie Durand, est invité à participer à la visite s\'il le souhaite.</p>';}
       if(role==='agence')return '<div class="row">'+act(ic('check')+'Marquer la visite comme effectuée','','Visite effectuée',1)+'</div>';return null;}},
    {sit:'La visite a été effectuée le 20 décembre.',att:'Le candidat indique s\'il souhaite louer le logement.',apres:'L\'agence (et le propriétaire s\'il participe) donne sa réponse.',
     body:function(){if(role!=='locataire')return null;return '<div class="row">'+act(ic('thumbUp')+'Je suis intéressé','','Réponse envoyée : intéressé',1)+act(ic('thumbDown')+'Pas intéressé','ghost','Réponse envoyée : pas intéressé')+'</div>';}},
    {sit:'Le candidat est intéressé. '+(b.prop?'Le propriétaire participe au choix.':'L\'agence choisit seule.'),att:b.prop?'Le propriétaire donne son avis, puis l\'agence confirme au candidat.':'L\'agence confirme ou refuse la candidature.',apres:'Clôture du dossier et préparation du bail.',
     body:function(){var own=b.prop?'<div class="note" style="margin-bottom:14px"><i data-i="key"></i><div><b>Avis du propriétaire</b> · Paul Bernard '+(chosen?'a choisi <b>'+chosen+'</b>.':'n\'a pas encore donné son avis.')+'</div></div>':'';
-      if(role==='agence')return own+'<div class="row">'+act(ic('check')+'Confirmer le candidat','','Candidat confirmé',1)+act('Refuser','danger','Candidature refusée')+(b.prop&&!chosen?act(ic('megaphone')+'Relancer le propriétaire','ghost','Relance envoyée à Paul Bernard'):'')+'</div>';
+      if(role==='agence')return own+'<div class="row">'+act(ic('check')+'Confirmer le candidat','','Candidat confirmé',1)+act('Refuser','danger','Candidature refusée')+'</div>'+(b.prop&&!chosen?'<p class="small muted" style="margin:12px 0 0">'+ic('refresh','width:14px;height:14px;vertical-align:-2px;margin-right:4px;color:var(--teal)')+'Relance automatique du propriétaire programmée demain à 9 h.</p>':'');
       if(role==='proprietaire')return '<div class="row"><button class="btn" onclick="goto(\'p-avis\')">'+ic('users')+'Comparer les candidats</button></div>';return own||null;}},
-   {sit:'L\'agence a confirmé la candidature.',att:'Clôture du dossier : le bail peut être signé.',apres:'Les pièces restent dans votre coffre-fort, réutilisables.',
-    body:function(){return '<div class="success" style="text-align:left;display:flex;gap:18px;align-items:center;padding:0"><div class="big" style="margin:0;width:60px;height:60px;box-shadow:0 0 0 8px var(--teal-50)">'+ic('flag','width:28px;height:28px')+'</div><div><div style="font-weight:700;color:var(--navy);font-size:18px">Dossier clôturé</div><div class="small muted">Merci et à bientôt sur Légiflux. Un récapitulatif est disponible pour chaque acteur.</div></div></div>'+
-      '<div class="row" style="margin-top:16px">'+act(ic('file')+'Télécharger le récapitulatif','ghost','Récapitulatif téléchargé')+(role==='agence'?act(ic('flag')+'Clôturer définitivement','','Dossier archivé'):'')+'</div>';}}
+   {sit:'L\'agence a confirmé la candidature. Le bail est en cours de signature.',att:'L\'agence clôture le dossier une fois le bail signé et l\'état des lieux d\'entrée réalisé.',apres:'Chaque acteur reçoit le rapport de synthèse (PDF), rangé dans « Mes démarches passées ». Les pièces restent dans le coffre-fort.',
+    body:function(){if(role==='agence')return '<div class="grid g2" style="gap:10px;margin-bottom:16px"><div class="check on"><span class="bx">'+ic('check')+'</span>Bail signé</div><div class="check on"><span class="bx">'+ic('check')+'</span>État des lieux d\'entrée réalisé</div></div><div class="row">'+act(ic('flag')+'Clôturer le dossier','','Dossier clôturé · rapport de synthèse envoyé à chaque acteur')+'</div>';
+      return '<div class="success" style="text-align:left;display:flex;gap:18px;align-items:center;padding:0"><div class="big" style="margin:0;width:60px;height:60px;box-shadow:0 0 0 8px var(--teal-50)">'+ic('flag','width:28px;height:28px')+'</div><div><div style="font-weight:700;color:var(--navy);font-size:18px">Dossier clôturé</div><div class="small muted">Merci et à bientôt sur Légiflux. Le rapport de synthèse (PDF) est disponible en haut de cette page'+(role==='locataire'?' et dans « Mes démarches passées »':'')+'.</div></div></div>'+(role==='locataire'?'<div class="row" style="margin-top:16px"><button class="btn ghost" onclick="goto(\'l-passees\')">'+ic('clock')+'Mes démarches passées</button></div>':'');}}
   ];
   return C[i];
 }
 function renderDossier(){
   var b=findBien(dz.ref);var s=STEPS[dz.step],c=stepContent(dz.step);
-  document.getElementById('dz-sub').textContent=(role==='agence'?dz.cand+' · ':'Votre candidature · ')+b.type+' · '+b.adr+', Nantes';
+  document.getElementById('dz-sub').textContent=(role==='agence'?dz.cand+' · ':role==='locataire'?'Votre candidature · ':'Candidature de '+dz.cand+' · ')+b.type+' · '+b.adr+', Nantes';
   document.getElementById('dz-id').textContent='ID dossier : LOC-00'+dz.ref.slice(1);
   var st=document.getElementById('dz-status');st.className='chip '+(dz.step===7?'navy':'green');st.innerHTML='<span class="dot"></span>'+(dz.step===7?'Clôturé':'En cours');
   var h='';STEPS.forEach(function(x,i){var cl=i<dz.step?'done':i===dz.step?'cur':'';h+='<div class="st '+cl+'" onclick="setStep('+i+')"><div class="n">'+(i<dz.step?ic('check'):(i+1))+'</div><div class="l">'+x.t+'</div>'+(x.date&&i<=dz.step?'<div class="d">'+x.date+'</div>':'')+(i===dz.step&&i<7?'<span class="chip teal">En cours</span>':'')+'</div>';});
@@ -1225,22 +1323,24 @@ function renderDossier(){
   var isMine=mine(s),body=c.body();
   var m='<div class="row between" style="margin-bottom:6px"><div class="eyebrow">Étape '+(dz.step+1)+' sur 8</div>'+(isMine&&dz.step<7?'<span class="chip amber"><span class="dot"></span>À vous de jouer</span>':'')+'</div>'+
    '<h2 style="font-size:26px;font-weight:600;color:var(--navy);margin-bottom:18px">'+s.t+'</h2>'+
-   '<div class="row" style="align-items:flex-start;gap:22px;flex-wrap:wrap"><img src="assets/mascotte.jpg" alt="" style="width:120px;border-radius:16px;background:#fcf9f4;flex:none" class="hide-sm"><dl class="kv" style="flex:1;min-width:240px;margin:0">'+
+   '<div class="row" style="align-items:flex-start;gap:22px;flex-wrap:wrap"><img data-a="'+STEP_IMG[dz.step]+'" alt="" style="width:150px;height:100px;object-fit:cover;border-radius:16px;flex:none;border:1px solid var(--teal-200)" class="hide-sm"><dl class="kv" style="flex:1;min-width:240px;margin:0">'+
    '<dt>Situation actuelle</dt><dd>'+c.sit+'</dd><dt>Action attendue</dt><dd>'+c.att+'</dd><dt>Acteur attendu</dt><dd style="text-transform:capitalize">'+ACTOR_LABEL[s.actor]+(s.also?' · '+ACTOR_LABEL[s.also]:'')+'</dd><dt>Après cette étape</dt><dd>'+c.apres+'</dd></dl></div>';
   m+='<div class="action-zone">'+(body||'<div class="wait"><span class="spin"></span><div><b>En attente</b> — cette action est du côté de '+ACTOR_LABEL[s.actor]+'. Vous serez notifié dès qu\'elle est réalisée.</div></div>')+'</div>';
   var mainEl=document.getElementById('dz-main');mainEl.innerHTML=m;hydrate(mainEl);
   var n=dz.step<7?STEPS[dz.step+1]:null;
-  document.getElementById('dz-next').innerHTML='<div class="card-title" style="margin-bottom:14px">Prochaine étape</div>'+(n?'<div class="li" style="padding:0"><div class="avatar" style="background:var(--line-2);color:var(--muted)">'+(dz.step+2)+'</div><div class="grow"><span class="chip">À VENIR</span><div class="t" style="margin-top:6px">'+n.t+'</div><div class="s">Action de '+ACTOR_LABEL[n.actor]+'</div></div></div>':'<div class="note green"><i data-i="checkCircle"></i><div><b>Parcours terminé</b><br>Toutes les étapes sont validées.</div></div>');
+  document.getElementById('dz-next').innerHTML='<div class="card-title" style="margin-bottom:14px">Prochaine étape</div>'+(n?'<div class="li" style="padding:0"><div class="avatar" style="background:var(--line-2);color:var(--muted)">'+(dz.step+2)+'</div><div class="grow"><span class="chip">À VENIR</span><div class="t" style="margin-top:6px">'+n.t+'</div><div class="s">À faire par '+ACTOR_LABEL[n.actor]+'</div></div></div>':'<div class="note green"><i data-i="checkCircle"></i><div><b>Parcours terminé</b><br>Toutes les étapes sont validées.</div></div>');
   hydrate(document.getElementById('dz-next'));
-  var A=[['MM',dz.cand+' (candidat)','locataire',''],['SD','Sophie Durand (garant)','garant','violet'],['CL','Claire L. (agence)','agence','navy']];if(b.prop)A.push(['PB','Paul Bernard (propriétaire)','proprietaire','amber']);
-  document.getElementById('dz-actors').innerHTML='<div class="card-title" style="margin-bottom:10px">Acteurs et avancement</div><div class="list">'+A.map(function(a){var me=a[2]===role,doing=s.actor===a[2]||s.also===a[2]||s.actor==='all';
+  var AC=[['MM',dz.cand+' (candidat)','locataire',''],['SD','Sophie Durand (garant)','garant','violet'],['CL','Claire L. (agence)','agence','navy']];if(b.prop)AC.push(['PB','Paul Bernard (propriétaire)','proprietaire','amber']);
+  document.getElementById('dz-actors').innerHTML='<div class="card-title" style="margin-bottom:10px">Acteurs et avancement</div><div class="list">'+AC.map(function(a){var me=a[2]===role,doing=s.actor===a[2]||s.also===a[2]||s.actor==='all';
     var stt=dz.step===7?'<span class="chip green">Terminé</span>':doing?'<span class="chip amber">Doit agir</span>':'<span class="small muted">En attente</span>';
     return '<div class="li"><div class="avatar sm '+a[3]+'">'+(a[2]==='locataire'?dz.cand.split(' ').map(function(w){return w[0]}).join(''):a[0])+'</div><div class="grow"><div class="t small">'+a[1]+(me?' · <span style="color:var(--teal)">Vous</span>':'')+'</div></div>'+stt+'</div>'}).join('')+'</div>';
 }
 
 /* ================= INIT ================= */
 renderAgence();renderLocDossiers();renderAvis();
-renderCoffre('coffre-l',COFFRE_L,true);renderCoffre('coffre-g',COFFRE_G,false);
+renderCoffre('coffre-l','l','<div class="note amber" style="margin-bottom:20px;align-items:center"><i data-i="file"></i><div style="flex:1"><b>Dossier #12 · 12 rue des Lilas</b> — il manque votre dernier avis d\'imposition (domaine Fiscalité).</div><button class="btn sm ghost" onclick="openModal(\'m-garant\')"><i data-i="mail"></i>Inviter mon garant</button></div>');
+renderCoffre('coffre-g','g','<div class="note" style="margin-bottom:20px"><i data-i="shieldCheck"></i><div>Vos documents de garant pour le <b>dossier #12</b> ne sont partagés qu\'avec l\'agence. Votre coffre-fort vous servira aussi pour vos propres démarches.</div></div>');
+renderCoffre('coffre-p','p','<div class="note" style="margin-bottom:20px"><i data-i="key"></i><div>Titres de propriété, diagnostics, taxe foncière… et vos documents personnels, réutilisables pour vos propres démarches.</div></div>');
 renderCompte('compte-l',{ini:'MM',civ:'Monsieur',nom:'Martin',prenom:'Marc',email:'m.martin@exemple.fr',tel:'06 12 34 56 78',adr:'4 rue de la Paix, 75002 Paris'});
 renderCompte('compte-g',{ini:'SD',civ:'Madame',nom:'Durand',prenom:'Sophie',email:'s.durand@exemple.fr',tel:'06 98 76 54 32',adr:'2 rue des Peupliers, 69003 Lyon'});
 renderCompte('compte-p',{ini:'PB',civ:'Monsieur',nom:'Bernard',prenom:'Paul',email:'p.bernard@exemple.fr',tel:'06 11 22 33 44',adr:'1 avenue des Champs, 75008 Paris'});
